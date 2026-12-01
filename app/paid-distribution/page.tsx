@@ -77,8 +77,8 @@ export default function PaidDistributionPage() {
         }
       >
         <p>
-          We build and operate paid distribution systems across Meta Ads, YouTube Ads and Google Ads, connecting media,
-          creative, conversion infrastructure, qualification and follow-up.
+          We create demand and market presence at scale through paid media, educational creative, conversion
+          infrastructure and structured engagement. Core mechanisms include Meta Ads, YouTube Ads and Google Ads.
         </p>
         <p>Paid distribution is not just running ads. It is building a system that turns attention into opportunity.</p>
       </DistHero>

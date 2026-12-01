@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Faq, IndustryFinalCta, RelatedLinks, StartReview } from '@/components/industry/kit'
+import { JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
 import {
   FaCapacityProblem,
   FaClientProfiles,
@@ -76,6 +77,21 @@ const FAQ = [
 export default function FinancialAdvisorsPage() {
   return (
     <main>
+      <JsonLd
+        data={[
+          industryServiceSchema({
+            name: 'Financial Advisor Distribution',
+            description: String(metadata.description),
+            href: '/financial-services/financial-advisors',
+            audience: 'Financial Advisors',
+          }),
+          breadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Financial Services', href: '/financial-services' },
+            { label: 'Financial Advisors', href: '/financial-services/financial-advisors' },
+          ]),
+        ]}
+      />
       <FaHero />
       <FaCapacityProblem />
       <FaGrowthGap />
@@ -120,8 +136,8 @@ export default function FinancialAdvisorsPage() {
           { label: 'Financial Services', href: '/financial-services', body: 'Organic growth for relationship-led firms.' },
           { label: 'Wealth Management', href: '/financial-services/wealth-management', body: 'Organic growth for independent RIAs.' },
           { label: 'Paid Distribution', href: '/paid-distribution', body: 'Meta, YouTube and Google Ads, built to create demand.' },
+          { label: 'Direct Distribution', href: '/direct-distribution', body: 'Market intelligence and direct access to priority relationships.' },
           { label: 'Organic Distribution', href: '/organic-distribution', body: 'AEO, AI search and SEO that build discovery.' },
-          { label: 'How It Works', href: '/how-it-works', body: 'From opportunity to qualified conversation.' },
         ]}
       />
     </main>

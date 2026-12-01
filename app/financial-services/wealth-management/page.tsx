@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Faq, IndustryFinalCta, RelatedLinks, StartReview } from '@/components/industry/kit'
+import { JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
 import {
   WmBusinessOwners,
   WmClientMoments,
@@ -74,6 +75,21 @@ const FAQ = [
 export default function WealthManagementPage() {
   return (
     <main>
+      <JsonLd
+        data={[
+          industryServiceSchema({
+            name: 'Wealth Management & RIA Distribution',
+            description: String(metadata.description),
+            href: '/financial-services/wealth-management',
+            audience: 'Independent RIAs & Wealth Management Firms',
+          }),
+          breadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Financial Services', href: '/financial-services' },
+            { label: 'Wealth Management', href: '/financial-services/wealth-management' },
+          ]),
+        ]}
+      />
       <WmHero />
       <WmOrganicGrowth />
       <WmOperatingGap />

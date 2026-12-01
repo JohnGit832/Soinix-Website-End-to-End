@@ -8,7 +8,7 @@ import {
   HowWeWork,
   WhoWeServe,
 } from '@/components/home-intel/sections'
-import { DistCta, JsonLd } from '@/components/distribution/kit'
+import { DistCta, JsonLd, ORGANIZATION_ID } from '@/components/distribution/kit'
 
 const TITLE = SITE.title
 const DESCRIPTION = SITE.description
@@ -24,15 +24,30 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name: SITE.name,
     legalName: SITE.legalName,
     url: SITE.url,
     email: SITE.email,
     logo: `${SITE.url}/brand/sgt-green.png`,
     description: DESCRIPTION,
-    knowsAbout: ['Paid Distribution', 'Direct Distribution', 'Organic Distribution', 'Answer Engine Optimization', 'SEO', 'Meta Ads', 'YouTube Ads', 'Google Ads'],
+    slogan: 'Modern Distribution Infrastructure',
+    knowsAbout: ['Modern Distribution Infrastructure', 'Paid Distribution', 'Direct Distribution', 'Organic Distribution', 'Answer Engine Optimization', 'AI Search Visibility', 'SEO', 'Meta Ads', 'YouTube Ads', 'Google Ads'],
+    audience: [
+      'Independent RIAs & Wealth Management Firms',
+      'Financial Advisors',
+      'Independent Commercial Insurance Agencies',
+      'B2B Companies',
+    ].map((name) => ({ '@type': 'BusinessAudience', name })),
   },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    name: SITE.name,
+    url: SITE.url,
+    publisher: { '@id': ORGANIZATION_ID },
+  },
 ]
 
 export default function HomePage() {

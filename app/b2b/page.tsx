@@ -8,6 +8,7 @@ import {
   JsonLd,
   StageGrid,
   breadcrumbSchema,
+  industryServiceSchema,
 } from '@/components/distribution/kit'
 import { SiloDiagram } from '@/components/distribution/silo-diagram'
 
@@ -42,7 +43,12 @@ const FAQ = [
 export default function B2bPage() {
   return (
     <main>
-      <JsonLd data={breadcrumbSchema(CRUMBS.map((c) => (c.label === 'B2B' ? { ...c, href: '/b2b' } : c)))} />
+      <JsonLd
+        data={[
+          industryServiceSchema({ name: 'B2B Modern Distribution', description: DESCRIPTION, href: '/b2b', audience: 'B2B Companies' }),
+          breadcrumbSchema(CRUMBS.map((c) => (c.label === 'B2B' ? { ...c, href: '/b2b' } : c))),
+        ]}
+      />
       <DistHero
         crumbs={CRUMBS}
         eyebrow="B2B"

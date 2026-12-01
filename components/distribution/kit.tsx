@@ -40,14 +40,47 @@ export function serviceSchema({ name, description, href, serviceType }: { name: 
     description,
     url: `${SITE.url}${href}`,
     serviceType,
-    provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    provider: ORGANIZATION_REF,
     areaServed: 'US',
     audience: [
-      { '@type': 'BusinessAudience', name: 'Wealth Management Firms & RIAs' },
+      { '@type': 'BusinessAudience', name: 'Independent RIAs & Wealth Management Firms' },
       { '@type': 'BusinessAudience', name: 'Financial Advisors' },
-      { '@type': 'BusinessAudience', name: 'Commercial Insurance Agencies' },
+      { '@type': 'BusinessAudience', name: 'Independent Commercial Insurance Agencies' },
       { '@type': 'BusinessAudience', name: 'B2B Companies' },
     ],
+  }
+}
+
+export const ORGANIZATION_ID = `${SITE.url}/#organization`
+
+export const ORGANIZATION_REF = {
+  '@type': 'Organization',
+  '@id': ORGANIZATION_ID,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.url,
+}
+
+/** Industry pages describe one service offering for one audience, distributed through the three capabilities. */
+export function industryServiceSchema({ name, description, href, audience }: { name: string; description: string; href: string; audience: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    description,
+    url: `${SITE.url}${href}`,
+    serviceType: 'Modern Distribution Infrastructure',
+    provider: ORGANIZATION_REF,
+    areaServed: 'US',
+    audience: { '@type': 'BusinessAudience', name: audience },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${name} capabilities`,
+      itemListElement: CAPABILITIES.map((c) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: c.title, url: `${SITE.url}${c.href}` },
+      })),
+    },
   }
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Faq, IndustryFinalCta, RelatedLinks, StartReview } from '@/components/industry/kit'
+import { JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
 import {
   InsAccountSelection,
   InsBookGrowth,
@@ -83,6 +84,20 @@ const FAQ = [
 export default function InsuranceAgenciesPage() {
   return (
     <main>
+      <JsonLd
+        data={[
+          industryServiceSchema({
+            name: 'Commercial Insurance Agency Distribution',
+            description: String(metadata.description),
+            href: '/insurance-agencies',
+            audience: 'Independent Commercial Insurance Agencies',
+          }),
+          breadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Commercial Insurance', href: '/insurance-agencies' },
+          ]),
+        ]}
+      />
       <InsHero />
       <InsOrganicGrowth />
       <InsProducerCapacity />
@@ -133,7 +148,7 @@ export default function InsuranceAgenciesPage() {
           { label: 'Paid Distribution', href: '/paid-distribution', body: 'Meta, YouTube and Google Ads, built to create demand.' },
           { label: 'Organic Distribution', href: '/organic-distribution', body: 'AEO, AI search and SEO that build discovery.' },
           { label: 'Direct Distribution', href: '/direct-distribution', body: 'Account-led outreach that creates access.' },
-          { label: 'How It Works', href: '/how-it-works', body: 'From market to qualified opportunity.' },
+          { label: 'Our Approach', href: '/about#approach', body: 'From market to qualified opportunity.' },
           { label: 'Financial Services', href: '/financial-services', body: 'Organic growth for relationship-led firms.' },
         ]}
       />

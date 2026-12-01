@@ -84,6 +84,10 @@ export default function OrganicDistributionPage() {
         }
       >
         <p>
+          We build discoverability, authority and inbound demand across AI and search through AEO, AI Search Visibility,
+          SEO, content authority and digital authority.
+        </p>
+        <p>
           Prospects increasingly research through AI systems and search before they ever speak with a firm. We build the
           entity clarity, content, authority and technical foundation that make a firm more discoverable and more
           credible in that research.

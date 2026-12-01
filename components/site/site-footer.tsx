@@ -57,6 +57,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <a href="/llms.txt" className="hover:text-background">
+                LLMs.txt
+              </a>
+            </li>
+            <li>
               <Link href="/terms" className="hover:text-background">
                 Terms
               </Link>

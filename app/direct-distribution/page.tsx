@@ -80,6 +80,10 @@ export default function DirectDistributionPage() {
         }
       >
         <p>
+          We create deliberate access to specific accounts and relationships through market intelligence,
+          prioritization, direct engagement and structured follow-up.
+        </p>
+        <p>
           Some markets cannot be won through broad reach alone. We map the market, identify the right accounts, define
           why they should hear from the firm now, and run direct outreach that creates qualified conversations.
         </p>

@@ -16,6 +16,10 @@ const LEGACY_REDIRECTS = [
   ['/industries/wealth-management', '/financial-services/wealth-management'],
   ['/industries/financial-advisors', '/financial-services/financial-advisors'],
   ['/industries/commercial-insurance', '/insurance-agencies'],
+  ['/capabilities/paid-distribution', '/paid-distribution'],
+  ['/capabilities/direct-distribution', '/direct-distribution'],
+  ['/capabilities/organic-distribution', '/organic-distribution'],
+  ['/capabilities', '/#distribution'],
 ]
 
 const securityHeaders = [
