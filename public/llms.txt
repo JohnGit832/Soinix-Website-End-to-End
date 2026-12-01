@@ -172,6 +172,7 @@ The objective is to help ensure senior advisors, producers, founders, executives
 - [Soinix — Modern Distribution Infrastructure](https://soinix.com/): Primary company overview, positioning, distribution model, industries, and approach.
 - [About Soinix](https://soinix.com/about): Company thesis, approach, how we work, and our philosophy around modern distribution.
 - [Contact Soinix](https://soinix.com/contact): Discuss a distribution strategy or contact our team.
+- [Soinix Blog](https://soinix.com/blog): Ongoing analysis and educational content covering Modern Distribution, AEO, AI Search, SEO, Paid Distribution, Direct Distribution, financial-services growth and B2B client acquisition.
 
 ## Distribution Capabilities
 

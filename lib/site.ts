@@ -226,6 +226,11 @@ export const NAV: NavMenu[] = [
             description: 'Tell us about the market you want to win.',
             href: '/contact',
           },
+          {
+            title: 'Blog',
+            description: 'Analysis on modern distribution, AEO and client acquisition.',
+            href: '/blog',
+          },
         ],
       },
     ],
@@ -254,6 +259,7 @@ export const FOOTER_COLUMNS: { label: string; links: { title: string; href: stri
     links: [
       { title: 'About', href: '/about' },
       { title: 'Contact', href: '/contact' },
+      { title: 'Blog', href: '/blog' },
     ],
   },
 ]
