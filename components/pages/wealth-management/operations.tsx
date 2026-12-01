@@ -11,7 +11,7 @@ export function WmRevenuePlays() {
     <Section tone="cream" labelledBy="wm-plays-heading">
       <SectionIntro
         id="wm-plays-heading"
-        eyebrow="Wealth Management Revenue Plays"
+        eyebrow="Wealth Management Distribution Plays"
         title="Build The Growth Motion Around The Opportunity."
         layout="split"
       >
@@ -277,7 +277,7 @@ export function WmWhatWeOwn() {
         title="We Run The Work Behind The Advisor Conversation."
         layout="split"
       >
-        <p>These are layers inside one Revenue Activation system, not a list of services.</p>
+        <p>These are layers inside one Modern Distribution system, not a list of services.</p>
       </SectionIntro>
       <LayerStack
         layers={[
@@ -357,7 +357,7 @@ export function WmAdvisorCapacity() {
       </SectionIntro>
       <LoadSplit
         person="Senior Advisor"
-        system="Revenue Activation"
+        system="Modern Distribution"
         states={['Advisor carries it all', 'With a growth system']}
         handoff="Qualified advisor conversation"
         personNote="Advisor time goes to the conversations where credibility matters."
@@ -396,7 +396,7 @@ export function WmInfrastructure() {
           { label: 'Communication', items: ['Email', 'Calendar', 'Marketing Technology'] },
           { label: 'Firm Assets', items: ['Approved Content', 'Firm Workflows'] },
         ]}
-        core={{ label: 'Revenue Activation', items: ['Research', 'Activation', 'Follow-Up', 'Qualification', 'Routing', 'Attribution'] }}
+        core={{ label: 'Modern Distribution', items: ['Research', 'Activation', 'Follow-Up', 'Qualification', 'Routing', 'Attribution'] }}
         output={{ label: 'Advisor', items: ['Qualified conversations', 'Clear context', 'Visible attribution'] }}
       />
       <CheckList

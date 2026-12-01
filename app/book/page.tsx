@@ -3,16 +3,17 @@ import { SITE } from '@/lib/site'
 import { Eyebrow } from '@/components/site/primitives'
 
 export const metadata: Metadata = {
-  title: 'Book a Revenue Activation Review',
+  title: 'Discuss Your Distribution Strategy',
   description:
-    'A focused conversation around your market, growth priorities, and current systems, and which Revenue Plays may be worth building first.',
+    'A focused conversation around your market, growth priorities, and current systems, and which distribution paths may be worth building first.',
   alternates: { canonical: '/book' },
+  openGraph: { title: 'Discuss Your Distribution Strategy | Soinix', url: '/book' },
 }
 
 const COVERED = [
   'Where new demand could be created in your market',
   'Which existing opportunities may be going unused',
-  'Which Revenue Plays may be worth building first',
+  'Which Distribution Plays may be worth building first',
   'How the work would fit into your current systems',
 ]
 
@@ -21,7 +22,7 @@ export default function BookPage() {
     <main className="border-b border-line">
       <div className="container-site grid grid-cols-1 gap-16 pb-24 pt-40 lg:grid-cols-2 lg:gap-20 lg:pt-48">
         <div className="flex flex-col gap-8">
-          <Eyebrow>Revenue Activation Review</Eyebrow>
+          <Eyebrow>Distribution Strategy</Eyebrow>
           <h1 className="text-balance text-5xl font-medium leading-[1.05] tracking-tight text-ink md:text-6xl">
             Find The Revenue Opportunities <span className="text-brand">Worth Activating Next.</span>
           </h1>

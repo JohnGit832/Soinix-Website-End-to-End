@@ -28,8 +28,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: SITE.title,
-    description: SITE.description,
   },
   robots: { index: true, follow: true },
   icons: {
@@ -53,6 +51,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} bg-background`}>
+      <head>
+        <link rel="describedby" href={`${SITE.url}/llms.txt`} type="text/plain" />
+      </head>
       <body className="font-sans antialiased">
         <a
           href="#main"

@@ -275,7 +275,7 @@ export function FaInfrastructure() {
           { label: 'Communication', items: ['Email', 'Calendar', 'Scheduling'] },
           { label: 'Practice Assets', items: ['Approved Content', 'Marketing Systems'] },
         ]}
-        core={{ label: 'Revenue Activation', items: ['Research', 'Activation', 'Follow-Up', 'Qualification', 'Routing', 'Attribution'] }}
+        core={{ label: 'Modern Distribution', items: ['Research', 'Activation', 'Follow-Up', 'Qualification', 'Routing', 'Attribution'] }}
         output={{ label: 'Advisor', items: ['Discovery meetings', 'Clear context', 'Visible attribution'] }}
       />
     </Section>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Faq, IndustryFinalCta, RelatedLinks, StartReview } from '@/components/industry/kit'
+import { JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
 import {
   InsAccountSelection,
   InsBookGrowth,
@@ -25,10 +26,16 @@ import {
 } from '@/components/pages/insurance-agencies/operations'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Commercial Insurance Agency Growth & Producer Pipeline | Soinix' },
+  title: { absolute: 'Commercial Insurance Agency Distribution & Producer Pipeline | Soinix' },
   description:
-    'Build a stronger commercial new business engine across target accounts, carrier appetite, referral partners, renewal opportunities, old quotes, and the book of business your agency already owns.',
+    'Distribution for commercial insurance agencies: paid, direct and organic channels that reach target accounts and referral partners, and build producer pipeline.',
   alternates: { canonical: '/insurance-agencies' },
+  openGraph: {
+    title: 'Commercial Insurance Agency Distribution & Producer Pipeline | Soinix',
+    description:
+      'Distribution for commercial insurance agencies: paid, direct and organic channels that reach target accounts and referral partners, and build producer pipeline.',
+    url: '/insurance-agencies',
+  },
 }
 
 const FAQ = [
@@ -69,14 +76,28 @@ const FAQ = [
     a: 'Pace outreach ahead of known or reported renewal windows, and clearly label each date as verified, reported, estimated, or unknown. Estimated timing is a prioritization input and gets confirmed in conversation.',
   },
   {
-    q: 'What is a Revenue Play for an insurance agency?',
-    a: 'A Revenue Play is a defined growth motion, such as target account acquisition, carrier appetite acquisition, or old quote recovery. Each one specifies the opportunity, how it is identified, what gets activated, what makes it qualified, and where the producer enters.',
+    q: 'What is a Distribution Play for an insurance agency?',
+    a: 'A Distribution Play is a defined growth motion, such as target account acquisition, carrier appetite acquisition, or old quote recovery. Each one specifies the opportunity, how it is identified, what gets activated, what makes it qualified, and where the producer enters.',
   },
 ]
 
 export default function InsuranceAgenciesPage() {
   return (
     <main>
+      <JsonLd
+        data={[
+          industryServiceSchema({
+            name: 'Commercial Insurance Agency Distribution',
+            description: String(metadata.description),
+            href: '/insurance-agencies',
+            audience: 'Independent Commercial Insurance Agencies',
+          }),
+          breadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Commercial Insurance', href: '/insurance-agencies' },
+          ]),
+        ]}
+      />
       <InsHero />
       <InsOrganicGrowth />
       <InsProducerCapacity />
@@ -99,7 +120,7 @@ export default function InsuranceAgenciesPage() {
       <StartReview
         id="ins-start-heading"
         title="Start With The Commercial Opportunity, Not The Tactic."
-        lead="Our first conversation focuses on the agency's commercial growth goals and the first Revenue Play worth building."
+        lead="Our first conversation focuses on the agency's commercial growth goals and the first Distribution Play worth building."
         items={[
           'Growth Goals',
           'Commercial Mix',
@@ -115,18 +136,19 @@ export default function InsuranceAgenciesPage() {
           'Renewal Data',
           'Current AMS And CRM',
         ]}
-        outcomes={['Where new business is most constrained', 'Where commercial opportunity is strongest', 'Which Revenue Play to build first']}
+        outcomes={['Where new business is most constrained', 'Where commercial opportunity is strongest', 'Which Distribution Play to build first']}
       />
       <Faq id="ins-faq-heading" title="Commercial agency growth, answered." items={FAQ} />
       <IndustryFinalCta
-        title="Find The Commercial Revenue Play Worth Building Around Next."
-        body="We'll look across your target markets, carrier appetite, referral channels, producer capacity, renewal opportunities, and existing book to identify where a more deliberate Revenue Activation system could create the strongest commercial opportunity."
+        title="Find The Commercial Distribution Play Worth Building Around Next."
+        body="We'll look across your target markets, carrier appetite, referral channels, producer capacity, renewal opportunities, and existing book to identify where a more deliberate distribution system could create the strongest commercial opportunity."
       />
       <RelatedLinks
         links={[
-          { label: 'Revenue Activation', href: '/revenue-activation', body: 'The operating system behind growth.' },
-          { label: 'Revenue Plays', href: '/revenue-plays', body: 'Defined growth motions we build and run.' },
-          { label: 'How It Works', href: '/how-it-works', body: 'From market to qualified opportunity.' },
+          { label: 'Paid Distribution', href: '/paid-distribution', body: 'Meta, YouTube and Google Ads, built to create demand.' },
+          { label: 'Organic Distribution', href: '/organic-distribution', body: 'AEO, AI search and SEO that build discovery.' },
+          { label: 'Direct Distribution', href: '/direct-distribution', body: 'Account-led outreach that creates access.' },
+          { label: 'Our Approach', href: '/about#approach', body: 'From market to qualified opportunity.' },
           { label: 'Financial Services', href: '/financial-services', body: 'Organic growth for relationship-led firms.' },
         ]}
       />

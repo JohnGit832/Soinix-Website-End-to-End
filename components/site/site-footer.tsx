@@ -13,8 +13,8 @@ export function SiteFooter() {
               <LogoMark variant="green" size={48} />
             </Link>
             <p className="text-pretty text-lg leading-relaxed text-background/80">
-              We build and run Revenue Activation systems that turn market opportunity into qualified
-              revenue conversations.
+              We build and operate modern distribution across paid, direct and organic channels for
+              financial services and B2B firms.
             </p>
             <Link
               href={SITE.bookHref}
@@ -55,6 +55,11 @@ export function SiteFooter() {
               <Link href="/privacy" className="hover:text-background">
                 Privacy
               </Link>
+            </li>
+            <li>
+              <a href="/llms.txt" className="hover:text-background">
+                LLMs.txt
+              </a>
             </li>
             <li>
               <Link href="/terms" className="hover:text-background">

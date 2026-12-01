@@ -523,7 +523,7 @@ export function StartReview({
 }) {
   return (
     <Section tone="paper" labelledBy={id}>
-      <SectionIntro id={id} eyebrow="Revenue Activation Review" title={title} layout="split">
+      <SectionIntro id={id} eyebrow="Distribution Strategy" title={title} layout="split">
         <p>{lead}</p>
       </SectionIntro>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-6">
@@ -555,7 +555,7 @@ export function IndustryFinalCta({ title, body }: { title: string; body: string 
     <section aria-labelledby="final-cta-heading" className="on-dark relative overflow-hidden bg-ink text-background">
       <div aria-hidden="true" className="bg-grid-dark absolute inset-0" />
       <div className="container-site relative flex flex-col items-start gap-10 py-24 lg:py-36">
-        <Eyebrow tone="dark">Revenue Activation Review</Eyebrow>
+        <Eyebrow tone="dark">Distribution Strategy</Eyebrow>
         <SectionHeading className="max-w-5xl text-background">
           <span id="final-cta-heading">{title}</span>
         </SectionHeading>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Faq, IndustryFinalCta, RelatedLinks, StartReview } from '@/components/industry/kit'
+import { JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
 import {
   WmBusinessOwners,
   WmClientMoments,
@@ -24,10 +25,16 @@ import {
 } from '@/components/pages/wealth-management/operations'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Wealth Management Growth & Client Acquisition | Soinix' },
+  title: { absolute: 'Wealth Management Distribution & Client Acquisition | Soinix' },
   description:
-    'Build a stronger organic growth system across new client acquisition, COIs, business owners, executives, referrals, past prospects, and existing client relationships.',
+    'Distribution for wealth management firms and RIAs: paid, direct and organic channels that reach business owners, executives and COIs, and create qualified client conversations.',
   alternates: { canonical: '/financial-services/wealth-management' },
+  openGraph: {
+    title: 'Wealth Management Distribution & Client Acquisition | Soinix',
+    description:
+      'Distribution for wealth management firms and RIAs: paid, direct and organic channels that reach business owners, executives and COIs, and create qualified client conversations.',
+    url: '/financial-services/wealth-management',
+  },
 }
 
 const FAQ = [
@@ -68,6 +75,21 @@ const FAQ = [
 export default function WealthManagementPage() {
   return (
     <main>
+      <JsonLd
+        data={[
+          industryServiceSchema({
+            name: 'Wealth Management & RIA Distribution',
+            description: String(metadata.description),
+            href: '/financial-services/wealth-management',
+            audience: 'Independent RIAs & Wealth Management Firms',
+          }),
+          breadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Financial Services', href: '/financial-services' },
+            { label: 'Wealth Management', href: '/financial-services/wealth-management' },
+          ]),
+        ]}
+      />
       <WmHero />
       <WmOrganicGrowth />
       <WmOperatingGap />
@@ -89,7 +111,7 @@ export default function WealthManagementPage() {
       <StartReview
         id="wm-start-heading"
         title="Start With The Growth Opportunity, Not The Tactic."
-        lead="Our first conversation focuses on the firm's growth goals and where the strongest Revenue Play may exist."
+        lead="Our first conversation focuses on the firm's growth goals and where the strongest Distribution Play may exist."
         items={[
           'Growth Goals',
           'Ideal Client',
@@ -105,14 +127,15 @@ export default function WealthManagementPage() {
       <Faq id="wm-faq-heading" title="Wealth management growth, answered." items={FAQ} />
       <IndustryFinalCta
         title="Find The Organic Growth Opportunity Worth Building Around Next."
-        body="We'll look across your ideal-client markets, new client acquisition channels, COI relationships, advisor capacity, and existing opportunities to identify where a more deliberate Revenue Activation system could create the strongest next move."
+        body="We'll look across your ideal-client markets, new client acquisition channels, COI relationships, advisor capacity, and existing opportunities to identify where a more deliberate distribution system could create the strongest next move."
       />
       <RelatedLinks
         links={[
           { label: 'Financial Services', href: '/financial-services', body: 'Organic growth for relationship-led firms.' },
           { label: 'Financial Advisors', href: '/financial-services/financial-advisors', body: 'Client acquisition for advisor-led practices.' },
-          { label: 'Revenue Activation', href: '/revenue-activation', body: 'The operating system behind growth.' },
-          { label: 'Revenue Plays', href: '/revenue-plays', body: 'Defined growth motions we build and run.' },
+          { label: 'Paid Distribution', href: '/paid-distribution', body: 'Meta, YouTube and Google Ads, built to create demand.' },
+          { label: 'Organic Distribution', href: '/organic-distribution', body: 'AEO, AI search and SEO that build discovery.' },
+          { label: 'Direct Distribution', href: '/direct-distribution', body: 'Account-led outreach that creates access.' },
         ]}
       />
     </main>

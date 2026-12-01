@@ -138,7 +138,7 @@ export function WmOperatingGap() {
       >
         <p>
           Strategy exists. Opportunity exists. Advisor expertise exists. The execution between opportunity and
-          qualified conversation lacks dedicated ownership. This is where Revenue Activation belongs.
+          qualified conversation lacks dedicated ownership. This is where Modern Distribution belongs.
         </p>
       </SectionIntro>
       <Contrast
@@ -202,7 +202,7 @@ export function WmNewDemand() {
         />
       </Panel>
       <div className="flex flex-col gap-4">
-        <MonoLabel>The Revenue Activation approach</MonoLabel>
+        <MonoLabel>The Modern Distribution approach</MonoLabel>
         <StageExplorer
           label="New client acquisition approach"
           progressive
@@ -280,7 +280,7 @@ export function WmExecutives() {
         layout="split"
       >
         <p>
-          Revenue Activation builds a targeted acquisition motion around clearly defined executive profiles and
+          Modern Distribution builds a targeted acquisition motion around clearly defined executive profiles and
           needs. The firm&apos;s advisors provide the planning.
         </p>
       </SectionIntro>
