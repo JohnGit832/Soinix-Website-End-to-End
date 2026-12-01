@@ -5,8 +5,9 @@ import { Eyebrow } from '@/components/site/primitives'
 export const metadata: Metadata = {
   title: 'Discuss Your Distribution Strategy',
   description:
-    'A focused conversation around your market, growth priorities, and current systems, and which Distribution Plays may be worth building first.',
+    'A focused conversation around your market, growth priorities, and current systems, and which distribution paths may be worth building first.',
   alternates: { canonical: '/book' },
+  openGraph: { title: 'Discuss Your Distribution Strategy | Soinix', url: '/book' },
 }
 
 const COVERED = [

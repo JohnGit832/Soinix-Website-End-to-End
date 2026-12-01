@@ -24,10 +24,16 @@ import {
 } from '@/components/pages/wealth-management/operations'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Wealth Management Growth & Client Acquisition | Soinix' },
+  title: { absolute: 'Wealth Management Distribution & Client Acquisition | Soinix' },
   description:
-    'Build a stronger organic growth system across new client acquisition, COIs, business owners, executives, referrals, past prospects, and existing client relationships.',
+    'Distribution for wealth management firms and RIAs: paid, direct and organic channels that reach business owners, executives and COIs, and create qualified client conversations.',
   alternates: { canonical: '/financial-services/wealth-management' },
+  openGraph: {
+    title: 'Wealth Management Distribution & Client Acquisition | Soinix',
+    description:
+      'Distribution for wealth management firms and RIAs: paid, direct and organic channels that reach business owners, executives and COIs, and create qualified client conversations.',
+    url: '/financial-services/wealth-management',
+  },
 }
 
 const FAQ = [

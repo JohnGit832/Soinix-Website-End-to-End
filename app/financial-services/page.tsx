@@ -22,10 +22,16 @@ import {
 } from '@/components/pages/financial-services/operations'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Financial Services Growth & Client Acquisition | Soinix' },
+  title: { absolute: 'Financial Services Distribution & Client Acquisition | Soinix' },
   description:
-    'Build a stronger organic growth system across new client acquisition, ideal-client markets, COIs, strategic referral relationships, and opportunities already within your financial firm.',
+    'Modern distribution for financial firms: paid, direct and organic channels that reach ideal clients, COIs and referral partners, and turn market attention into qualified conversations.',
   alternates: { canonical: '/financial-services' },
+  openGraph: {
+    title: 'Financial Services Distribution & Client Acquisition | Soinix',
+    description:
+      'Modern distribution for financial firms: paid, direct and organic channels that reach ideal clients, COIs and referral partners, and turn market attention into qualified conversations.',
+    url: '/financial-services',
+  },
 }
 
 const FAQ = [

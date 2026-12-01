@@ -22,10 +22,16 @@ import {
 } from '@/components/pages/financial-advisors/operations'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Financial Advisor Client Acquisition & Practice Growth | Soinix' },
+  title: { absolute: 'Financial Advisor Client Acquisition & Distribution | Soinix' },
   description:
-    'Build a stronger financial advisor client acquisition system across new prospects, niche markets, COIs, referrals, past prospects, and existing relationships.',
+    'Distribution for financial advisors: paid, direct and organic channels that reach niche markets, prospects and COIs, and turn attention into qualified client conversations.',
   alternates: { canonical: '/financial-services/financial-advisors' },
+  openGraph: {
+    title: 'Financial Advisor Client Acquisition & Distribution | Soinix',
+    description:
+      'Distribution for financial advisors: paid, direct and organic channels that reach niche markets, prospects and COIs, and turn attention into qualified client conversations.',
+    url: '/financial-services/financial-advisors',
+  },
 }
 
 const FAQ = [

@@ -18,7 +18,6 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: '/' },
   openGraph: { title: TITLE, description: DESCRIPTION, url: SITE.url },
-  twitter: { title: TITLE, description: DESCRIPTION },
 }
 
 const schema = [
