@@ -1,7 +1,9 @@
 import { Resend } from 'resend'
 import { INDUSTRY_OPTIONS, INTEREST_OPTIONS, REFERRAL_OPTIONS } from '@/lib/contact-options'
 
-const TO_EMAIL = 'john@soinix.com'
+// Resend test accounts can only deliver to the account owner until a domain is verified,
+// so CONTACT_TO_EMAIL lets the recipient be overridden in the meantime.
+const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'john@soinix.com'
 // Resend only sends from verified domains. Gmail can't be verified, so until soinix.com is verified
 // we send from Resend's shared test address and put the visitor in reply-to.
 const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || 'Soinix Website <onboarding@resend.dev>'
