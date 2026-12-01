@@ -2,11 +2,12 @@ export const SITE = {
   name: 'Soinix Growth Technologies',
   legalName: 'Soinix Growth Technologies LLC',
   url: 'https://soinix.com',
-  title: 'Asset Growth Infrastructure | Soinix Growth Technologies',
+  email: 'support@soinix.com',
+  title: 'Modern Distribution Infrastructure | Soinix Growth Technologies',
   description:
-    'We build and operate asset growth infrastructure for established independent wealth firms: market intelligence, opportunity strategy, relationship activation and qualified advisor conversations.',
-  bookHref: '/book',
-  bookLabel: 'Request Market Mapping',
+    'We build and operate modern distribution for financial services and B2B firms across paid, direct and organic channels: Meta, YouTube and Google Ads, account-led direct outreach, and AEO and SEO.',
+  bookHref: '/contact',
+  bookLabel: 'Discuss Your Distribution Strategy',
   /** Used later, after the qualification flow on /book. Never link to it directly from navigation. */
   calendlyUrl: 'https://calendly.com/johngit/strategycall',
 } as const
@@ -40,60 +41,92 @@ export type NavMenu = {
   numbered?: boolean
 }
 
+export type Capability = {
+  slug: 'paid' | 'direct' | 'organic'
+  title: string
+  short: string
+  href: string
+  line: string
+  role: string
+  mechanisms: string[]
+}
+
+/** The three primary capabilities. Single source of truth for nav, homepage, footer and cross-links. */
+export const CAPABILITIES: Capability[] = [
+  {
+    slug: 'paid',
+    title: 'Paid Distribution',
+    short: 'Paid',
+    href: '/paid-distribution',
+    line: 'Create demand and market presence at scale.',
+    role: 'Paid creates demand.',
+    mechanisms: ['Meta Ads', 'YouTube Ads', 'Google Ads'],
+  },
+  {
+    slug: 'direct',
+    title: 'Direct Distribution',
+    short: 'Direct',
+    href: '/direct-distribution',
+    line: 'Create access to specific accounts and relationships.',
+    role: 'Direct creates access.',
+    mechanisms: ['Market Intelligence', 'Cold Email', 'Direct Outreach', 'Structured Follow-Up'],
+  },
+  {
+    slug: 'organic',
+    title: 'Organic Distribution',
+    short: 'Organic',
+    href: '/organic-distribution',
+    line: 'Build discoverability, authority and inbound demand across AI and search.',
+    role: 'Organic creates discovery.',
+    mechanisms: ['AEO / AI Search', 'SEO', 'Content Authority', 'Digital PR'],
+  },
+]
+
+export type Industry = { title: string; href: string; description: string }
+
+/** Fixed priority order. */
+export const INDUSTRIES: Industry[] = [
+  {
+    title: 'Wealth Management & RIAs',
+    href: '/financial-services/wealth-management',
+    description: 'Distribution for independent RIAs and established wealth management firms.',
+  },
+  {
+    title: 'Financial Advisors',
+    href: '/financial-services/financial-advisors',
+    description: 'Build your own name and presence with the client segments you want to serve.',
+  },
+  {
+    title: 'Commercial Insurance',
+    href: '/insurance-agencies',
+    description: 'New commercial demand first, then more value from the book you already own.',
+  },
+  {
+    title: 'B2B',
+    href: '/b2b',
+    description: 'Coordinated market access for relationship-driven, complex-sale B2B firms.',
+  },
+]
+
 export const NAV: NavMenu[] = [
   {
     id: 'capabilities',
     label: 'Capabilities',
+    numbered: true,
     intro: {
-      eyebrow: 'Capabilities',
-      title: 'Asset growth infrastructure. Built and operated by us.',
-      body: 'We connect market intelligence, opportunity strategy and relationship activation into one system that ends in qualified advisor conversations.',
+      eyebrow: 'Modern Distribution',
+      title: 'Three paths into the market.',
+      body: 'Paid creates demand. Direct creates access. Organic creates discovery. We recommend the mix your market actually needs.',
+      cta: { label: 'How the three work together', href: '/#distribution-mix' },
     },
     groups: [
       {
-        label: 'Intel & Strategy',
-        links: [
-          {
-            title: 'Market Mapping',
-            description: 'Defining high-value target segments and whitespace.',
-            href: '/solutions/market-and-niche-expansion',
-          },
-          {
-            title: 'Capital Signal Intelligence',
-            description: 'Predictive tracking of asset milestones and equity events.',
-            href: '/solutions/signal-based-acquisition',
-          },
-        ],
-      },
-      {
-        label: 'Active Pipeline',
-        links: [
-          {
-            title: 'New Demand Generation',
-            description: 'Converting prioritized opportunities into active pipeline.',
-            href: '/solutions/new-demand',
-          },
-          {
-            title: 'Retained Pipeline Expansion',
-            description: 'Unlocking unworked value within historical firm relationships.',
-            href: '/solutions/existing-relationships',
-          },
-        ],
-      },
-      {
-        label: 'Relationship Infrastructure',
-        links: [
-          {
-            title: 'Strategic Centers of Influence (COI)',
-            description: 'Systematizing networks of CPAs, estate attorneys and M&A advisors.',
-            href: '/solutions/strategic-referral-partner-acquisition',
-          },
-          {
-            title: 'Client & Advisory Hand-off',
-            description: 'Zero-footprint qualification and secure advisor routing protocols.',
-            href: '/how-we-work',
-          },
-        ],
+        label: 'Distribution Capabilities',
+        links: CAPABILITIES.map((c) => ({
+          title: c.title,
+          description: `${c.line} ${c.mechanisms.slice(0, 3).join(' · ')}.`,
+          href: c.href,
+        })),
       },
     ],
   },
@@ -104,28 +137,12 @@ export const NAV: NavMenu[] = [
     intro: {
       eyebrow: 'Industries',
       title: 'Built around the markets we serve.',
-      body: 'Infrastructure designed around the economics, sales cycles and relationship models of each market.',
+      body: 'Financial services is our deepest specialization. B2B extends the same distribution discipline to relationship-led companies.',
     },
     groups: [
       {
-        label: 'Financial Services',
-        links: [
-          {
-            title: 'Wealth Management',
-            description: 'Institutional asset growth infrastructure for established wealth firms.',
-            href: '/financial-services/wealth-management',
-          },
-          {
-            title: 'Financial Advisors',
-            description: 'Growth infrastructure for independent advisory practices and multi-advisor firms.',
-            href: '/financial-services/financial-advisors',
-          },
-          {
-            title: 'Financial Services',
-            description: 'Broader financial-services growth infrastructure.',
-            href: '/financial-services',
-          },
-        ],
+        label: 'Who We Serve',
+        links: INDUSTRIES.map(({ title, href, description }) => ({ title, href, description })),
       },
     ],
   },
@@ -135,7 +152,7 @@ export const NAV: NavMenu[] = [
     intro: {
       eyebrow: 'Resources',
       title: 'Research, frameworks and tools.',
-      body: 'Our thinking on market intelligence, asset growth and advisor leverage.',
+      body: 'Our thinking on paid, direct and organic distribution for financial services and B2B.',
       cta: { label: 'All resources', href: '/resources' },
     },
     groups: [
@@ -144,19 +161,19 @@ export const NAV: NavMenu[] = [
         links: [
           {
             title: 'Insights',
-            description: 'Analysis on organic growth in wealth management.',
+            description: 'Analysis on distribution, AEO and client acquisition.',
             href: '/resources/insights',
             comingSoon: true,
           },
           {
             title: 'Guides and Playbooks',
-            description: 'Practical strategies firms can implement.',
+            description: 'Practical distribution strategies firms can implement.',
             href: '/resources/guides',
             comingSoon: true,
           },
           {
             title: 'Frameworks Library',
-            description: 'Opportunity frameworks across growth sources.',
+            description: 'How we think about channel mix and market access.',
             href: '/resources/library',
             comingSoon: true,
           },
@@ -167,13 +184,13 @@ export const NAV: NavMenu[] = [
         links: [
           {
             title: 'Assessments',
-            description: 'Find where opportunity may be going unused.',
+            description: 'Find where your distribution has gaps.',
             href: '/resources/assessments',
             comingSoon: true,
           },
           {
             title: 'Calculators',
-            description: 'Model market opportunity and asset potential.',
+            description: 'Model market size and channel economics.',
             href: '/resources/calculators',
             comingSoon: true,
           },
@@ -192,8 +209,8 @@ export const NAV: NavMenu[] = [
     label: 'About',
     intro: {
       eyebrow: 'About Soinix',
-      title: 'Growth infrastructure, built and operated.',
-      body: 'An independent firm building the market intelligence and distribution infrastructure behind asset growth.',
+      title: 'The infrastructure behind modern distribution.',
+      body: 'We design distribution around the market first, not around whichever channel an agency happens to sell.',
     },
     groups: [
       {
@@ -201,27 +218,12 @@ export const NAV: NavMenu[] = [
         links: [
           {
             title: 'About',
-            description: 'Who we are, what we believe, and how we think about growth infrastructure.',
+            description: 'Our thesis, our approach and how we work.',
             href: '/about',
           },
           {
-            title: 'Our Approach',
-            description: 'How strategy, intelligence, technology and execution fit together.',
-            href: '/our-approach',
-          },
-        ],
-      },
-      {
-        label: 'Working Together',
-        links: [
-          {
-            title: 'How We Work',
-            description: 'How Soinix builds, deploys and operates the infrastructure.',
-            href: '/how-we-work',
-          },
-          {
             title: 'Contact',
-            description: 'Start a conversation with the team.',
+            description: 'Tell us about the market you want to win.',
             href: '/contact',
           },
         ],
@@ -233,21 +235,11 @@ export const NAV: NavMenu[] = [
 export const FOOTER_COLUMNS: { label: string; links: { title: string; href: string }[] }[] = [
   {
     label: 'Capabilities',
-    links: [
-      { title: 'Market Mapping', href: '/solutions/market-and-niche-expansion' },
-      { title: 'Capital Signal Intelligence', href: '/solutions/signal-based-acquisition' },
-      { title: 'New Demand Generation', href: '/solutions/new-demand' },
-      { title: 'Retained Pipeline Expansion', href: '/solutions/existing-relationships' },
-      { title: 'Strategic Centers of Influence', href: '/solutions/strategic-referral-partner-acquisition' },
-    ],
+    links: CAPABILITIES.map(({ title, href }) => ({ title, href })),
   },
   {
     label: 'Industries',
-    links: [
-      { title: 'Wealth Management', href: '/financial-services/wealth-management' },
-      { title: 'Financial Advisors', href: '/financial-services/financial-advisors' },
-      { title: 'Financial Services', href: '/financial-services' },
-    ],
+    links: INDUSTRIES.map(({ title, href }) => ({ title, href })),
   },
   {
     label: 'Resources',
@@ -258,11 +250,9 @@ export const FOOTER_COLUMNS: { label: string; links: { title: string; href: stri
     ],
   },
   {
-    label: 'About',
+    label: 'Company',
     links: [
       { title: 'About', href: '/about' },
-      { title: 'How We Work', href: '/how-we-work' },
-      { title: 'Our Approach', href: '/our-approach' },
       { title: 'Contact', href: '/contact' },
     ],
   },

@@ -54,8 +54,8 @@ const FAQ = [
     a: 'Separate the work that requires the advisor from the work that does not. Research, prospecting, follow-up, and qualification can be run as a system, so advisor time is spent on discovery, advice, and relationships.',
   },
   {
-    q: 'What is Revenue Activation for financial services?',
-    a: 'Revenue Activation is the operating layer between growth strategy and the advisor conversation. We find and prioritize opportunity across new markets and existing relationships, activate and follow up, qualify interest, route it to the right advisor, and measure what is working.',
+    q: 'What is Modern Distribution for financial services?',
+    a: 'Modern Distribution is the operating layer between growth strategy and the advisor conversation. We find and prioritize opportunity across new markets and existing relationships, activate and follow up, qualify interest, route it to the right advisor, and measure what is working.',
   },
   {
     q: 'How can advisory firms reduce the amount of prospecting sitting with advisors?',
@@ -101,20 +101,21 @@ export default function FinancialServicesPage() {
           outcomes={[
             'Where growth is most constrained',
             'Where opportunity is strongest',
-            'Which Revenue Play is worth building first',
+            'Which Distribution Play is worth building first',
           ]}
         />
         <Faq id="faq-heading" title="Financial services growth, answered." items={FAQ} />
         <IndustryFinalCta
           title="Find The Financial Growth Opportunity Worth Building Around Next."
-          body="We'll look across your ideal-client markets, new client acquisition, professional referral relationships, advisor capacity, and existing opportunities to identify where a more deliberate Revenue Activation system could create the strongest next move."
+          body="We'll look across your ideal-client markets, new client acquisition, professional referral relationships, advisor capacity, and existing opportunities to identify where a more deliberate distribution system could create the strongest next move."
         />
         <RelatedLinks
           links={[
             { label: 'Wealth Management', href: '/financial-services/wealth-management', body: 'Organic growth for independent RIAs.' },
             { label: 'Financial Advisors', href: '/financial-services/financial-advisors', body: 'Client acquisition for advisor-led practices.' },
-            { label: 'Revenue Activation', href: '/revenue-activation', body: 'The operating system behind growth.' },
-            { label: 'Revenue Plays', href: '/revenue-plays', body: 'Defined growth motions we build and run.' },
+            { label: 'Paid Distribution', href: '/paid-distribution', body: 'Meta, YouTube and Google Ads, built to create demand.' },
+          { label: 'Organic Distribution', href: '/organic-distribution', body: 'AEO, AI search and SEO that build discovery.' },
+            { label: 'Direct Distribution', href: '/direct-distribution', body: 'Account-led outreach that creates access.' },
           ]}
         />
       </main>

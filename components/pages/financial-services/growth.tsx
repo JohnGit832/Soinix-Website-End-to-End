@@ -136,7 +136,7 @@ export function FsBusinessDevelopmentGap() {
       >
         <p>
           The gap often sits between strategy and the qualified advisor conversation. That middle layer is where
-          Revenue Activation sits.
+          Modern Distribution sits.
         </p>
       </SectionIntro>
       <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.25fr)_auto_minmax(0,0.8fr)] lg:gap-0">
@@ -156,7 +156,7 @@ export function FsBusinessDevelopmentGap() {
           <div className="flex items-center justify-between gap-3">
             <MonoLabel dark>The middle layer</MonoLabel>
             <span className="rounded-full bg-signal px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink">
-              Revenue Activation
+              Modern Distribution
             </span>
           </div>
           <TagList
@@ -383,7 +383,7 @@ export function FsNewDemandPlays() {
     <Section tone="white" labelledBy="plays-heading">
       <SectionIntro id="plays-heading" eyebrow="New Demand Plays" title="Different Markets Require Different Growth Motions.">
         <p>
-          A Revenue Play is a defined growth motion with its own market, message, and path to the advisor. Each child
+          A Distribution Play is a defined growth motion with its own market, message, and path to the advisor. Each child
           page goes deeper on how these plays run.
         </p>
       </SectionIntro>

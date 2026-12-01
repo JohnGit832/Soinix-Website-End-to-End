@@ -102,7 +102,7 @@ export default function FinancialAdvisorsPage() {
           'Advisor Capacity',
           'Current Systems',
         ]}
-        outcomes={['Where growth is most constrained', 'Where opportunity is strongest', 'Which Revenue Play is worth building first']}
+        outcomes={['Where growth is most constrained', 'Where opportunity is strongest', 'Which Distribution Play is worth building first']}
       />
       <Faq id="fa-faq-heading" title="Financial advisor growth, answered." items={FAQ} />
       <IndustryFinalCta
@@ -113,7 +113,8 @@ export default function FinancialAdvisorsPage() {
         links={[
           { label: 'Financial Services', href: '/financial-services', body: 'Organic growth for relationship-led firms.' },
           { label: 'Wealth Management', href: '/financial-services/wealth-management', body: 'Organic growth for independent RIAs.' },
-          { label: 'Revenue Activation', href: '/revenue-activation', body: 'The operating system behind growth.' },
+          { label: 'Paid Distribution', href: '/paid-distribution', body: 'Meta, YouTube and Google Ads, built to create demand.' },
+          { label: 'Organic Distribution', href: '/organic-distribution', body: 'AEO, AI search and SEO that build discovery.' },
           { label: 'How It Works', href: '/how-it-works', body: 'From opportunity to qualified conversation.' },
         ]}
       />

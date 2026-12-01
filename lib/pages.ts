@@ -7,52 +7,32 @@ export type PlannedPage = {
   section: string
 }
 
+/** Routes with their own page.tsx. The catch-all must never generate these. */
+export const DEDICATED_ROUTES = new Set([
+  '/paid-distribution',
+  '/direct-distribution',
+  '/organic-distribution',
+  '/financial-services',
+  '/financial-services/wealth-management',
+  '/financial-services/financial-advisors',
+  '/insurance-agencies',
+  '/b2b',
+  '/about',
+  '/contact',
+])
+
 const EXTRA_PAGES: PlannedPage[] = [
   {
-    href: '/solutions/new-demand',
-    title: 'New Demand',
-    description:
-      'Create new revenue opportunities across the markets, accounts, prospects, and strategic relationships you want to win next.',
-    section: 'Solutions',
-  },
-  {
-    href: '/solutions/existing-relationships',
-    title: 'Existing Relationships',
-    description:
-      'Turn more of the relationships, conversations, data, and demand already around your business into active revenue opportunities.',
-    section: 'Solutions',
+    href: '/financial-services',
+    title: 'Financial Services',
+    description: 'Modern distribution for relationship-led financial services firms.',
+    section: 'Industries',
   },
   {
     href: '/resources',
     title: 'Resources',
-    description: 'Research, frameworks and tools on market intelligence and asset growth.',
+    description: 'Research, frameworks and tools on paid, direct and organic distribution.',
     section: 'Resources',
-  },
-  // Legacy routes kept reachable for backward compatibility. Not surfaced in navigation.
-  {
-    href: '/revenue-activation',
-    title: 'Growth Infrastructure',
-    description: 'How Soinix turns market opportunity into qualified advisor conversations.',
-    section: 'About',
-  },
-  {
-    href: '/how-it-works',
-    title: 'How It Works',
-    description: 'How opportunity moves from market intelligence to a qualified advisor conversation.',
-    section: 'About',
-  },
-  {
-    href: '/revenue-plays',
-    title: 'Growth Plays',
-    description: 'The growth opportunities the infrastructure can be configured around.',
-    section: 'Solutions',
-  },
-  {
-    href: '/solutions/relationship-expansion-and-referral-activation',
-    title: 'Relationship Expansion and Referral Programs',
-    description:
-      'Find additional opportunities across the relationships you already have and turn trust into a more consistent source of introductions.',
-    section: 'Solutions',
   },
   {
     href: '/privacy',
@@ -71,14 +51,13 @@ const EXTRA_PAGES: PlannedPage[] = [
 function collect(): PlannedPage[] {
   const map = new Map<string, PlannedPage>()
   const add = (link: NavLink, section: string) => {
-    if (!map.has(link.href)) {
-      map.set(link.href, {
-        href: link.href,
-        title: link.title,
-        description: link.description,
-        section,
-      })
-    }
+    if (link.href.includes('#') || map.has(link.href)) return
+    map.set(link.href, {
+      href: link.href,
+      title: link.title,
+      description: link.description,
+      section,
+    })
   }
   for (const menu of NAV) {
     for (const group of menu.groups) {

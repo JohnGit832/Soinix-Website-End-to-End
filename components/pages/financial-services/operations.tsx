@@ -24,7 +24,7 @@ export function FsOperatingSystem() {
         layout="split"
       >
         <p>
-          Revenue Activation gives growth execution an owner. Select a starting point to see how the same system moves
+          Modern Distribution gives growth execution an owner. Select a starting point to see how the same system moves
           a new market or an existing relationship toward the advisor.
         </p>
       </SectionIntro>
@@ -354,7 +354,7 @@ export function FsInfrastructure() {
           { label: 'Communication', items: ['Email', 'Calendar', 'Scheduling'] },
           { label: 'Firm Assets', items: ['Client Segmentation', 'Approved Content', 'Marketing Systems'] },
         ]}
-        core={{ label: 'Revenue Activation', items: ['Research', 'Activation', 'Follow-Up', 'Qualification', 'Routing', 'Attribution'] }}
+        core={{ label: 'Modern Distribution', items: ['Research', 'Activation', 'Follow-Up', 'Qualification', 'Routing', 'Attribution'] }}
         output={{ label: 'Advisor', items: ['Qualified conversations', 'Clear context', 'Visible attribution'] }}
       />
       <CheckList

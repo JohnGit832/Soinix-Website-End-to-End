@@ -16,7 +16,7 @@ export function InsHero() {
       eyebrow="Commercial Insurance Growth"
       title="Build A More Repeatable Commercial New Business Engine."
       body="We build and run the systems behind target account acquisition, carrier-fit campaigns, strategic referral channels, and commercial opportunities already inside the agency, creating more qualified opportunities for producers to pursue."
-      secondary={{ label: 'Explore Commercial Revenue Plays', href: '#ins-plays' }}
+      secondary={{ label: 'Explore Commercial Distribution Plays', href: '#ins-plays' }}
       rotating={
         <RotatingText
           lead="Create more commercial opportunities through"
@@ -37,7 +37,7 @@ export function InsHero() {
       principles={[
         { title: 'Appetite-Led Growth', body: 'Build around the commercial business the agency wants and can competitively write.' },
         { title: 'Producer Leverage', body: 'Move more research, targeting, follow-up, and qualification before the producer conversation.' },
-        { title: 'Measured New Business', body: 'Understand which markets and Revenue Plays create real commercial opportunities.' },
+        { title: 'Measured New Business', body: 'Understand which markets and Distribution Plays create real commercial opportunities.' },
       ]}
       visual={
         <FlowSelector
@@ -111,7 +111,7 @@ export function InsOrganicGrowth() {
         ]}
       />
       <p className="max-w-3xl text-[16.5px] leading-relaxed text-ink/70">
-        Revenue Activation increases the agency&apos;s ownership of the deliberate growth activity it can influence.
+        Modern Distribution increases the agency&apos;s ownership of the deliberate growth activity it can influence.
       </p>
     </Section>
   )
@@ -133,7 +133,7 @@ export function InsProducerCapacity() {
       </SectionIntro>
       <LoadSplit
         person="Commercial Producer"
-        system="Revenue Activation"
+        system="Modern Distribution"
         states={['Producer owns every step', 'With a growth system']}
         handoff="Qualified producer opportunity"
         personNote="Producer time goes to the work that requires licensed expertise and relationships."
@@ -562,7 +562,7 @@ export function InsBookGrowth() {
         layout="split"
       >
         <p>
-          Revenue Activation identifies and prioritizes relationships where a broader risk conversation may be worth
+          Modern Distribution identifies and prioritizes relationships where a broader risk conversation may be worth
           having. The licensed agency team handles all coverage advice.
         </p>
       </SectionIntro>

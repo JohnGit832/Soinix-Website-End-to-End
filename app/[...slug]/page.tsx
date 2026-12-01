@@ -1,15 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { PLANNED_PAGES, findPlannedPage } from '@/lib/pages'
+import { DEDICATED_ROUTES, PLANNED_PAGES, findPlannedPage } from '@/lib/pages'
 import { SITE } from '@/lib/site'
 import { ButtonLink, Eyebrow } from '@/components/site/primitives'
 
 type Props = { params: Promise<{ slug: string[] }> }
-
-const DEDICATED_ROUTES = new Set(['/financial-services', '/financial-services/financial-advisors',
-  '/financial-services/wealth-management',
-  '/insurance-agencies',
-])
 
 export function generateStaticParams() {
   return PLANNED_PAGES.filter((page) => !DEDICATED_ROUTES.has(page.href)).map((page) => ({

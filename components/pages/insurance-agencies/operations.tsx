@@ -116,7 +116,7 @@ export function InsRevenuePlays() {
     <Section id="ins-plays" tone="cream" labelledBy="ins-plays-heading">
       <SectionIntro
         id="ins-plays-heading"
-        eyebrow="Revenue Plays"
+        eyebrow="Distribution Plays"
         title="Build The Growth Motion Around The Commercial Opportunity."
         layout="split"
       >
@@ -137,7 +137,7 @@ export function InsOperatingSystem() {
     <Section tone="ink" labelledBy="ins-system-heading" grid>
       <SectionIntro
         id="ins-system-heading"
-        eyebrow="Commercial Revenue Activation"
+        eyebrow="Commercial Modern Distribution"
         title="Put A Repeatable System Behind The Work Before Producer Discovery."
         dark
         layout="split"
@@ -153,7 +153,7 @@ export function InsOperatingSystem() {
           { name: 'Follow Up', body: 'Keep appropriate opportunities moving.' },
           { name: 'Qualify', body: 'Understand commercial fit, timing, need, decision-maker role, and genuine interest.' },
           { name: 'Route', body: 'Put the opportunity in front of the appropriate producer.' },
-          { name: 'Measure', body: 'Track which markets, partners, and Revenue Plays create meaningful commercial opportunities.' },
+          { name: 'Measure', body: 'Track which markets, partners, and Distribution Plays create meaningful commercial opportunities.' },
         ]}
         scenarios={[
           {
@@ -200,14 +200,14 @@ export function InsHandoff() {
         layout="split"
       >
         <p>
-          Revenue Activation does not replace the producer. The agency owns everything requiring licensed insurance
+          Modern Distribution does not replace the producer. The agency owns everything requiring licensed insurance
           expertise.
         </p>
       </SectionIntro>
       <OwnershipSplit
         bridge="Producer handoff"
         left={{
-          label: 'Revenue Activation',
+          label: 'Modern Distribution',
           caption: 'The work before the producer steps in.',
           items: ['Target Account', 'Research', 'Activation', 'Follow-Up', 'Qualification'],
         }}
@@ -272,7 +272,7 @@ export function InsSalesCapacity() {
         dark
         layout="split"
       >
-        <p>Revenue Activation paces and routes opportunities based on the agency&apos;s actual ability to pursue them.</p>
+        <p>Modern Distribution paces and routes opportunities based on the agency&apos;s actual ability to pursue them.</p>
       </SectionIntro>
       <Panel dark label="Routing accounts for">
         <TagList
@@ -318,7 +318,7 @@ export function InsLeadership() {
             'Which producers have capacity?',
             'Which commercial niches deserve more investment?',
             'Where are opportunities stalling?',
-            'Which Revenue Plays should we expand?',
+            'Which Distribution Plays should we expand?',
           ]}
         />
       </Panel>
@@ -344,7 +344,7 @@ export function InsInfrastructure() {
           { label: 'Agency History', items: ['Producer Notes', 'Quote History', 'Prospect Lists', 'Existing Client Data', 'Referral Records'] },
           { label: 'Market Data', items: ['Carrier Appetite Information', 'Commercial Account Data', 'Public Business Data'] },
         ]}
-        core={{ label: 'Revenue Activation', items: ['Research', 'Activation', 'Follow-Up', 'Qualification', 'Routing', 'Attribution'] }}
+        core={{ label: 'Modern Distribution', items: ['Research', 'Activation', 'Follow-Up', 'Qualification', 'Routing', 'Attribution'] }}
         output={{ label: 'Producer', items: ['Qualified opportunities', 'Account context', 'Visible attribution'] }}
       />
       <CheckList

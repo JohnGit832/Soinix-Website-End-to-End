@@ -43,7 +43,7 @@ export function FaHero() {
       visual={
         <LoadSplit
           person="Advisor"
-          system="Revenue Activation"
+          system="Modern Distribution"
           states={['Advisor carries it all', 'With a growth system']}
           autoplayMs={2600}
           handoff="Qualified discovery meeting"
@@ -77,7 +77,7 @@ export function FaCapacityProblem() {
       >
         <p>
           The issue is not that advisors do not care about growth. It is that growth tasks compete with work only the
-          advisor can perform. Revenue Activation creates ownership around the work before the advisor conversation.
+          advisor can perform. Modern Distribution creates ownership around the work before the advisor conversation.
         </p>
       </SectionIntro>
       <Contrast
