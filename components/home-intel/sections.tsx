@@ -29,10 +29,7 @@ export function HomeHero() {
                 We build and operate modern distribution for financial services and B2B firms across paid, direct
                 and organic channels.
               </p>
-              <p className="text-[16px] leading-relaxed text-background/60">
-                From Meta, YouTube and Google Ads to account-led direct outreach, AEO and SEO, we help firms reach
-                the right market, create meaningful conversations and build durable pipeline.
-              </p>
+
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <IntelButton href={SITE.bookHref}>{SITE.bookLabel}</IntelButton>
