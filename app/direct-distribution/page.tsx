@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: '/direct-distribution' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: '/direct-distribution' },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, url: '/direct-distribution' },
 }
 
 const CRUMBS = [{ label: 'Home', href: '/' }, { label: 'Capabilities' }, { label: 'Direct Distribution' }]

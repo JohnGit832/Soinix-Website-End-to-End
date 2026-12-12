@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   description:
     'Modern distribution for financial firms: paid, direct and organic channels that reach ideal clients, COIs and referral partners, and turn market attention into qualified conversations.',
   alternates: { canonical: '/financial-services' },
-  openGraph: {
+  openGraph: { images: ['/opengraph-image'],
     title: 'Financial Services Distribution & Client Acquisition | Soinix',
     description:
       'Modern distribution for financial firms: paid, direct and organic channels that reach ideal clients, COIs and referral partners, and turn market attention into qualified conversations.',

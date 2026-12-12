@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next'
-import { PLANNED_PAGES } from '@/lib/pages'
+import { DEDICATED_ROUTES } from '@/lib/pages'
 import { SITE } from '@/lib/site'
 import { getPublishedEntries } from '@/lib/blog'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const routes = [...new Set(['/', '/book', '/blog', ...PLANNED_PAGES.map((page) => page.href)])]
+  const routes = ['/', '/book', '/blog', ...DEDICATED_ROUTES]
   const pages: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${SITE.url}${route === '/' ? '' : route}`,
     changeFrequency: route === '/blog' ? 'weekly' : 'monthly',

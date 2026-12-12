@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   description:
     'Distribution for financial advisors: paid, direct and organic channels that reach niche markets, prospects and COIs, and turn attention into qualified client conversations.',
   alternates: { canonical: '/financial-services/financial-advisors' },
-  openGraph: {
+  openGraph: { images: ['/opengraph-image'],
     title: 'Financial Advisor Client Acquisition & Distribution | Soinix',
     description:
       'Distribution for financial advisors: paid, direct and organic channels that reach niche markets, prospects and COIs, and turn attention into qualified client conversations.',

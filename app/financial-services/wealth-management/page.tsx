@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   description:
     'Distribution for wealth management firms and RIAs: paid, direct and organic channels that reach business owners, executives and COIs, and create qualified client conversations.',
   alternates: { canonical: '/financial-services/wealth-management' },
-  openGraph: {
+  openGraph: { images: ['/opengraph-image'],
     title: 'Wealth Management Distribution & Client Acquisition | Soinix',
     description:
       'Distribution for wealth management firms and RIAs: paid, direct and organic channels that reach business owners, executives and COIs, and create qualified client conversations.',

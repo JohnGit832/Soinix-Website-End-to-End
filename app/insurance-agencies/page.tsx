@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   description:
     'Distribution for commercial insurance agencies: paid, direct and organic channels that reach target accounts and referral partners, and build producer pipeline.',
   alternates: { canonical: '/insurance-agencies' },
-  openGraph: {
+  openGraph: { images: ['/opengraph-image'],
     title: 'Commercial Insurance Agency Distribution & Producer Pipeline | Soinix',
     description:
       'Distribution for commercial insurance agencies: paid, direct and organic channels that reach target accounts and referral partners, and build producer pipeline.',

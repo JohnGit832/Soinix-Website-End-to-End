@@ -71,6 +71,9 @@ function collect(): PlannedPage[] {
 
 export const PLANNED_PAGES = collect()
 
+/** Planned pages without a dedicated route render a thin placeholder: crawlable links, but noindex and out of the sitemap. */
+export const PLACEHOLDER_PAGES = PLANNED_PAGES.filter((page) => !DEDICATED_ROUTES.has(page.href))
+
 export function findPlannedPage(slug: string[]) {
   const href = `/${slug.join('/')}`
   return PLANNED_PAGES.find((page) => page.href === href)

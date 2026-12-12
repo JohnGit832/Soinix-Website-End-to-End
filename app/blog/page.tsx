@@ -22,10 +22,10 @@ const DESCRIPTION =
   'Research, video guides and analysis on Modern Distribution, AEO and AI Search, paid media and direct outreach for wealth management, financial advisors, commercial insurance and B2B firms.'
 
 export const metadata: Metadata = {
-  title: 'Modern Distribution Intelligence | Soinix Blog',
+  title: { absolute: 'Modern Distribution Intelligence | Soinix Blog' },
   description: DESCRIPTION,
   alternates: { canonical: '/blog' },
-  openGraph: { title: 'Modern Distribution Intelligence | Soinix', description: DESCRIPTION, url: `${SITE.url}/blog`, type: 'website' },
+  openGraph: { images: ['/opengraph-image'], title: 'Modern Distribution Intelligence | Soinix', description: DESCRIPTION, url: `${SITE.url}/blog`, type: 'website' },
 }
 
 export default async function BlogPage() {
