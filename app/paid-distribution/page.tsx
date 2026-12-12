@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import {
   CrossCapabilities,
   DistCta,
@@ -168,6 +169,7 @@ export default function PaidDistributionPage() {
         ]}
       />
 
+      <LatestIntelligence distribution="paid" title="Paid distribution intelligence" />
       <CrossCapabilities
         current="paid"
         title="Paid works hardest when the other paths support it."

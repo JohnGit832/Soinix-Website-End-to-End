@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import { Faq, IndustryFinalCta, RelatedLinks, StartReview } from '@/components/industry/kit'
 import { JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
 import {
@@ -127,6 +128,7 @@ export default function FinancialAdvisorsPage() {
         outcomes={['Where growth is most constrained', 'Where opportunity is strongest', 'Which Distribution Play is worth building first']}
       />
       <Faq id="fa-faq-heading" title="Financial advisor growth, answered." items={FAQ} />
+      <LatestIntelligence industry="financial-advisors" title="Financial advisor intelligence" />
       <IndustryFinalCta
         title="Build A Client Acquisition System Around The Practice You Want To Grow."
         body="We'll look at your ideal clients, prospecting, referral relationships, COIs, existing pipeline, and advisor capacity to identify where a more deliberate growth system could create the strongest next move."

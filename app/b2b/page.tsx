@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import {
   CrossCapabilities,
   DistCta,
@@ -105,6 +106,7 @@ export default function B2bPage() {
         ]}
       />
 
+      <LatestIntelligence industry="b2b" title="B2B intelligence" />
       <CrossCapabilities
         title="Explore each distribution capability."
         body="Each path is a full capability on its own. For B2B companies, the advantage comes from running them together."

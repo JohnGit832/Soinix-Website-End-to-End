@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import {
   CrossCapabilities,
   DistCta,
@@ -158,6 +159,7 @@ export default function OrganicDistributionPage() {
         ]}
       />
 
+      <LatestIntelligence distribution="organic" title="Organic distribution intelligence" />
       <CrossCapabilities
         current="organic"
         title="Organic makes every other channel more credible."

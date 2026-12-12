@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import {
   CrossCapabilities,
   DistCta,
@@ -184,6 +185,7 @@ export default function DirectDistributionPage() {
         ]}
       />
 
+      <LatestIntelligence distribution="direct" title="Direct distribution intelligence" />
       <CrossCapabilities
         current="direct"
         title="Direct outreach lands better when the market already knows you."

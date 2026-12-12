@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import { Faq, IndustryFinalCta, RelatedLinks, StartReview } from '@/components/industry/kit'
 import { JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
 import {
@@ -139,6 +140,7 @@ export default function InsuranceAgenciesPage() {
         outcomes={['Where new business is most constrained', 'Where commercial opportunity is strongest', 'Which Distribution Play to build first']}
       />
       <Faq id="ins-faq-heading" title="Commercial agency growth, answered." items={FAQ} />
+      <LatestIntelligence industry="commercial-insurance" title="Commercial insurance intelligence" />
       <IndustryFinalCta
         title="Find The Commercial Distribution Play Worth Building Around Next."
         body="We'll look across your target markets, carrier appetite, referral channels, producer capacity, renewal opportunities, and existing book to identify where a more deliberate distribution system could create the strongest commercial opportunity."

@@ -1,20 +1,21 @@
 import type { MetadataRoute } from 'next'
 import { PLANNED_PAGES } from '@/lib/pages'
 import { SITE } from '@/lib/site'
-import { getPosts } from '@/lib/blog'
+import { getPublishedEntries } from '@/lib/blog'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [...new Set(['/', '/book', '/blog', ...PLANNED_PAGES.map((page) => page.href)])]
   const pages: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${SITE.url}${route === '/' ? '' : route}`,
     changeFrequency: route === '/blog' ? 'weekly' : 'monthly',
     priority: route === '/' ? 1 : 0.7,
   }))
-  const posts: MetadataRoute.Sitemap = getPosts()
-    .filter((post) => post.index !== false)
-    .map((post) => ({
-      url: `${SITE.url}/blog/${post.slug}`,
-      lastModified: new Date(post.updatedAt ?? post.publishedAt),
+  const entries = await getPublishedEntries()
+  const posts: MetadataRoute.Sitemap = entries
+    .filter((e) => !e.data.noindex && !e.data.canonical)
+    .map((e) => ({
+      url: `${SITE.url}/blog/${e.slug}`,
+      lastModified: new Date(e.data.updated ?? e.data.date ?? Date.now()),
       changeFrequency: 'monthly',
       priority: 0.6,
     }))
