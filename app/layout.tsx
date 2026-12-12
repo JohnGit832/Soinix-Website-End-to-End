@@ -6,6 +6,15 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import './globals.css'
 
+/** Only the production deployment (soinix.com) is indexable. Preview and development builds are noindex. */
+const IS_INDEXABLE_DEPLOYMENT = process.env.VERCEL_ENV === 'production'
+
+/**
+ * Motion components server-render their initial state (opacity 0) and animate in after hydration.
+ * Without JavaScript that state never changes, so reveal it. JS-enabled visitors are unaffected.
+ */
+const NO_SCRIPT_REVEAL = '[style*="opacity:0"]{opacity:1!important;transform:none!important}'
+
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
@@ -29,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
   },
-  robots: { index: true, follow: true },
+  robots: IS_INDEXABLE_DEPLOYMENT ? { index: true, follow: true } : { index: false, follow: false },
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
@@ -53,6 +62,9 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} bg-background`} suppressHydrationWarning>
       <head>
         <link rel="describedby" href={`${SITE.url}/llms.txt`} type="text/plain" />
+        <noscript>
+          <style>{NO_SCRIPT_REVEAL}</style>
+        </noscript>
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <a

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     'A focused conversation around your market, growth priorities, and current systems, and which distribution paths may be worth building first.',
   alternates: { canonical: '/book' },
-  openGraph: { title: 'Discuss Your Distribution Strategy | Soinix', url: '/book' },
+  openGraph: { images: ['/opengraph-image'], title: 'Discuss Your Distribution Strategy | Soinix', url: '/book' },
 }
 
 const COVERED = [

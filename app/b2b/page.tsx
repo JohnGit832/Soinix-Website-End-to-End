@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import {
   CrossCapabilities,
   DistCta,
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: '/b2b' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: '/b2b' },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, url: '/b2b' },
 }
 
 const CRUMBS = [{ label: 'Home', href: '/' }, { label: 'Industries' }, { label: 'B2B' }]
@@ -105,6 +106,7 @@ export default function B2bPage() {
         ]}
       />
 
+      <LatestIntelligence industry="b2b" title="B2B intelligence" />
       <CrossCapabilities
         title="Explore each distribution capability."
         body="Each path is a full capability on its own. For B2B companies, the advantage comes from running them together."

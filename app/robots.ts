@@ -23,6 +23,9 @@ const SEARCH_AND_RETRIEVAL_AGENTS = [
 const TRAINING_AGENTS = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot']
 
 export default function robots(): MetadataRoute.Robots {
+  if (process.env.VERCEL_ENV !== 'production') {
+    return { rules: [{ userAgent: '*', disallow: '/' }] }
+  }
   return {
     rules: [
       { userAgent: SEARCH_AND_RETRIEVAL_AGENTS, allow: '/' },

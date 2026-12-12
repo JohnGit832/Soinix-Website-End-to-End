@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: '/' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE.url },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, url: SITE.url },
 }
 
 const schema = [

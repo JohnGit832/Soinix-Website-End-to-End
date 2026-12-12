@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: page.title,
     description: page.description,
     alternates: { canonical: page.href },
-    openGraph: { title: `${page.title} | Soinix`, description: page.description, url: page.href },
+    robots: { index: false, follow: true },
+    openGraph: { images: ['/opengraph-image'], title: `${page.title} | Soinix`, description: page.description, url: page.href },
   }
 }
 

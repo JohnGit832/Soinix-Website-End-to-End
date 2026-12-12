@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import { Faq, IndustryFinalCta, RelatedLinks, StartReview } from '@/components/industry/kit'
 import { JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
 import {
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   description:
     'Distribution for wealth management firms and RIAs: paid, direct and organic channels that reach business owners, executives and COIs, and create qualified client conversations.',
   alternates: { canonical: '/financial-services/wealth-management' },
-  openGraph: {
+  openGraph: { images: ['/opengraph-image'],
     title: 'Wealth Management Distribution & Client Acquisition | Soinix',
     description:
       'Distribution for wealth management firms and RIAs: paid, direct and organic channels that reach business owners, executives and COIs, and create qualified client conversations.',
@@ -125,6 +126,7 @@ export default function WealthManagementPage() {
         outcomes={['Where growth is most constrained', 'Where opportunity is strongest', 'What should be built first']}
       />
       <Faq id="wm-faq-heading" title="Wealth management growth, answered." items={FAQ} />
+      <LatestIntelligence industry="wealth-management" title="Wealth management intelligence" />
       <IndustryFinalCta
         title="Find The Organic Growth Opportunity Worth Building Around Next."
         body="We'll look across your ideal-client markets, new client acquisition channels, COI relationships, advisor capacity, and existing opportunities to identify where a more deliberate distribution system could create the strongest next move."

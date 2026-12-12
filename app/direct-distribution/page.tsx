@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import {
   CrossCapabilities,
   DistCta,
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: '/direct-distribution' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: '/direct-distribution' },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, url: '/direct-distribution' },
 }
 
 const CRUMBS = [{ label: 'Home', href: '/' }, { label: 'Capabilities' }, { label: 'Direct Distribution' }]
@@ -184,6 +185,7 @@ export default function DirectDistributionPage() {
         ]}
       />
 
+      <LatestIntelligence distribution="direct" title="Direct distribution intelligence" />
       <CrossCapabilities
         current="direct"
         title="Direct outreach lands better when the market already knows you."

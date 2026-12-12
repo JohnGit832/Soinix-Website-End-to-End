@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import {
   CrossCapabilities,
   DistCta,
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: '/organic-distribution' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: '/organic-distribution' },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, url: '/organic-distribution' },
 }
 
 const CRUMBS = [{ label: 'Home', href: '/' }, { label: 'Capabilities' }, { label: 'Organic Distribution' }]
@@ -158,6 +159,7 @@ export default function OrganicDistributionPage() {
         ]}
       />
 
+      <LatestIntelligence distribution="organic" title="Organic distribution intelligence" />
       <CrossCapabilities
         current="organic"
         title="Organic makes every other channel more credible."
