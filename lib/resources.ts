@@ -1,5 +1,6 @@
 import { cache } from 'react'
 import { cms } from '@/lib/cms'
+import { SITE } from '@/lib/site'
 import { resourceHref, shortTitle, type ResourceSummary } from '@/lib/resources-taxonomy'
 
 type ResourceEntries = Awaited<ReturnType<typeof cms.getEntries<'resources'>>>
@@ -11,6 +12,7 @@ const WORDS_PER_MINUTE = 230
 
 function readingMinutes(entry: ResourceEntry) {
   const d = entry.data
+  if (d.readingTime) return d.readingTime
   const parts: string[] = [entry.body, d.standfirst, ...d.keyTakeaways]
   for (const b of d.blocks) {
     parts.push(b.heading ?? '', b.body ?? '', b.requirements ?? '', b.verify ?? '', b.limits ?? '', b.prompt ?? '')
@@ -94,6 +96,18 @@ export async function getRelatedResources(entry: ResourceEntry, limit = 3) {
 
 export function findAsset(entry: ResourceEntry, assetId: string) {
   return entry.data.assets.find((a) => a.id === assetId) ?? null
+}
+
+/** Public download URL as configured: a site path or an external https link. Null for protected assets. */
+export function publicAssetHref(asset: ResourceAsset) {
+  return asset.access === 'public' && asset.url ? asset.url : null
+}
+
+/** Fully qualified public URL for emails and structured data. Site paths resolve against the production domain. */
+export function absolutePublicAssetUrl(asset: ResourceAsset) {
+  const href = publicAssetHref(asset)
+  if (!href) return null
+  return href.startsWith('/') ? `${SITE.url}${href}` : href
 }
 
 /** Table of contents: every block with both an anchor and a heading. */

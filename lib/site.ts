@@ -187,11 +187,6 @@ export const NAV: NavMenu[] = [
             description: 'Free guides, toolkits and checklists for AI agents and Claude.',
             href: '/resources/ai',
           },
-          {
-            title: 'The Claude Power Stack',
-            description: 'Five GitHub tools to extend Claude Code and AI agents.',
-            href: '/resources/ai/claude-power-stack',
-          },
         ],
       },
       {

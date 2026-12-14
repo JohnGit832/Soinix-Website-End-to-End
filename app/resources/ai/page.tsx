@@ -4,7 +4,6 @@ import { getPublishedResources } from '@/lib/resources'
 import { RESOURCE_CATEGORIES, RESOURCES_PATH } from '@/lib/resources-taxonomy'
 import { DistCta, JsonLd, ORGANIZATION_REF, breadcrumbSchema } from '@/components/distribution/kit'
 import { ResourceLibrary } from '@/components/resources/resource-library'
-import { ResourceCover } from '@/components/resources/resource-cover'
 import Link from 'next/link'
 
 const TITLE = 'Free AI Resources: Guides and Toolkits for AI Agents'
@@ -25,7 +24,6 @@ export const metadata: Metadata = {
 
 export default async function ResourcesHubPage() {
   const resources = await getPublishedResources()
-  const featured = resources.find((r) => r.featured) ?? resources[0]
   const url = `${SITE.url}${RESOURCES_PATH}`
 
   const schema = [
@@ -72,28 +70,6 @@ export default async function ResourcesHubPage() {
           </ul>
         </div>
       </header>
-
-      {featured ? (
-        <section aria-labelledby="featured-heading" className="surface-teal relative overflow-hidden py-16 md:py-24">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-dark opacity-60" />
-          <div className="container-site relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="flex flex-col gap-6 lg:col-span-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Featured resource</p>
-              <h2 id="featured-heading" className="text-display text-balance font-medium text-background">{featured.title}</h2>
-              <p className="max-w-xl text-pretty text-[17px] leading-relaxed text-background/80">{featured.description}</p>
-              <Link
-                href={featured.href}
-                className="inline-flex min-h-12 w-fit items-center rounded-[4px] bg-signal px-5 text-[15px] font-medium text-ink transition-opacity hover:opacity-90"
-              >
-                Read the free guide
-              </Link>
-            </div>
-            <div className="mx-auto w-full max-w-[360px] lg:col-span-4 lg:col-start-9">
-              <ResourceCover resource={featured} size="hero" className="bg-[#004a42]" />
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       <ResourceLibrary resources={resources} />
 

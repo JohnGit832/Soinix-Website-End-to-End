@@ -1,5 +1,5 @@
 import { Resend } from 'resend'
-import { findAsset, getPublishedResource } from '@/lib/resources'
+import { absolutePublicAssetUrl, findAsset, getPublishedResource } from '@/lib/resources'
 import { createDownloadUrl, downloadsConfigured } from '@/lib/resource-access'
 import { clientIp, rateLimit } from '@/lib/rate-limit'
 import { resourceHref } from '@/lib/resources-taxonomy'
@@ -19,10 +19,6 @@ function clean(value: unknown, max: number) {
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
-}
-
-function siteOrigin(request: Request) {
-  return process.env.VERCEL_ENV === 'production' ? SITE.url : new URL(request.url).origin
 }
 
 export async function POST(request: Request) {
@@ -56,15 +52,25 @@ export async function POST(request: Request) {
 
   const entry = await getPublishedResource(resourceSlug)
   const asset = entry ? findAsset(entry, assetId) : null
-  if (!entry || !asset) return Response.json({ error: 'This resource is not available.' }, { status: 404 })
-
-  if (!downloadsConfigured()) {
-    console.error('[resources] RESOURCE_DOWNLOAD_SECRET is missing or shorter than 32 characters')
-    return Response.json({ error: 'Downloads are temporarily unavailable. Please try again later.' }, { status: 503 })
+  if (!entry || !asset || !asset.emailDelivery) {
+    return Response.json({ error: 'This resource is not available.' }, { status: 404 })
   }
 
-  const downloadUrl = createDownloadUrl(siteOrigin(request), entry.slug, asset.id, asset.linkValidDays)
-  if (!downloadUrl) return Response.json({ error: 'Downloads are temporarily unavailable.' }, { status: 503 })
+  const isProtected = asset.access === 'protected'
+  let downloadUrl: string | null
+  if (isProtected) {
+    if (!asset.file || !downloadsConfigured()) {
+      console.error('[resources] protected asset needs a file and RESOURCE_DOWNLOAD_SECRET (32+ chars)')
+      return Response.json({ error: 'Downloads are temporarily unavailable. Please try again later.' }, { status: 503 })
+    }
+    downloadUrl = createDownloadUrl(SITE.url, entry.slug, asset.id, asset.linkValidDays)
+  } else {
+    downloadUrl = absolutePublicAssetUrl(asset)
+  }
+  if (!downloadUrl) {
+    console.error('[resources] no download URL configured for', entry.slug, asset.id)
+    return Response.json({ error: 'Downloads are temporarily unavailable.' }, { status: 503 })
+  }
 
   const attributionInput = (payload.attribution ?? {}) as Record<string, unknown>
   const attribution = Object.fromEntries(
@@ -78,10 +84,12 @@ export async function POST(request: Request) {
 
   const resend = new Resend(process.env.RESEND_API_KEY)
   const title = entry.data.title
-  const pageUrl = `${siteOrigin(request)}${resourceHref(entry.slug)}`
+  const pageUrl = `${SITE.url}${resourceHref(entry.slug)}`
   const greeting = firstName ? `Hi ${firstName},` : 'Hi,'
   const intro = asset.emailIntro ?? `Here is your copy of ${title}.`
-  const expiry = `The link works for ${asset.linkValidDays} day${asset.linkValidDays === 1 ? '' : 's'}.`
+  const expiry = isProtected
+    ? `The link works for ${asset.linkValidDays} day${asset.linkValidDays === 1 ? '' : 's'}.`
+    : 'Keep this email to come back to it whenever you need it.'
 
   const text = [
     greeting,
