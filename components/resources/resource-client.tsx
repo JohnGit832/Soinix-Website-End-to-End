@@ -77,6 +77,18 @@ export function DownloadButton({
   )
 }
 
+// Google Drive serves the file with Content-Disposition: attachment, so a same-tab
+// navigation downloads it without leaving the page (and avoids popup blockers after the async submit).
+function startDownload(url: string) {
+  const link = document.createElement('a')
+  link.href = url
+  if (url.startsWith('/')) link.download = ''
+  else link.rel = 'noopener'
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+}
+
 type DeliveryState =
   | { status: 'idle' }
   | { status: 'sending' }
@@ -115,6 +127,7 @@ export function EmailDelivery({ resource, asset }: { resource: string; asset: st
       }
       track('resource_form_success', { resource, asset, emailed: Boolean(data.emailed) })
       setState({ status: 'done', emailed: Boolean(data.emailed), downloadUrl: data.downloadUrl })
+      if (data.downloadUrl) startDownload(data.downloadUrl)
     } catch {
       setState({ status: 'error', message: 'We could not reach the server. Check your connection and try again.' })
     }
@@ -129,18 +142,18 @@ export function EmailDelivery({ resource, asset }: { resource: string; asset: st
         <div className="flex flex-col gap-1">
           <p className="text-[17px] font-medium text-background">{state.emailed ? 'Check your inbox.' : 'Your guide is ready.'}</p>
           <p className="text-pretty text-[15px] leading-relaxed text-background/75">
-            {state.emailed ? 'The guide is on its way. ' : 'We could not send the email just now. '}
-            {state.downloadUrl ? (
-              <a
-                href={state.downloadUrl}
-                onClick={() => track('resource_download_click', { resource, asset, source: 'email-form' })}
-                className="font-medium text-signal underline underline-offset-2"
-              >
-                Download it here
-              </a>
-            ) : null}
-            {state.downloadUrl ? ' anytime.' : null}
+            {state.emailed ? 'The guide is on its way to your inbox. ' : 'We could not send the email just now. '}
+            {state.downloadUrl ? 'Your download has started. If it did not, use the button below.' : null}
           </p>
+          {state.downloadUrl ? (
+            <DownloadButton
+              resource={resource}
+              asset={asset}
+              href={state.downloadUrl}
+              label="Download the PDF"
+              className="mt-3 self-start"
+            />
+          ) : null}
         </div>
       </div>
     )
