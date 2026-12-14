@@ -54,6 +54,105 @@ export const SERIES_SLUGS = ['ai-search-by-industry', 'paid-distribution-by-indu
 
 const durationPattern = /^\d{1,2}:\d{2}(:\d{2})?$/
 
+/*
+ * Resource library taxonomy. Labels live in lib/resources-taxonomy.ts.
+ */
+export const RESOURCE_TYPE_SLUGS = [
+  'guide',
+  'playbook',
+  'toolkit',
+  'template',
+  'checklist',
+  'framework',
+  'report',
+  'prompt-library',
+  'worksheet',
+  'tutorial',
+  'video',
+  'case-study',
+] as const
+
+export const RESOURCE_CATEGORY_SLUGS = [
+  'ai-agents',
+  'claude',
+  'ai-coding',
+  'ai-research',
+  'ai-security',
+  'automation',
+  'content-creation',
+  'growth-distribution',
+] as const
+
+export const RESOURCE_AUDIENCE_SLUGS = ['founders', 'developers', 'marketers', 'operators', 'agencies', 'growth-teams'] as const
+
+export const RESOURCE_LEVEL_SLUGS = ['beginner', 'intermediate', 'advanced'] as const
+
+export const RESOURCE_BLOCK_TYPES = [
+  'section',
+  'tool',
+  'steps',
+  'checklist',
+  'prompt',
+  'code',
+  'callout',
+  'table',
+  'image',
+  'video',
+  'download',
+] as const
+
+const resourceLink = z.object({ label: z.string(), url: fields.url() })
+
+/* Private files live in content/resources/assets/<folder>/<file>. Never under public/. */
+const assetPathPattern = /^[a-z0-9-]+\/[a-z0-9-]+\.(pdf|zip|docx|xlsx|pptx|csv|png|jpg|md|txt)$/
+
+const resourceBlock = z.object({
+  type: z.enum(RESOURCE_BLOCK_TYPES),
+  id: z.string().regex(/^[a-z0-9-]+$/, 'Lowercase letters, numbers and hyphens').optional().describe('Anchor ID. Headed blocks appear in the table of contents.'),
+  eyebrow: z.string().optional(),
+  heading: z.string().optional(),
+  body: fields.markdown().optional(),
+  number: z.string().optional().describe('Tool blocks: display number, e.g. 01.'),
+  category: z.string().optional().describe('Tool blocks: short category line.'),
+  repo: fields.url().optional().describe('Tool blocks: primary repository URL.'),
+  flow: z.array(z.string()).default([]).describe('Tool blocks: how it works, as an ordered chain.'),
+  useCases: z.array(z.object({ title: z.string(), body: z.string() })).default([]),
+  requirements: fields.markdown().optional(),
+  steps: z.array(z.string()).default([]),
+  commands: z
+    .array(z.object({ label: z.string().optional(), language: z.string().default('bash'), code: fields.textarea() }))
+    .default([]),
+  prompt: fields.textarea().optional(),
+  verify: fields.markdown().optional(),
+  limits: fields.markdown().optional(),
+  sources: z.array(resourceLink).default([]),
+  items: z.array(z.string()).default([]).describe('Checklist and step items.'),
+  tone: z.enum(['note', 'warning', 'tip']).default('note'),
+  columns: z.array(z.string()).default([]),
+  rows: z.array(z.object({ cells: z.array(z.string()) })).default([]),
+  src: fields.image().optional(),
+  alt: z.string().optional(),
+  caption: z.string().optional(),
+  videoUrl: fields.url().optional(),
+  asset: z.string().optional().describe('Download blocks: asset ID to place inline.'),
+})
+
+const resourceAsset = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  file: z.string().regex(assetPathPattern, 'Use <folder>/<file>.<ext> inside content/resources/assets'),
+  downloadName: z.string().optional().describe('File name the visitor receives.'),
+  format: z.string().default('PDF'),
+  pages: z.number().int().positive().optional(),
+  access: z.enum(['email', 'direct']).default('email'),
+  ctaLabel: z.string().default('Get the free guide'),
+  formHeadline: z.string().optional(),
+  formDescription: z.string().optional(),
+  emailSubject: z.string().optional(),
+  emailIntro: fields.textarea().optional(),
+  linkValidDays: z.number().int().min(1).max(30).default(7),
+})
+
 export default defineConfig({
   collections: {
     blog: defineCollection({
@@ -89,6 +188,34 @@ export default defineConfig({
         leadMagnet: z
           .object({ title: z.string(), benefit: z.string(), format: z.string().default('PDF') })
           .optional(),
+        related: z.array(z.string()).default([]),
+      }),
+    }),
+    resources: defineCollection({
+      label: 'AI Resources',
+      schema: defaultSchema.extend({
+        standfirst: fields.textarea().describe('One or two sentences under the H1: what it is, who it helps, what they get.'),
+        seoTitle: z.string().optional(),
+        canonical: fields.url().optional(),
+        updated: fields.date().optional(),
+        featured: z.boolean().default(false),
+        noindex: z.boolean().default(false),
+        aliases: z.array(z.string().regex(/^[a-z0-9-]+$/)).default([]).describe('Previous slugs. They redirect permanently to this resource.'),
+        resourceType: z.enum(RESOURCE_TYPE_SLUGS),
+        categories: z.array(z.enum(RESOURCE_CATEGORY_SLUGS)).min(1),
+        audiences: z.array(z.enum(RESOURCE_AUDIENCE_SLUGS)).default([]),
+        level: z.enum(RESOURCE_LEVEL_SLUGS).default('beginner'),
+        series: z.string().optional().describe('Series label, e.g. AI Resource Series / Vol. 01'),
+        coverItems: z.array(z.string()).default([]).describe('Short labels shown on the generated cover, up to five.'),
+        thumbnailAlt: z.string().optional(),
+        ogImage: fields.image().optional(),
+        keyTakeaways: z.array(z.string()).default([]),
+        includes: z.array(z.string()).default([]).describe('What is inside the download.'),
+        previews: z.array(z.object({ src: fields.image(), alt: z.string() })).default([]),
+        blocks: z.array(resourceBlock).default([]),
+        assets: z.array(resourceAsset).default([]),
+        faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+        disclaimer: fields.markdown().optional(),
         related: z.array(z.string()).default([]),
       }),
     }),

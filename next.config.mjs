@@ -37,6 +37,11 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Gated resource files live outside public/ and are read by the API routes at request time.
+  outputFileTracingIncludes: {
+    '/**': ['./.v0-cms/**/*.md'],
+    '/api/resources/**': ['./content/resources/assets/**/*'],
+  },
   async redirects() {
     return LEGACY_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true }))
   },
