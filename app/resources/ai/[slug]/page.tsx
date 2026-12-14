@@ -9,17 +9,20 @@ import {
   getPublishedResource,
   getPublishedResourceEntries,
   getRelatedResources,
+  absolutePublicAssetUrl,
   getResourceSummary,
+  publicAssetHref,
   resourceToc,
 } from '@/lib/resources'
 import { RESOURCE_AUDIENCES, RESOURCE_CATEGORIES, RESOURCES_PATH } from '@/lib/resources-taxonomy'
-import { formatPostDate } from '@/lib/blog-taxonomy'
+import { Clock } from 'lucide-react'
 import { DistCta, JsonLd, ORGANIZATION_REF, breadcrumbSchema } from '@/components/distribution/kit'
 import { ReadingProgress, ShareLink, TableOfContents } from '@/components/blog/article-client'
 import { ArticleFaq, KeyTakeaways } from '@/components/blog/article-parts'
-import { DownloadPanel, ResourceBlocks } from '@/components/resources/resource-blocks'
+import { ResourceBlocks } from '@/components/resources/resource-blocks'
+import { DownloadButton, EmailDelivery } from '@/components/resources/resource-client'
 import { ResourceCover } from '@/components/resources/resource-cover'
-import { ResourceCard, resourceMeta } from '@/components/resources/resource-card'
+import { ResourceCard } from '@/components/resources/resource-card'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -67,10 +70,14 @@ export default async function ResourcePage({ params }: Props) {
   const summary = getResourceSummary(entry)
   const related = await getRelatedResources(entry)
   const primary = d.assets[0]
+  const primaryHref = primary ? publicAssetHref(primary) : null
+  const primaryUrl = primary ? absolutePublicAssetUrl(primary) : null
   const path = `${RESOURCES_PATH}/${entry.slug}`
   const url = `${SITE.url}${path}`
+  const tocItems = resourceToc(entry)
+  const instructionsId = tocItems[0]?.id ?? 'article-content'
   const toc = [
-    ...resourceToc(entry).map((t) => ({ id: t.id, title: t.label })),
+    ...tocItems.map((t) => ({ id: t.id, title: t.label })),
     ...(d.faqs.length ? [{ id: 'faq', title: 'Frequently asked questions' }] : []),
   ]
 
@@ -109,6 +116,7 @@ export default async function ResourcePage({ params }: Props) {
               '@type': 'MediaObject',
               encodingFormat: primary.format === 'PDF' ? 'application/pdf' : primary.format,
               name: primary.title,
+              ...(primaryUrl ? { contentUrl: primaryUrl } : {}),
             },
           }
         : {}),
@@ -139,43 +147,41 @@ export default async function ResourcePage({ params }: Props) {
                 </ol>
               </nav>
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-background">
-                {resourceMeta(summary).join(' / ')}
+                {d.label ?? RESOURCE_CATEGORIES[d.categories[0]] ?? 'Free resource'}
               </p>
-              <h1 className="text-hero text-balance font-medium text-background">{d.title}</h1>
-              <p className="text-lede max-w-2xl text-pretty text-background/75">{d.standfirst}</p>
-              <div className="flex flex-wrap items-center gap-4">
-                {primary ? (
-                  <a
-                    href={`#download-${primary.id}`}
-                    className="inline-flex min-h-12 items-center rounded-[4px] bg-background px-5 text-[15px] font-medium text-ink transition-opacity hover:opacity-90"
-                  >
-                    {primary.ctaLabel}
-                  </a>
+              <h1 className="flex flex-col gap-4">
+                <span className="text-[20px] font-medium tracking-tight text-background/70 md:text-[22px]">{d.title}</span>
+                <span className="text-hero text-balance font-medium text-background">{d.headline ?? d.title}</span>
+              </h1>
+              <div className="flex max-w-2xl flex-col gap-4">
+                {d.standfirst.split(/\n\s*\n/).map((para) => (
+                  <p key={para} className="text-lede text-pretty text-background/75">{para.trim()}</p>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                {primaryHref && primary ? (
+                  <DownloadButton
+                    resource={entry.slug}
+                    asset={primary.id}
+                    href={primaryHref}
+                    label={primary.ctaLabel}
+                    downloadName={primary.downloadName}
+                    variant="light"
+                  />
                 ) : null}
-                <a href="#start-here" className="inline-flex min-h-12 items-center px-1 text-[15px] font-medium text-background underline decoration-background/30 underline-offset-4 hover:decoration-background">
-                  Read it on this page
+                <a
+                  href={`#${instructionsId}`}
+                  className="inline-flex min-h-12 items-center px-1 text-[15px] font-medium text-background underline decoration-background/30 underline-offset-4 hover:decoration-background"
+                >
+                  Read the Setup Instructions
                 </a>
               </div>
-              <dl className="flex flex-wrap gap-x-10 gap-y-4 border-t border-background/20 pt-6">
-                <div className="flex flex-col gap-1">
-                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-background/50">By</dt>
-                  <dd className="text-[15px] text-background">{SITE.name}</dd>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-background/50">{d.updated ? 'Updated' : 'Published'}</dt>
-                  <dd className="text-[15px] text-background">
-                    <time dateTime={d.updated ?? d.date}>{formatPostDate(d.updated ?? d.date ?? '')}</time>
-                  </dd>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-background/50">Reading time</dt>
-                  <dd className="text-[15px] text-background">{summary.readingMinutes} min</dd>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-background/50">Price</dt>
-                  <dd className="text-[15px] text-background">Free</dd>
-                </div>
-              </dl>
+              <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-background/60">
+                <Clock aria-hidden="true" className="size-3.5" />
+                {summary.readingMinutes} min read
+                {primary ? <span aria-hidden="true">/</span> : null}
+                {primary ? [primary.format, primary.pages ? `${primary.pages} pages` : null, primary.size].filter(Boolean).join(' / ') : null}
+              </p>
             </div>
             <div className="mx-auto w-full max-w-[380px] lg:col-span-4 lg:col-start-9">
               {d.previews[0] ? (
@@ -203,7 +209,7 @@ export default async function ResourcePage({ params }: Props) {
               </div>
             </aside>
 
-            <div className="flex min-w-0 max-w-[760px] flex-col gap-14 lg:col-span-8 lg:col-start-5">
+            <div id="article-content" className="flex min-w-0 max-w-[760px] scroll-mt-28 flex-col gap-14 lg:col-span-8 lg:col-start-5">
               {entry.body.trim() ? <Content markdown={entry.body} className="article-prose text-[18px]" /> : null}
               {d.keyTakeaways.length ? <KeyTakeaways items={d.keyTakeaways} /> : null}
 
@@ -222,13 +228,25 @@ export default async function ResourcePage({ params }: Props) {
 
               <ResourceBlocks blocks={d.blocks} resource={entry.slug} title={summary.shortTitle} assets={d.assets} />
 
-              {primary ? (
-                <div id={`download-${primary.id}`} className="scroll-mt-28">
-                  <DownloadPanel resource={entry.slug} asset={primary} title={summary.shortTitle} includes={d.includes} />
-                </div>
-              ) : null}
-
               {d.faqs.length ? <ArticleFaq items={d.faqs} /> : null}
+
+              {d.closing ? <Content markdown={d.closing} className="article-prose text-[18px]" /> : null}
+
+              {primary?.emailDelivery && primaryHref ? (
+                <section
+                  id="get-the-guide"
+                  aria-labelledby="inbox-heading"
+                  className="surface-teal flex scroll-mt-28 flex-col gap-5 rounded-[4px] p-6 md:p-8"
+                >
+                  <div className="flex flex-col gap-2">
+                    <h2 id="inbox-heading" className="text-[22px] font-medium tracking-tight text-background">Want a copy in your inbox?</h2>
+                    <p className="text-pretty text-[15.5px] leading-relaxed text-background/75">
+                      {"We'll send you the complete guide so you can come back to it whenever you need it."}
+                    </p>
+                  </div>
+                  <EmailDelivery resource={entry.slug} asset={primary.id} />
+                </section>
+              ) : null}
 
               {d.disclaimer ? (
                 <aside aria-label="Disclaimer" className="border-t border-background/20 pt-6">

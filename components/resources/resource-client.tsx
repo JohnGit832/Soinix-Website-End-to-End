@@ -3,7 +3,7 @@
 import { useId, useState } from 'react'
 import Link from 'next/link'
 import { track } from '@vercel/analytics'
-import { ArrowDown, Check, Copy, Download, Loader2 } from 'lucide-react'
+import { Check, Copy, Download, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
@@ -42,25 +42,50 @@ function readAttribution() {
   return out
 }
 
-type GateState =
+export function DownloadButton({
+  resource,
+  asset,
+  href,
+  label,
+  downloadName,
+  variant = 'signal',
+  className,
+}: {
+  resource: string
+  asset: string
+  href: string
+  label: string
+  downloadName?: string
+  variant?: 'signal' | 'light'
+  className?: string
+}) {
+  const sameOrigin = href.startsWith('/')
+  return (
+    <a
+      href={href}
+      {...(sameOrigin ? { download: downloadName ?? true } : { rel: 'noopener' })}
+      onClick={() => track('resource_download_click', { resource, asset })}
+      className={cn(
+        'inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] px-6 text-[15px] font-medium transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal',
+        variant === 'signal' ? 'bg-signal text-ink' : 'bg-background text-ink',
+        className,
+      )}
+    >
+      <Download aria-hidden="true" className="size-4" />
+      {label}
+    </a>
+  )
+}
+
+type DeliveryState =
   | { status: 'idle' }
   | { status: 'sending' }
   | { status: 'done'; emailed: boolean; downloadUrl?: string }
   | { status: 'error'; message: string; field?: 'email' }
 
-export function ResourceGate({
-  resource,
-  asset,
-  ctaLabel,
-  format,
-}: {
-  resource: string
-  asset: string
-  ctaLabel: string
-  format: string
-}) {
+export function EmailDelivery({ resource, asset }: { resource: string; asset: string }) {
   const id = useId()
-  const [state, setState] = useState<GateState>({ status: 'idle' })
+  const [state, setState] = useState<DeliveryState>({ status: 'idle' })
   const [requestId] = useState(() => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : ''))
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -78,7 +103,6 @@ export function ResourceGate({
           asset,
           requestId,
           email: form.get('email'),
-          firstName: form.get('firstName'),
           consent: form.get('consent') === 'on',
           company_url: form.get('company_url'),
           attribution: readAttribution(),
@@ -98,30 +122,26 @@ export function ResourceGate({
 
   if (state.status === 'done') {
     return (
-      <div role="status" className="flex flex-col gap-5">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-signal text-ink">
-            <Check aria-hidden="true" className="size-4" />
-          </span>
-          <div className="flex flex-col gap-1">
-            <p className="text-[18px] font-medium text-background">Your guide is ready.</p>
-            <p className="text-pretty text-[15px] leading-relaxed text-background/75">
-              {state.emailed
-                ? 'We also sent a copy to your inbox. The link stays valid for 7 days.'
-                : 'Download it below. If you do not see our email, the link here works the same way.'}
-            </p>
-          </div>
+      <div role="status" className="flex items-start gap-3">
+        <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-signal text-ink">
+          <Check aria-hidden="true" className="size-4" />
+        </span>
+        <div className="flex flex-col gap-1">
+          <p className="text-[17px] font-medium text-background">{state.emailed ? 'Check your inbox.' : 'Your guide is ready.'}</p>
+          <p className="text-pretty text-[15px] leading-relaxed text-background/75">
+            {state.emailed ? 'The guide is on its way. ' : 'We could not send the email just now. '}
+            {state.downloadUrl ? (
+              <a
+                href={state.downloadUrl}
+                onClick={() => track('resource_download_click', { resource, asset, source: 'email-form' })}
+                className="font-medium text-signal underline underline-offset-2"
+              >
+                Download it here
+              </a>
+            ) : null}
+            {state.downloadUrl ? ' anytime.' : null}
+          </p>
         </div>
-        {state.downloadUrl ? (
-          <a
-            href={state.downloadUrl}
-            onClick={() => track('resource_download_click', { resource, asset })}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] bg-signal px-5 text-[15px] font-medium text-ink transition-opacity hover:opacity-90"
-          >
-            <Download aria-hidden="true" className="size-4" />
-            Download the {format}
-          </a>
-        ) : null}
       </div>
     )
   }
@@ -130,41 +150,35 @@ export function ResourceGate({
   const emailError = state.status === 'error' && state.field === 'email'
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} className="flex flex-col gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${id}-name`} className="text-[13px] font-medium text-background/85">
-            First name <span className="font-normal text-background/55">(optional)</span>
-          </label>
-          <input
-            id={`${id}-name`}
-            name="firstName"
-            type="text"
-            autoComplete="given-name"
-            maxLength={80}
-            className="h-12 rounded-[4px] border border-background/30 bg-transparent px-4 text-[15px] text-background placeholder:text-background/45 focus:border-signal focus:outline-none"
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${id}-email`} className="text-[13px] font-medium text-background/85">
-            Email
-          </label>
-          <input
-            id={`${id}-email`}
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            inputMode="email"
-            maxLength={254}
-            aria-invalid={emailError || undefined}
-            aria-describedby={emailError ? `${id}-error` : undefined}
-            className={cn(
-              'h-12 rounded-[4px] border bg-transparent px-4 text-[15px] text-background placeholder:text-background/45 focus:border-signal focus:outline-none',
-              emailError ? 'border-signal' : 'border-background/30',
-            )}
-          />
-        </div>
+    <form onSubmit={onSubmit} className="relative flex flex-col gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <label htmlFor={`${id}-email`} className="sr-only">
+          Your email address
+        </label>
+        <input
+          id={`${id}-email`}
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          maxLength={254}
+          placeholder="Your email address"
+          aria-invalid={emailError || undefined}
+          aria-describedby={emailError ? `${id}-error` : undefined}
+          className={cn(
+            'h-12 min-w-0 flex-1 rounded-[4px] border bg-transparent px-4 text-[15px] text-background placeholder:text-background/50 focus:border-signal focus:outline-none',
+            emailError ? 'border-signal' : 'border-background/30',
+          )}
+        />
+        <button
+          type="submit"
+          disabled={sending}
+          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[4px] border border-background/40 px-5 text-[15px] font-medium text-background transition-colors hover:border-background hover:bg-background/10 disabled:opacity-70"
+        >
+          {sending ? <Loader2 aria-hidden="true" className="size-4 animate-spin" /> : null}
+          {sending ? 'Sending' : 'Send me the guide'}
+        </button>
       </div>
 
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -183,17 +197,8 @@ export function ResourceGate({
         </p>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={sending}
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] bg-signal px-5 text-[15px] font-medium text-ink transition-opacity hover:opacity-90 disabled:opacity-70"
-      >
-        {sending ? <Loader2 aria-hidden="true" className="size-4 animate-spin" /> : <ArrowDown aria-hidden="true" className="size-4" />}
-        {sending ? 'Preparing your link' : ctaLabel}
-      </button>
       <p className="text-[12.5px] leading-relaxed text-background/55">
-        {"We'll email you the download link. We only use your email to send the file"}
-        {', plus new resources if you opt in. '}
+        {'We only use your email to send the guide, plus new resources if you opt in. '}
         <Link href="/contact" className="underline underline-offset-2 hover:text-background">Questions?</Link>
       </p>
     </form>

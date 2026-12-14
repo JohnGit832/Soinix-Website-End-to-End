@@ -2,8 +2,8 @@ import Image from 'next/image'
 import { ArrowRight, ArrowUpRight, Check, FileText } from 'lucide-react'
 import { Content } from 'v0-cms/react'
 import { cn } from '@/lib/utils'
-import { CopyButton, ResourceGate } from '@/components/resources/resource-client'
-import type { ResourceAsset, ResourceBlock } from '@/lib/resources'
+import { CopyButton, DownloadButton } from '@/components/resources/resource-client'
+import { publicAssetHref, type ResourceAsset, type ResourceBlock } from '@/lib/resources'
 
 function Md({ markdown, className }: { markdown?: string; className?: string }) {
   if (!markdown) return null
@@ -177,30 +177,30 @@ export function DownloadPanel({
   asset,
   title,
   includes,
-  compact = false,
 }: {
   resource: string
   asset: ResourceAsset
   title: string
   includes?: string[]
-  compact?: boolean
 }) {
-  const headingId = `download-${asset.id}${compact ? '-inline' : ''}`
+  const href = publicAssetHref(asset)
+  if (!href) return null
+  const headingId = `download-${asset.id}`
+  const meta = [asset.format, asset.pages ? `${asset.pages} pages` : null, asset.size ?? null].filter(Boolean).join(' / ')
   return (
     <aside aria-labelledby={headingId} className="surface-teal relative flex flex-col gap-6 overflow-hidden rounded-[4px] p-6 md:p-8">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-dark opacity-60" />
       <div className="relative flex flex-col gap-3">
         <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
           <FileText aria-hidden="true" className="size-3.5" />
-          Free {asset.format}
-          {asset.pages ? ` / ${asset.pages} pages` : ''}
+          Free {meta}
         </p>
         <h2 id={headingId} className="text-pretty text-[26px] font-medium leading-tight tracking-tight text-background">
-          {asset.formHeadline ?? `Get ${title} as a ${asset.format}`}
+          {asset.formHeadline ?? `Take ${title} with you`}
         </h2>
         {asset.formDescription ? <p className="text-pretty text-[15.5px] leading-relaxed text-background/75">{asset.formDescription}</p> : null}
       </div>
-      {includes?.length && !compact ? (
+      {includes?.length ? (
         <ul className="relative flex flex-col gap-2">
           {includes.map((item) => (
             <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-background/85">
@@ -211,7 +211,7 @@ export function DownloadPanel({
         </ul>
       ) : null}
       <div className="relative">
-        <ResourceGate resource={resource} asset={asset.id} ctaLabel={asset.ctaLabel} format={asset.format} />
+        <DownloadButton resource={resource} asset={asset.id} href={href} label={asset.ctaLabel} downloadName={asset.downloadName} />
       </div>
     </aside>
   )
@@ -357,7 +357,7 @@ export function ResourceBlocks({
 
           case 'download': {
             const asset = assets.find((a) => a.id === b.asset) ?? assets[0]
-            return asset ? <DownloadPanel key={key} resource={resource} asset={asset} title={title} compact /> : null
+            return asset ? <DownloadPanel key={key} resource={resource} asset={asset} title={title} /> : null
           }
 
           default:

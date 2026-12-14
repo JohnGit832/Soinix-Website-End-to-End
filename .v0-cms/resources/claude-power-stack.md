@@ -1,11 +1,17 @@
 ---
-title: 'The Claude Power Stack: 5 GitHub Tools for Claude Code and AI Agents'
-seoTitle: 'The Claude Power Stack: 5 GitHub Tools for AI Agents (Free Guide)'
-description: 'A free field guide to five open-source GitHub tools that extend Claude Code and AI agents: model routing, code-rendered video, lean coding, web research and skill security scanning.'
-standfirst: 'Five open-source GitHub tools that make Claude Code and your AI agents more powerful, more efficient and more secure. Each one does a distinct job, with setup steps, a starter prompt and the limits you should know before you install it.'
+title: 'The Claude Power Stack'
+label: 'CLAUDE AI'
+headline: '5 Tools to Make Claude More Powerful, Efficient and Secure.'
+seoTitle: 'The Claude Power Stack: 5 Tools to Make Claude More Powerful (Free Guide)'
+description: "Unlock more of Claude's potential with five AI tools, practical setup instructions and ready-to-use prompts. Download the free Claude Power Stack guide."
+standfirst: |
+  Unlock more of Claude's potential. Give it better research capabilities, create stunning animations, reduce unnecessary coding complexity and make your AI setup more secure.
+
+  Everything you need to get started, including the tools, setup instructions and ready-to-use prompts.
+readingTime: 7
 date: '2026-12-14'
 status: published
-featured: true
+featured: false
 noindex: false
 resourceType: guide
 categories:
@@ -59,17 +65,16 @@ previews:
 assets:
   - id: guide-pdf
     title: 'The Claude Power Stack (PDF)'
-    file: claude-power-stack/soinix-claude-power-stack.pdf
-    downloadName: soinix-claude-power-stack.pdf
+    access: public
+    url: 'https://drive.google.com/uc?export=download&id=14IrtdmgtXgSfy3oKVCEC1thEJp_LCnjb'
     format: PDF
     pages: 8
-    access: email
-    ctaLabel: 'Send me the free guide'
-    formHeadline: 'Get the full field guide'
-    formDescription: 'The 8-page PDF, with every command, prompt and official source in one place. Tell us where to send it.'
+    ctaLabel: 'Download the Free Guide'
+    formHeadline: 'Take the full field guide with you'
+    formDescription: 'The 8-page PDF, with every command, prompt and official source in one place.'
+    emailDelivery: true
     emailSubject: 'Your copy of The Claude Power Stack'
-    emailIntro: 'Here is your copy of The Claude Power Stack, the Soinix field guide to five GitHub tools that extend Claude Code and AI agents.'
-    linkValidDays: 7
+    emailIntro: 'Here is your copy of The Claude Power Stack, the Soinix guide to five tools that make Claude more powerful, efficient and secure.'
 blocks:
   - type: section
     id: start-here
@@ -335,6 +340,10 @@ faqs:
     a: 'Shell commands run in your terminal. Slash commands such as /plugin run inside an interactive Claude Code session. Do not paste shell commands into an ordinary Claude chat.'
   - q: 'Were these tools tested for this guide?'
     a: 'No. The setup steps are based on each project''s published documentation, reviewed in December 2026. No repository code was installed or executed for this guide, and the prompts are original illustrative examples.'
+closing: |
+  **Build smarter. Grow with intention.**
+
+  Start with one tool, test it on a small project, and expand once it earns its place in your workflow.
 disclaimer: 'Projects belong to their respective developers: Tashfeen Ahmed, Lemomo (LemoLab), Dietrich Gebert, Neo Reid / Panniantong, and NVIDIA. Soinix curated this independent guide and is not affiliated with or endorsed by the developers or Anthropic. Documentation was reviewed in December 2026, and some upstream pages were cached. No repository code was installed or executed for this guide. Examples are original illustrative prompts, not tested results. Refer to the linked official sources for changes.'
 ---
 

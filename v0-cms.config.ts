@@ -105,6 +105,7 @@ const resourceLink = z.object({ label: z.string(), url: fields.url() })
 
 /* Private files live in content/resources/assets/<folder>/<file>. Never under public/. */
 const assetPathPattern = /^[a-z0-9-]+\/[a-z0-9-]+\.(pdf|zip|docx|xlsx|pptx|csv|png|jpg|md|txt)$/
+const publicUrlPattern = /^(\/(?!\/)[^\s"'<>]*|https:\/\/[^\s"'<>]+)$/
 
 const resourceBlock = z.object({
   type: z.enum(RESOURCE_BLOCK_TYPES),
@@ -140,12 +141,26 @@ const resourceBlock = z.object({
 const resourceAsset = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string(),
-  file: z.string().regex(assetPathPattern, 'Use <folder>/<file>.<ext> inside content/resources/assets'),
-  downloadName: z.string().optional().describe('File name the visitor receives.'),
+  access: z
+    .enum(['public', 'protected'])
+    .default('public')
+    .describe('Public assets download straight from `url`. Protected assets are emailed as signed, expiring links to `file`.'),
+  url: z
+    .string()
+    .regex(publicUrlPattern, 'Use a site path like /downloads/guide.pdf or a full https:// link')
+    .optional()
+    .describe('Public download URL, e.g. /downloads/guide.pdf or https://drive.google.com/uc?export=download&id=FILE_ID'),
+  file: z
+    .string()
+    .regex(assetPathPattern, 'Use <folder>/<file>.<ext> inside content/resources/assets')
+    .optional()
+    .describe('Protected assets only: file inside content/resources/assets.'),
+  downloadName: z.string().optional().describe('File name the visitor receives (site-hosted files only).'),
   format: z.string().default('PDF'),
   pages: z.number().int().positive().optional(),
-  access: z.enum(['email', 'direct']).default('email'),
-  ctaLabel: z.string().default('Get the free guide'),
+  size: z.string().optional().describe('Optional file size label, e.g. 2.4 MB'),
+  ctaLabel: z.string().default('Download the Free Guide'),
+  emailDelivery: z.boolean().default(true).describe('Offer the optional "send it to my inbox" form.'),
   formHeadline: z.string().optional(),
   formDescription: z.string().optional(),
   emailSubject: z.string().optional(),
@@ -194,7 +209,11 @@ export default defineConfig({
     resources: defineCollection({
       label: 'AI Resources',
       schema: defaultSchema.extend({
-        standfirst: fields.textarea().describe('One or two sentences under the H1: what it is, who it helps, what they get.'),
+        label: z.string().optional().describe('Short label above the title, e.g. CLAUDE AI.'),
+        headline: z.string().optional().describe('Benefit-driven headline shown under the branded name. Lead with the outcome, not the tech.'),
+        standfirst: fields.textarea().describe('Short benefit-led intro under the headline. Separate paragraphs with a blank line.'),
+        readingTime: z.number().int().positive().optional().describe('Minutes. Leave empty to calculate from the content.'),
+        closing: fields.markdown().optional().describe('Closing message at the end of the article.'),
         seoTitle: z.string().optional(),
         canonical: fields.url().optional(),
         updated: fields.date().optional(),

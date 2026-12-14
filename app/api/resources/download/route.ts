@@ -46,6 +46,10 @@ export async function GET(request: Request) {
   const entry = await getPublishedResource(slug)
   const asset = entry ? findAsset(entry, assetId) : null
   if (!entry || !asset) return expired(slug)
+  if (asset.access !== 'protected' || !asset.file) {
+    const href = asset.url
+    return href ? Response.redirect(new URL(href, request.url), 302) : expired(slug)
+  }
 
   const filePath = path.resolve(ASSET_ROOT, asset.file)
   if (!filePath.startsWith(ASSET_ROOT + path.sep)) return new Response('Not found.', { status: 404 })
