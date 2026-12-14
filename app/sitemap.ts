@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next'
 import { DEDICATED_ROUTES } from '@/lib/pages'
 import { SITE } from '@/lib/site'
 import { getPublishedEntries } from '@/lib/blog'
+import { getPublishedResourceEntries } from '@/lib/resources'
+import { RESOURCES_PATH } from '@/lib/resources-taxonomy'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = ['/', '/book', '/blog', ...DEDICATED_ROUTES]
@@ -19,5 +21,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.6,
     }))
-  return [...pages, ...posts]
+  const resourceEntries = await getPublishedResourceEntries()
+  const resources: MetadataRoute.Sitemap = [
+    { url: `${SITE.url}${RESOURCES_PATH}`, changeFrequency: 'weekly', priority: 0.7 },
+    ...resourceEntries
+      .filter((e) => !e.data.noindex && !e.data.canonical)
+      .map((e) => ({
+        url: `${SITE.url}${RESOURCES_PATH}/${e.slug}`,
+        lastModified: new Date(e.data.updated ?? e.data.date ?? Date.now()),
+        changeFrequency: 'monthly' as const,
+        priority: 0.6,
+      })),
+  ]
+  return [...pages, ...posts, ...resources]
 }
