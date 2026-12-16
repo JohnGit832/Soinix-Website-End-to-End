@@ -15,7 +15,7 @@ import {
   resourceToc,
 } from '@/lib/resources'
 import { RESOURCE_AUDIENCES, RESOURCE_CATEGORIES, RESOURCES_PATH } from '@/lib/resources-taxonomy'
-import { Clock } from 'lucide-react'
+import { ArrowUpRight, Clock, FolderGit2 } from 'lucide-react'
 import { DistCta, JsonLd, ORGANIZATION_REF, breadcrumbSchema } from '@/components/distribution/kit'
 import { ReadingProgress, ShareLink, TableOfContents } from '@/components/blog/article-client'
 import { ArticleFaq, KeyTakeaways } from '@/components/blog/article-parts'
@@ -173,9 +173,25 @@ export default async function ResourcePage({ params }: Props) {
                   href={`#${instructionsId}`}
                   className="inline-flex min-h-12 items-center px-1 text-[15px] font-medium text-background underline decoration-background/30 underline-offset-4 hover:decoration-background"
                 >
-                  Read the Setup Instructions
+                  {d.readCtaLabel ?? 'Read the Setup Instructions'}
                 </a>
               </div>
+              {d.repo ? (
+                <a
+                  href={d.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-2.5 rounded-[3px] border border-background/25 px-4 py-2.5 text-[14.5px] font-medium text-background transition-colors hover:border-background/60"
+                >
+                  <FolderGit2 aria-hidden="true" className="size-4" />
+                  <span>
+                    <span className="sr-only">Original GitHub repository: </span>
+                    {d.repoLabel ?? d.repo.replace(/^https:\/\/github\.com\//, '')}
+                  </span>
+                  <ArrowUpRight aria-hidden="true" className="size-3.5 opacity-60" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              ) : null}
               <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-background/60">
                 <Clock aria-hidden="true" className="size-3.5" />
                 {summary.readingMinutes} min read
@@ -231,6 +247,18 @@ export default async function ResourcePage({ params }: Props) {
               {d.faqs.length ? <ArticleFaq items={d.faqs} /> : null}
 
               {d.closing ? <Content markdown={d.closing} className="article-prose text-[18px]" /> : null}
+
+              {d.closingDownload && primaryHref && primary ? (
+                <div className="-mt-6">
+                  <DownloadButton
+                    resource={entry.slug}
+                    asset={primary.id}
+                    href={primaryHref}
+                    label={primary.ctaLabel}
+                    downloadName={primary.downloadName}
+                  />
+                </div>
+              ) : null}
 
               {primary?.emailDelivery && primaryHref ? (
                 <section

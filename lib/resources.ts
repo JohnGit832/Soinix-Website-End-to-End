@@ -30,7 +30,7 @@ function toSummary(entry: ResourceEntry): ResourceSummary {
     href: resourceHref(entry.slug),
     title: d.title,
     shortTitle: shortTitle(d.title),
-    description: d.description ?? d.standfirst,
+    description: d.cardDescription ?? d.description ?? d.standfirst,
     date: d.date ?? '',
     updated: d.updated,
     resourceType: d.resourceType,

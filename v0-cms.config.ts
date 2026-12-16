@@ -81,6 +81,7 @@ export const RESOURCE_CATEGORY_SLUGS = [
   'automation',
   'content-creation',
   'growth-distribution',
+  'marketing',
 ] as const
 
 export const RESOURCE_AUDIENCE_SLUGS = ['founders', 'developers', 'marketers', 'operators', 'agencies', 'growth-teams'] as const
@@ -214,6 +215,11 @@ export default defineConfig({
         standfirst: fields.textarea().describe('Short benefit-led intro under the headline. Separate paragraphs with a blank line.'),
         readingTime: z.number().int().positive().optional().describe('Minutes. Leave empty to calculate from the content.'),
         closing: fields.markdown().optional().describe('Closing message at the end of the article.'),
+        cardDescription: z.string().optional().describe('Short description on the library card. Defaults to the SEO description.'),
+        closingDownload: z.boolean().default(false).describe('Repeat the primary download button after the closing message.'),
+        readCtaLabel: z.string().optional().describe('Label for the hero link that scrolls to the guide. Defaults to "Read the Setup Instructions".'),
+        repo: fields.url().optional().describe('Original source repository, shown beneath the introduction.'),
+        repoLabel: z.string().optional().describe('Repository link text, e.g. coreyhaines31/marketingskills'),
         seoTitle: z.string().optional(),
         canonical: fields.url().optional(),
         updated: fields.date().optional(),
