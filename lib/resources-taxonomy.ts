@@ -36,6 +36,7 @@ export const RESOURCE_CATEGORIES: Record<ResourceCategorySlug, string> = {
   automation: 'Automation',
   'content-creation': 'Content creation',
   'growth-distribution': 'Growth and distribution',
+  marketing: 'Marketing',
 }
 
 export const RESOURCE_AUDIENCES: Record<ResourceAudienceSlug, string> = {
