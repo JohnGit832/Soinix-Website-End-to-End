@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { FOOTER_COLUMNS, SITE } from '@/lib/site'
 import { LogoMark } from '@/components/brand/logo'
+import { CookiePreferencesButton } from '@/components/site/cookie-preferences-button'
 
 export function SiteFooter() {
   const year = new Date().getFullYear()
@@ -55,6 +56,9 @@ export function SiteFooter() {
               <Link href="/privacy" className="hover:text-background">
                 Privacy
               </Link>
+            </li>
+            <li>
+              <CookiePreferencesButton className="hover:text-background" />
             </li>
             <li>
               <a href="/llms.txt" className="hover:text-background">

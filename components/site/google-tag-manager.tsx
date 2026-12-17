@@ -1,31 +1,35 @@
 import Script from 'next/script'
+import { CONSENT_COOKIE, CONSENT_VERSION } from '@/lib/consent'
 
 const GTM_ID = 'GTM-MKR4L6LP'
 
 /**
- * Regions where opt-in consent is legally required before analytics or advertising storage
- * (EEA, United Kingdom, Switzerland). Everywhere else defaults to granted.
- */
-const OPT_IN_REGIONS = [
-  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV',
-  'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
-]
-
-/**
- * Consent Mode v2 defaults are queued before gtm.js is requested, so every tag in the container
- * sees them on first evaluation. A consent banner can later call
- * gtag('consent', 'update', { ... }) to grant storage in opt-in regions.
+ * Basic Consent Mode v2: every non-essential purpose defaults to denied worldwide, and gtm.js is not
+ * requested at all until the visitor grants analytics or marketing consent. A returning visitor's
+ * stored choice is applied before GTM loads. The consent banner calls window.__soinixLoadGtm()
+ * after a new grant. There is intentionally no <noscript> GTM iframe: it would load without consent.
  */
 const GTM_BOOTSTRAP = `
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 window.gtag=window.gtag||gtag;
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',region:${JSON.stringify(OPT_IN_REGIONS)},wait_for_update:500});
-gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted',functionality_storage:'granted',personalization_storage:'granted',security_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted'});
 gtag('set','ads_data_redaction',true);
 gtag('set','url_passthrough',false);
+window.__soinixLoadGtm=function(){
+if(window.__soinixGtmLoaded)return;
+window.__soinixGtmLoaded=true;
 dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-(function(d){var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';d.head.appendChild(s);})(document);
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';document.head.appendChild(s);
+};
+(function(){try{
+var m=document.cookie.match(/(?:^|; )${CONSENT_COOKIE}=([^;]*)/);if(!m)return;
+var c=JSON.parse(decodeURIComponent(m[1]));if(c.v!==${CONSENT_VERSION})return;
+var a=c.a===1?'granted':'denied',k=c.m===1?'granted':'denied';
+gtag('consent','update',{analytics_storage:a,ad_storage:k,ad_user_data:k,ad_personalization:k});
+dataLayer.push({event:'consent_update',consent_analytics:a,consent_marketing:k});
+if(c.a===1||c.m===1)window.__soinixLoadGtm();
+}catch(e){}})();
 `
 
 export function GoogleTagManager() {
@@ -33,19 +37,5 @@ export function GoogleTagManager() {
     <Script id="gtm-bootstrap" strategy="afterInteractive">
       {GTM_BOOTSTRAP}
     </Script>
-  )
-}
-
-export function GoogleTagManagerNoScript() {
-  return (
-    <noscript>
-      <iframe
-        src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-        height="0"
-        width="0"
-        style={{ display: 'none', visibility: 'hidden' }}
-        title="Google Tag Manager"
-      />
-    </noscript>
   )
 }
