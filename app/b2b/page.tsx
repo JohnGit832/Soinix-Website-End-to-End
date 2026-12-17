@@ -15,7 +15,7 @@ import { SiloDiagram } from '@/components/distribution/silo-diagram'
 
 const TITLE = 'B2B Distribution: Paid, Direct & Organic | Soinix'
 const DESCRIPTION =
-  'Coordinated paid, direct and organic distribution for relationship-driven B2B companies with complex sales: Meta, YouTube and Google Ads, account-led outreach, AEO and SEO.'
+  'We run coordinated paid, direct and organic distribution for relationship-driven B2B companies with complex sales, from paid media to outreach and AEO.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

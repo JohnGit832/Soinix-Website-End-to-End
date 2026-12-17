@@ -5,7 +5,7 @@ export const SITE = {
   email: 'support@soinix.com',
   title: 'Modern Distribution Infrastructure | Soinix Growth Technologies',
   description:
-    'We build and operate modern distribution for financial services and B2B firms across paid, direct and organic channels: Meta, YouTube and Google Ads, account-led direct outreach, and AEO and SEO.',
+    'We help financial services and B2B firms reach new clients through paid advertising, direct outreach, SEO and AI search optimization.',
   bookHref: '/contact',
   bookLabel: 'Discuss Your Distribution Strategy',
   /** Used later, after the qualification flow on /book. Never link to it directly from navigation. */

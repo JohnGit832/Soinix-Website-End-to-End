@@ -21,7 +21,7 @@ import { ZeroFootprintArchitecture } from '@/components/intel/zero-footprint-arc
 
 const TITLE = 'Direct Distribution & Account-Led Outreach | Soinix'
 const DESCRIPTION =
-  'Direct distribution for financial services and B2B firms: TAM mapping, market intelligence, account prioritization, cold email, direct outreach, structured follow-up and qualified handoff.'
+  'We map your market, prioritize accounts and run direct outreach and cold email for financial services and B2B firms, with structured follow-up and handoff.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

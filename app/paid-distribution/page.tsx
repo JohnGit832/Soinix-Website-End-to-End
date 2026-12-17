@@ -18,7 +18,7 @@ import { ZeroFootprintArchitecture } from '@/components/intel/zero-footprint-arc
 
 const TITLE = 'Paid Distribution for Financial Services & B2B | Soinix'
 const DESCRIPTION =
-  'Paid distribution across Meta Ads, YouTube Ads and Google Ads for financial services and B2B firms, built around market strategy, compliant creative, conversion infrastructure, qualification and SDR follow-up.'
+  'We run Meta, YouTube and Google Ads for financial services and B2B firms, with compliant creative, conversion infrastructure and SDR follow-up built in.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

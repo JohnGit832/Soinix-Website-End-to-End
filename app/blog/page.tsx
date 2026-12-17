@@ -19,7 +19,7 @@ import { BlogLibrary } from '@/components/blog/blog-library'
 import { Newsletter } from '@/components/blog/newsletter'
 
 const DESCRIPTION =
-  'Research, video guides and analysis on Modern Distribution, AEO and AI Search, paid media and direct outreach for wealth management, financial advisors, commercial insurance and B2B firms.'
+  'Research, video guides and analysis on modern distribution, AEO, AI search, paid media and direct outreach for financial services, insurance and B2B firms.'
 
 export const metadata: Metadata = {
   title: { absolute: 'Modern Distribution Intelligence | Soinix Blog' },
