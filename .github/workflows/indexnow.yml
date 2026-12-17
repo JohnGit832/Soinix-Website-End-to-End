@@ -1,0 +1,112 @@
+name: IndexNow
+
+# Runs after Vercel reports a successful deployment of the soinix.com project. Vercel posts
+# commit statuses (not GitHub Deployments); the job only proceeds for the
+# "Vercel – soinix-website-end-to-end" status on the commit that is currently the head of main,
+# which is the production deployment. Submissions stay in dry-run until the repository
+# variable INDEXNOW_ENABLED is set to "true". Failures here never affect the website.
+on:
+  status:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: dry-run reports only; baseline records state without submitting; submit sends changes
+        type: choice
+        options: [dry-run, baseline, submit]
+        default: dry-run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.state == 'success' &&
+       github.event.context == 'Vercel – soinix-website-end-to-end' &&
+       startsWith(github.event.target_url, 'https://vercel.com/soinix-growth-technologies/soinix-website-end-to-end/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EVENT_SHA: ${{ github.event.sha }}
+      EVENT_NAME: ${{ github.event_name }}
+      INPUT_MODE: ${{ inputs.mode }}
+      INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Decide mode
+        id: mode
+        run: |
+          head=$(git rev-parse HEAD)
+          if [ "$EVENT_NAME" = "status" ]; then
+            if [ "$EVENT_SHA" != "$head" ]; then
+              echo "Deployment $EVENT_SHA is not the head of main ($head); skipping."
+              echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            mode=$([ "$INDEXNOW_ENABLED" = "true" ] && echo submit || echo dry-run)
+            echo "sha=$EVENT_SHA" >> "$GITHUB_OUTPUT"
+          else
+            mode="$INPUT_MODE"
+            if [ "$mode" = "submit" ] && [ "$INDEXNOW_ENABLED" != "true" ]; then
+              echo "INDEXNOW_ENABLED is not true; running as dry-run."; mode=dry-run
+            fi
+            echo "sha=$head" >> "$GITHUB_OUTPUT"
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Mode: $mode"
+
+      - uses: actions/setup-node@v4
+        if: steps.mode.outputs.mode != 'skip'
+        with:
+          node-version: 24
+
+      - name: Load saved state
+        if: steps.mode.outputs.mode != 'skip'
+        run: |
+          mkdir -p .indexnow
+          if git fetch --depth=1 origin indexnow-state 2>/dev/null; then
+            git show FETCH_HEAD:state.json > .indexnow/state.json && echo "Loaded saved state."
+          else
+            echo "No saved state yet."
+          fi
+
+      - name: Let the production CDN settle
+        if: github.event_name == 'status' && steps.mode.outputs.mode != 'skip'
+        run: sleep 30
+
+      - name: Run IndexNow
+        if: steps.mode.outputs.mode != 'skip'
+        env:
+          DEPLOY_SHA: ${{ steps.mode.outputs.sha }}
+        run: node scripts/indexnow.mjs --state=.indexnow/state.json --mode=${{ steps.mode.outputs.mode }}
+
+      - name: Save state
+        # Also runs after a partial failure so queued retries are kept.
+        if: always() && (steps.mode.outputs.mode == 'submit' || steps.mode.outputs.mode == 'baseline') && hashFiles('.indexnow/state.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_SHA: ${{ steps.mode.outputs.sha }}
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          work=$(mktemp -d)
+          cp .indexnow/state.json "$work/state.json.new"
+          cd "$work"
+          git init -q && git checkout -q -b indexnow-state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads "$remote" indexnow-state >/dev/null; then
+            git fetch -q --depth=1 "$remote" indexnow-state && git reset -q --mixed FETCH_HEAD
+          fi
+          mv state.json.new state.json
+          git add state.json
+          if git diff --cached --quiet; then echo "State unchanged."; exit 0; fi
+          git commit -qm "IndexNow state after ${DEPLOY_SHA:0:7}"
+          git push -q "$remote" HEAD:indexnow-state
+          echo "State saved to the indexnow-state branch."
