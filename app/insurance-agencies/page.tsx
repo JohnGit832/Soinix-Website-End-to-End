@@ -95,7 +95,7 @@ export default function InsuranceAgenciesPage() {
           }),
           breadcrumbSchema([
             { label: 'Home', href: '/' },
-            { label: 'Commercial Insurance', href: '/insurance-agencies' },
+            { label: 'Independent Insurance Agencies', href: '/insurance-agencies' },
           ]),
         ]}
       />

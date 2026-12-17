@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CAPABILITIES, SITE, type Capability } from '@/lib/site'
+import { buildBreadcrumbList, type Crumb } from '@/lib/breadcrumbs'
 import { IntelButton, IntelEyebrow, TechLabel } from '@/components/intel/primitives'
 
 export type Surface = 'cream' | 'white' | 'teal' | 'deep'
@@ -13,43 +14,19 @@ export const SURFACE: Record<Surface, string> = {
   deep: 'surface-deep on-dark',
 }
 
-export function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+/** Null entries (e.g. a breadcrumb list with fewer than two valid items) are omitted from the output. */
+export function JsonLd({ data }: { data: object | null | (object | null)[] }) {
+  const payload = Array.isArray(data) ? data.filter((d): d is object => d !== null) : data
+  if (!payload || (Array.isArray(payload) && payload.length === 0)) return null
+  const json = Array.isArray(payload) && payload.length === 1 ? payload[0] : payload
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }} />
 }
 
-export type Crumb = { label: string; href?: string }
+export type { Crumb }
 
-function canonicalUrl(href: string) {
-  const path = href.split(/[?#]/)[0] || '/'
-  const trimmed = path.length > 1 ? path.replace(/\/+$/, '') : path
-  return trimmed === '/' ? SITE.url : `${SITE.url}${trimmed}`
-}
-
-/**
- * Google requires every ListItem to carry an `item` URL. Navigation-only categories
- * (crumbs without an href, such as "Capabilities") are omitted and positions renumbered,
- * so the visible trail can keep its labels while the structured data stays valid.
- */
+/** Returns null when fewer than two valid crumbs remain; JsonLd omits null entries. */
 export function breadcrumbSchema(items: Crumb[]) {
-  const seen = new Set<string>()
-  const linked = items.flatMap((item) => {
-    if (!item.href) return []
-    const url = canonicalUrl(item.href)
-    if (seen.has(url)) return []
-    seen.add(url)
-    return [{ name: item.label, url }]
-  })
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: linked.map((item, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  }
+  return buildBreadcrumbList(items, SITE.url)
 }
 
 export function serviceSchema({ name, description, href, serviceType }: { name: string; description: string; href: string; serviceType: string[] }) {

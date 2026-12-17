@@ -87,7 +87,7 @@ export default async function ResourcePage({ params }: Props) {
     { label: d.title, href: path },
   ]
 
-  const schema: object[] = [
+  const schema: (object | null)[] = [
     breadcrumbSchema(crumbs),
     {
       '@context': 'https://schema.org',

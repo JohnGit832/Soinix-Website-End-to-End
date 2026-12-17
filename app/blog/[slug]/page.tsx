@@ -97,7 +97,7 @@ export default async function ArticlePage({ params }: Props) {
     ? { '@type': 'Person', name: author.data.name, ...(author.data.url ? { url: author.data.url } : {}), ...(author.data.linkedin ? { sameAs: [author.data.linkedin] } : {}) }
     : ORGANIZATION_REF
 
-  const schema: object[] = [
+  const schema: (object | null)[] = [
     breadcrumbSchema(crumbs),
     {
       '@context': 'https://schema.org',
