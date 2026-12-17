@@ -21,6 +21,9 @@ export const DEDICATED_ROUTES = new Set([
   '/contact',
 ])
 
+/** Routes with their own page.tsx that are deliberately kept out of the sitemap's DEDICATED_ROUTES list. */
+export const STANDALONE_ROUTES = new Set(['/privacy'])
+
 const EXTRA_PAGES: PlannedPage[] = [
   {
     href: '/financial-services',
