@@ -4,6 +4,8 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { SITE } from '@/lib/site'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
+import { GoogleTagManager } from '@/components/site/google-tag-manager'
+import { ConsentManager } from '@/components/site/consent-manager'
 import './globals.css'
 
 /** Only the production deployment (soinix.com) is indexable. Preview and development builds are noindex. */
@@ -77,6 +79,8 @@ export default function RootLayout({
         <div id="main">{children}</div>
         <SiteFooter />
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        <ConsentManager />
+        {IS_INDEXABLE_DEPLOYMENT && <GoogleTagManager />}
       </body>
     </html>
   )

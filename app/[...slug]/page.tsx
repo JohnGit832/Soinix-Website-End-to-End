@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { DEDICATED_ROUTES, PLANNED_PAGES, findPlannedPage } from '@/lib/pages'
+import { DEDICATED_ROUTES, PLANNED_PAGES, STANDALONE_ROUTES, findPlannedPage } from '@/lib/pages'
 import { SITE } from '@/lib/site'
 import { ButtonLink, Eyebrow } from '@/components/site/primitives'
 
 type Props = { params: Promise<{ slug: string[] }> }
 
 export function generateStaticParams() {
-  return PLANNED_PAGES.filter((page) => !DEDICATED_ROUTES.has(page.href)).map((page) => ({
+  return PLANNED_PAGES.filter((page) => !DEDICATED_ROUTES.has(page.href) && !STANDALONE_ROUTES.has(page.href)).map((page) => ({
     slug: page.href.slice(1).split('/'),
   }))
 }
