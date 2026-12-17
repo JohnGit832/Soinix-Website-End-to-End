@@ -1,26 +1,5 @@
-/** Legacy capability and company routes consolidated into the three distribution capabilities. */
-const LEGACY_REDIRECTS = [
-  ['/solutions/market-and-niche-expansion', '/direct-distribution#opportunity-mapping'],
-  ['/solutions/signal-based-acquisition', '/direct-distribution#market-intelligence'],
-  ['/solutions/new-demand', '/direct-distribution'],
-  ['/solutions/existing-relationships', '/insurance-agencies'],
-  ['/solutions/strategic-referral-partner-acquisition', '/direct-distribution#account-prioritization'],
-  ['/solutions/relationship-expansion-and-referral-activation', '/direct-distribution'],
-  ['/solutions', '/#distribution'],
-  ['/revenue-activation', '/'],
-  ['/revenue-plays', '/#distribution'],
-  ['/how-it-works', '/about#approach'],
-  ['/how-we-work', '/about#how-we-work'],
-  ['/our-approach', '/about#approach'],
-  ['/industries/b2b', '/b2b'],
-  ['/industries/wealth-management', '/financial-services/wealth-management'],
-  ['/industries/financial-advisors', '/financial-services/financial-advisors'],
-  ['/industries/commercial-insurance', '/insurance-agencies'],
-  ['/capabilities/paid-distribution', '/paid-distribution'],
-  ['/capabilities/direct-distribution', '/direct-distribution'],
-  ['/capabilities/organic-distribution', '/organic-distribution'],
-  ['/capabilities', '/#distribution'],
-]
+import { INDEXNOW_KEY } from './lib/indexnow/config.mjs'
+import { LEGACY_REDIRECTS } from './lib/legacy-urls.mjs'
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -46,7 +25,16 @@ const nextConfig = {
     return LEGACY_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true }))
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    const rules = [{ source: '/:path*', headers: securityHeaders }]
+    // Lets the IndexNow workflow confirm soinix.com production is serving a given commit
+    // before it crawls; preview deployments never send this header.
+    if (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_GIT_COMMIT_SHA) {
+      rules.push({
+        source: `/${INDEXNOW_KEY}.txt`,
+        headers: [{ key: 'X-Soinix-Deployment', value: process.env.VERCEL_GIT_COMMIT_SHA }],
+      })
+    }
+    return rules
   },
 }
 
