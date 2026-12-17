@@ -19,15 +19,35 @@ export function JsonLd({ data }: { data: object }) {
 
 export type Crumb = { label: string; href?: string }
 
+function canonicalUrl(href: string) {
+  const path = href.split(/[?#]/)[0] || '/'
+  const trimmed = path.length > 1 ? path.replace(/\/+$/, '') : path
+  return trimmed === '/' ? SITE.url : `${SITE.url}${trimmed}`
+}
+
+/**
+ * Google requires every ListItem to carry an `item` URL. Navigation-only categories
+ * (crumbs without an href, such as "Capabilities") are omitted and positions renumbered,
+ * so the visible trail can keep its labels while the structured data stays valid.
+ */
 export function breadcrumbSchema(items: Crumb[]) {
+  const seen = new Set<string>()
+  const linked = items.flatMap((item) => {
+    if (!item.href) return []
+    const url = canonicalUrl(item.href)
+    if (seen.has(url)) return []
+    seen.add(url)
+    return [{ name: item.label, url }]
+  })
+
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, i) => ({
+    itemListElement: linked.map((item, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: item.label,
-      ...(item.href ? { item: `${SITE.url}${item.href === '/' ? '' : item.href}` } : {}),
+      name: item.name,
+      item: item.url,
     })),
   }
 }
