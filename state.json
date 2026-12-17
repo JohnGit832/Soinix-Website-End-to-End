@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17T22:03:54.695Z",
+  "lastSha": "77d75fee16c89d89673acc21c9f3795a8d3fd0d1",
+  "pages": {
+    "https://soinix.com": {
+      "hash": "b7eeada1fdb8213d5bb9a2a3a3c3efeb9b45deda7c52ee45a9d0a7a49b579ada"
+    },
+    "https://soinix.com/book": {
+      "hash": "e6298e50aa01cdd3a28fc0e976b41b2d58d5a1d28b817778408861752e0d1eed"
+    },
+    "https://soinix.com/blog": {
+      "hash": "33f236fbf7b1255f492bcbcf47f29d53e62515286970eeda1957c7e00f875926"
+    },
+    "https://soinix.com/privacy": {
+      "hash": "2af2d6cd31027e9471ac2363ceb069ed60dab5982fc109aee56ddc56d2da6509"
+    },
+    "https://soinix.com/paid-distribution": {
+      "hash": "af83ea8443d593eb9841351c3f7e155766862bbe8ea40686bb4c9fa02d68564f"
+    },
+    "https://soinix.com/direct-distribution": {
+      "hash": "e57d5b45bca040b7d007da744f21bbeca5b145d41332e2fe536f685cc9d7a328"
+    },
+    "https://soinix.com/organic-distribution": {
+      "hash": "1c7bc53e9f62fa65783efc250712f62455012f166e0c75287697354ff6401801"
+    },
+    "https://soinix.com/financial-services": {
+      "hash": "0a9faf971a754c79a9430c35422ca5d987b4cc94a9e8c7f4120c9599a5b2e87e"
+    },
+    "https://soinix.com/financial-services/wealth-management": {
+      "hash": "4ce3eb25f612a56263f027a0d8ea76b5217138b97f7aa688bf3fba5e4f8a0bd6"
+    },
+    "https://soinix.com/financial-services/financial-advisors": {
+      "hash": "bfa58efea243800f6a2f2fdd12aa11e3084fce2e9423aa5c743a613cc23f18ce"
+    },
+    "https://soinix.com/insurance-agencies": {
+      "hash": "13bc1015fcf0106b426015059064c5b8c8a3b91a21f1f17d0745cce1a18d4819"
+    },
+    "https://soinix.com/b2b": {
+      "hash": "a50abc163f011cd18e48c51ed1ad3e0e2ac09137f07375962027d1ea32371f0c"
+    },
+    "https://soinix.com/about": {
+      "hash": "23acbd98b0d733fde8b07db51a311bd5ae45851f983c504df88ef105705eae34"
+    },
+    "https://soinix.com/contact": {
+      "hash": "e0ee5c167acd18837b654eb6fac1260e9eca38bc4fb2793f7ead25335d944f76"
+    },
+    "https://soinix.com/resources/ai": {
+      "hash": "2e33c73c9abd21ce081efd626914d8b948a77ce207eb278f4ed9fffa61c77452"
+    },
+    "https://soinix.com/resources/ai/claude-marketing-team": {
+      "hash": "19b24249a29deaa84abd1427bb1657399eef5c8d5a2142378b3beb39b2c1ff00"
+    },
+    "https://soinix.com/resources/ai/claude-power-stack": {
+      "hash": "e5dade267afb69a21fb0733ddb39facad4ff20f69795443fbd0c70c7d991a088"
+    }
+  },
+  "removed": {},
+  "legacy": {
+    "https://soinix.com/solutions/market-and-niche-expansion": {
+      "signature": "https://soinix.com/direct-distribution",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/solutions/signal-based-acquisition": {
+      "signature": "https://soinix.com/direct-distribution",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/solutions/new-demand": {
+      "signature": "https://soinix.com/direct-distribution",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/solutions/existing-relationships": {
+      "signature": "https://soinix.com/insurance-agencies",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/solutions/strategic-referral-partner-acquisition": {
+      "signature": "https://soinix.com/direct-distribution",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/solutions/relationship-expansion-and-referral-activation": {
+      "signature": "https://soinix.com/direct-distribution",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/solutions": {
+      "signature": "https://soinix.com",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/revenue-activation": {
+      "signature": "https://soinix.com",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/revenue-plays": {
+      "signature": "https://soinix.com",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/how-it-works": {
+      "signature": "https://soinix.com/about",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/how-we-work": {
+      "signature": "https://soinix.com/about",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/our-approach": {
+      "signature": "https://soinix.com/about",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/industries/b2b": {
+      "signature": "https://soinix.com/b2b",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/industries/wealth-management": {
+      "signature": "https://soinix.com/financial-services/wealth-management",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/industries/financial-advisors": {
+      "signature": "https://soinix.com/financial-services/financial-advisors",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/industries/commercial-insurance": {
+      "signature": "https://soinix.com/insurance-agencies",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/capabilities/paid-distribution": {
+      "signature": "https://soinix.com/paid-distribution",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/capabilities/direct-distribution": {
+      "signature": "https://soinix.com/direct-distribution",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/capabilities/organic-distribution": {
+      "signature": "https://soinix.com/organic-distribution",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/capabilities": {
+      "signature": "https://soinix.com",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/about-us": {
+      "signature": "https://soinix.com/about",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/privacy-policy-2": {
+      "signature": "https://soinix.com/privacy",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/home-service-improvement": {
+      "signature": "retired",
+      "at": "2026-12-17T22:03:54.695Z"
+    },
+    "https://soinix.com/cleaning-services": {
+      "signature": "retired",
+      "at": "2026-12-17T22:03:54.695Z"
+    }
+  },
+  "pending": {}
+}
