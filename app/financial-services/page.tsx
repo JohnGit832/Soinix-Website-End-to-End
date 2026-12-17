@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { JsonLd, breadcrumbSchema } from '@/components/distribution/kit'
 import { Faq, IndustryFinalCta, RelatedLinks, StartReview } from '@/components/industry/kit'
 import {
   FsBusinessDevelopmentGap,
@@ -72,6 +73,12 @@ const FAQ = [
 export default function FinancialServicesPage() {
   return (
     <main>
+        <JsonLd
+          data={breadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Financial Services', href: '/financial-services' },
+          ])}
+        />
         <FsHero />
         <FsOrganicGrowth />
         <FsBusinessDevelopmentGap />

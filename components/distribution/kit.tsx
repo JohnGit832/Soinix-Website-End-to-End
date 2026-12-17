@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CAPABILITIES, SITE, type Capability } from '@/lib/site'
+import { buildBreadcrumbList, type Crumb } from '@/lib/breadcrumbs'
 import { IntelButton, IntelEyebrow, TechLabel } from '@/components/intel/primitives'
 
 export type Surface = 'cream' | 'white' | 'teal' | 'deep'
@@ -13,23 +14,19 @@ export const SURFACE: Record<Surface, string> = {
   deep: 'surface-deep on-dark',
 }
 
-export function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+/** Null entries (e.g. a breadcrumb list with fewer than two valid items) are omitted from the output. */
+export function JsonLd({ data }: { data: object | null | (object | null)[] }) {
+  const payload = Array.isArray(data) ? data.filter((d): d is object => d !== null) : data
+  if (!payload || (Array.isArray(payload) && payload.length === 0)) return null
+  const json = Array.isArray(payload) && payload.length === 1 ? payload[0] : payload
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }} />
 }
 
-export type Crumb = { label: string; href?: string }
+export type { Crumb }
 
+/** Returns null when fewer than two valid crumbs remain; JsonLd omits null entries. */
 export function breadcrumbSchema(items: Crumb[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: item.label,
-      ...(item.href ? { item: `${SITE.url}${item.href === '/' ? '' : item.href}` } : {}),
-    })),
-  }
+  return buildBreadcrumbList(items, SITE.url)
 }
 
 export function serviceSchema({ name, description, href, serviceType }: { name: string; description: string; href: string; serviceType: string[] }) {
