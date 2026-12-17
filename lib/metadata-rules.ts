@@ -10,7 +10,7 @@ export const DESCRIPTION_MAX = 160
 export const DESCRIPTION_PREFERRED_MIN = 140
 export const DESCRIPTION_PREFERRED_MAX = 155
 /** Titles longer than this are usually cut off in search results. */
-export const TITLE_MAX = 65
+export const TITLE_MAX = 60
 
 export type MetadataIssue = { level: 'error' | 'warning'; field: 'title' | 'description'; message: string }
 

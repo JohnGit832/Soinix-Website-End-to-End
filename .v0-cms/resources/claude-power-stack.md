@@ -2,7 +2,7 @@
 title: 'The Claude Power Stack'
 label: 'CLAUDE AI'
 headline: '5 Tools to Make Claude More Powerful, Efficient and Secure.'
-seoTitle: 'The Claude Power Stack: 5 Tools to Make Claude More Powerful (Free Guide)'
+seoTitle: 'Claude Power Stack: 5 Tools to Upgrade Claude (Free Guide)'
 description: "Unlock more of Claude's potential with five AI tools, practical setup instructions and ready-to-use prompts. Download the free Claude Power Stack guide."
 standfirst: |
   Unlock more of Claude's potential. Give it better research capabilities, create stunning animations, reduce unnecessary coding complexity and make your AI setup more secure.

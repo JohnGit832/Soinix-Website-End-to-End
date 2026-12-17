@@ -7,8 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test lib/breadcrumbs.test.mjs lib/metadata-rules.test.mjs",
-    "audit:metadata": "node scripts/audit-metadata.mjs"
+    "test": "node --test lib/breadcrumbs.test.mjs lib/metadata-rules.test.mjs lib/indexing.test.mjs",
+    "audit:metadata": "node scripts/audit-metadata.mjs",
+    "check:metadata": "node scripts/check-metadata.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
