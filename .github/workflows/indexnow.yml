@@ -1,10 +1,11 @@
 name: IndexNow
 
-# Runs after Vercel reports a successful deployment of the soinix.com project. Vercel posts
-# commit statuses (not GitHub Deployments); the job only proceeds for the
-# "Vercel – soinix-website-end-to-end" status on the commit that is currently the head of main,
-# which is the production deployment. Submissions stay in dry-run until the repository
-# variable INDEXNOW_ENABLED is set to "true". Failures here never affect the website.
+# Runs after Vercel reports a successful deployment of the soinix.com project
+# (soinix-website-end-to-end). Vercel posts commit statuses, not GitHub Deployments, and uses the
+# same status context for preview and production, so the gate job only proceeds when the commit is
+# the head of main AND soinix.com itself serves that commit (X-Soinix-Deployment header, sent only by
+# production builds). Submissions stay in dry-run until the repository variable INDEXNOW_ENABLED is
+# "true". Failures here never affect the website.
 on:
   status:
   workflow_dispatch:
@@ -16,14 +17,10 @@ on:
         default: dry-run
 
 permissions:
-  contents: write
-
-concurrency:
-  group: indexnow
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  indexnow:
+  gate:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.state == 'success' &&
@@ -31,25 +28,36 @@ jobs:
        startsWith(github.event.target_url, 'https://vercel.com/soinix-growth-technologies/soinix-website-end-to-end/'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+      sha: ${{ steps.mode.outputs.sha }}
     env:
       EVENT_SHA: ${{ github.event.sha }}
       EVENT_NAME: ${{ github.event_name }}
       INPUT_MODE: ${{ inputs.mode }}
       INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED }}
+      KEY_URL: https://soinix.com/2c0838f0c16d3d6124bdab596ab76a76.txt
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-
       - name: Decide mode
         id: mode
         run: |
-          head=$(git rev-parse HEAD)
+          head=$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1)
           if [ "$EVENT_NAME" = "status" ]; then
             if [ "$EVENT_SHA" != "$head" ]; then
               echo "Deployment $EVENT_SHA is not the head of main ($head); skipping."
               echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0
             fi
+            served=""
+            for _ in $(seq 1 20); do
+              served=$(curl -fsS -o /dev/null -D - "${KEY_URL}?t=$(date +%s)" | tr -d '\r' | awk -F': ' 'tolower($1)=="x-soinix-deployment"{print $2}' || true)
+              [ "$served" = "$EVENT_SHA" ] && break
+              sleep 30
+            done
+            if [ "$served" != "$EVENT_SHA" ]; then
+              echo "soinix.com serves '${served:-unknown}', not $EVENT_SHA; not a live production deployment. Skipping."
+              echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            echo "soinix.com production is serving $EVENT_SHA."
             mode=$([ "$INDEXNOW_ENABLED" = "true" ] && echo submit || echo dry-run)
             echo "sha=$EVENT_SHA" >> "$GITHUB_OUTPUT"
           else
@@ -62,13 +70,31 @@ jobs:
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "Mode: $mode"
 
+  indexnow:
+    needs: gate
+    if: needs.gate.outputs.mode != '' && needs.gate.outputs.mode != 'skip'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    # Only real runs take the lock, so skipped status events can never cancel a queued run.
+    concurrency:
+      group: indexnow-state
+      cancel-in-progress: false
+    env:
+      MODE: ${{ needs.gate.outputs.mode }}
+      DEPLOY_SHA: ${{ needs.gate.outputs.sha }}
+      INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
       - uses: actions/setup-node@v4
-        if: steps.mode.outputs.mode != 'skip'
         with:
           node-version: 24
 
       - name: Load saved state
-        if: steps.mode.outputs.mode != 'skip'
         run: |
           mkdir -p .indexnow
           if git fetch --depth=1 origin indexnow-state 2>/dev/null; then
@@ -77,22 +103,14 @@ jobs:
             echo "No saved state yet."
           fi
 
-      - name: Let the production CDN settle
-        if: github.event_name == 'status' && steps.mode.outputs.mode != 'skip'
-        run: sleep 30
-
       - name: Run IndexNow
-        if: steps.mode.outputs.mode != 'skip'
-        env:
-          DEPLOY_SHA: ${{ steps.mode.outputs.sha }}
-        run: node scripts/indexnow.mjs --state=.indexnow/state.json --mode=${{ steps.mode.outputs.mode }}
+        run: node scripts/indexnow.mjs --state=.indexnow/state.json --mode="$MODE"
 
       - name: Save state
         # Also runs after a partial failure so queued retries are kept.
-        if: always() && (steps.mode.outputs.mode == 'submit' || steps.mode.outputs.mode == 'baseline') && hashFiles('.indexnow/state.json') != ''
+        if: always() && (env.MODE == 'submit' || env.MODE == 'baseline') && hashFiles('.indexnow/state.json') != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          DEPLOY_SHA: ${{ steps.mode.outputs.sha }}
         run: |
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           work=$(mktemp -d)
@@ -105,8 +123,11 @@ jobs:
             git fetch -q --depth=1 "$remote" indexnow-state && git reset -q --mixed FETCH_HEAD
           fi
           mv state.json.new state.json
-          git add state.json
+          # Stops both Vercel projects from deploying this data-only branch.
+          printf '{\n  "git": { "deploymentEnabled": false }\n}\n' > vercel.json
+          git add state.json vercel.json
           if git diff --cached --quiet; then echo "State unchanged."; exit 0; fi
           git commit -qm "IndexNow state after ${DEPLOY_SHA:0:7}"
+          # Never forced: if another writer got there first the push is rejected, not overwritten.
           git push -q "$remote" HEAD:indexnow-state
           echo "State saved to the indexnow-state branch."

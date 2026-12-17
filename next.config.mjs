@@ -1,3 +1,4 @@
+import { INDEXNOW_KEY } from './lib/indexnow/config.mjs'
 import { LEGACY_REDIRECTS } from './lib/legacy-urls.mjs'
 
 const securityHeaders = [
@@ -24,7 +25,16 @@ const nextConfig = {
     return LEGACY_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true }))
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    const rules = [{ source: '/:path*', headers: securityHeaders }]
+    // Lets the IndexNow workflow confirm soinix.com production is serving a given commit
+    // before it crawls; preview deployments never send this header.
+    if (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_GIT_COMMIT_SHA) {
+      rules.push({
+        source: `/${INDEXNOW_KEY}.txt`,
+        headers: [{ key: 'X-Soinix-Deployment', value: process.env.VERCEL_GIT_COMMIT_SHA }],
+      })
+    }
+    return rules
   },
 }
 
