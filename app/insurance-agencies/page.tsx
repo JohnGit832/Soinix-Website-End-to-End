@@ -27,14 +27,14 @@ import {
 } from '@/components/pages/insurance-agencies/operations'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Commercial Insurance Agency Distribution & Producer Pipeline | Soinix' },
+  title: { absolute: 'Commercial Insurance Agency Growth & Distribution | Soinix' },
   description:
-    'Distribution for commercial insurance agencies: paid, direct and organic channels that reach target accounts and referral partners, and build producer pipeline.',
+    'We help independent insurance agencies win new commercial accounts and referral partners through paid, direct and organic channels that build pipeline.',
   alternates: { canonical: '/insurance-agencies' },
   openGraph: { images: ['/opengraph-image'],
-    title: 'Commercial Insurance Agency Distribution & Producer Pipeline | Soinix',
+    title: 'Commercial Insurance Agency Growth & Distribution | Soinix',
     description:
-      'Distribution for commercial insurance agencies: paid, direct and organic channels that reach target accounts and referral partners, and build producer pipeline.',
+      'We help independent insurance agencies win new commercial accounts and referral partners through paid, direct and organic channels that build pipeline.',
     url: '/insurance-agencies',
   },
 }

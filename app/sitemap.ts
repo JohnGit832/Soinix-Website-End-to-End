@@ -6,7 +6,7 @@ import { getPublishedResourceEntries } from '@/lib/resources'
 import { RESOURCES_PATH } from '@/lib/resources-taxonomy'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const routes = ['/', '/book', '/blog', ...DEDICATED_ROUTES]
+  const routes = ['/', '/book', '/blog', '/privacy', ...DEDICATED_ROUTES]
   const pages: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${SITE.url}${route === '/' ? '' : route}`,
     changeFrequency: route === '/blog' ? 'weekly' : 'monthly',

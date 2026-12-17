@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { SITE } from '@/lib/site'
+import { isIndexableDeployment } from '@/lib/indexing'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { GoogleTagManager } from '@/components/site/google-tag-manager'
@@ -9,7 +10,7 @@ import { ConsentManager } from '@/components/site/consent-manager'
 import './globals.css'
 
 /** Only the production deployment (soinix.com) is indexable. Preview and development builds are noindex. */
-const IS_INDEXABLE_DEPLOYMENT = process.env.VERCEL_ENV === 'production'
+const IS_INDEXABLE_DEPLOYMENT = isIndexableDeployment()
 
 /**
  * Motion components server-render their initial state (opacity 0) and animate in after hydration.

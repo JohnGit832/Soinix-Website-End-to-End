@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: d.seoTitle ?? `${d.title} | Soinix` },
     description: d.description ?? d.standfirst,
     alternates: { canonical: d.canonical ?? path },
-    robots: d.noindex ? { index: false, follow: true } : undefined,
+    ...(d.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: 'article',
       title: d.title,

@@ -17,7 +17,7 @@ import { LayerStack } from '@/components/industry/layer-stack'
 
 const TITLE = 'Organic Distribution: AEO, AI Search & SEO | Soinix'
 const DESCRIPTION =
-  'Organic distribution for financial services and B2B firms: answer engine optimization (AEO), AI search visibility, SEO, entity clarity, content authority and digital PR that build discoverability and inbound demand.'
+  'We build discoverability for financial services and B2B firms through answer engine optimization (AEO), AI search visibility, SEO and digital PR.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -3,7 +3,7 @@ title: 'The Claude Marketing Team'
 label: 'MARKETING'
 headline: 'How to Turn Claude Into Your AI Marketing Team'
 seoTitle: 'Claude Marketing Skills: Build Your AI Marketing Team | Soinix'
-description: 'Learn how to turn Claude into your AI marketing team with specialized marketing skills for research, strategy, copywriting, lead generation and conversion optimization.'
+description: 'Turn Claude into your AI marketing team with specialized skills for market research, strategy, copywriting, lead generation and conversion optimization.'
 cardDescription: 'Turn Claude into a team of marketing specialists that can help you research your market, improve your offers, create campaigns and optimize conversions.'
 standfirst: |
   Imagine having a team of marketing specialists available whenever you need to research a market, refine an offer, write copy, plan a campaign or improve your website.

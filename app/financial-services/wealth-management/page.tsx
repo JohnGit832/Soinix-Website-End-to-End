@@ -28,12 +28,12 @@ import {
 export const metadata: Metadata = {
   title: { absolute: 'Wealth Management Distribution & Client Acquisition | Soinix' },
   description:
-    'Distribution for wealth management firms and RIAs: paid, direct and organic channels that reach business owners, executives and COIs, and create qualified client conversations.',
+    'We help wealth management firms and RIAs reach business owners, executives and COIs through paid, direct and organic distribution channels.',
   alternates: { canonical: '/financial-services/wealth-management' },
   openGraph: { images: ['/opengraph-image'],
     title: 'Wealth Management Distribution & Client Acquisition | Soinix',
     description:
-      'Distribution for wealth management firms and RIAs: paid, direct and organic channels that reach business owners, executives and COIs, and create qualified client conversations.',
+      'We help wealth management firms and RIAs reach business owners, executives and COIs through paid, direct and organic distribution channels.',
     url: '/financial-services/wealth-management',
   },
 }

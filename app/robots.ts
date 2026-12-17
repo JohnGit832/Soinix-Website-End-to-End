@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { SITE } from '@/lib/site'
+import { isIndexableDeployment } from '@/lib/indexing'
 
 /**
  * Crawler policy. Every agent below is allowed; the groups are listed explicitly so
@@ -23,7 +24,7 @@ const SEARCH_AND_RETRIEVAL_AGENTS = [
 const TRAINING_AGENTS = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot']
 
 export default function robots(): MetadataRoute.Robots {
-  if (process.env.VERCEL_ENV !== 'production') {
+  if (!isIndexableDeployment()) {
     return { rules: [{ userAgent: '*', disallow: '/' }] }
   }
   return {

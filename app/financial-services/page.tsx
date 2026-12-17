@@ -25,12 +25,12 @@ import {
 export const metadata: Metadata = {
   title: { absolute: 'Financial Services Distribution & Client Acquisition | Soinix' },
   description:
-    'Modern distribution for financial firms: paid, direct and organic channels that reach ideal clients, COIs and referral partners, and turn market attention into qualified conversations.',
+    'We help financial firms reach ideal clients, COIs and referral partners through paid, direct and organic channels that create qualified conversations.',
   alternates: { canonical: '/financial-services' },
   openGraph: { images: ['/opengraph-image'],
     title: 'Financial Services Distribution & Client Acquisition | Soinix',
     description:
-      'Modern distribution for financial firms: paid, direct and organic channels that reach ideal clients, COIs and referral partners, and turn market attention into qualified conversations.',
+      'We help financial firms reach ideal clients, COIs and referral partners through paid, direct and organic channels that create qualified conversations.',
     url: '/financial-services',
   },
 }
