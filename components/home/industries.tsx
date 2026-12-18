@@ -10,7 +10,7 @@ export function Industries() {
         <div className="flex max-w-3xl flex-col gap-8">
           <Eyebrow>Industries</Eyebrow>
           <SectionHeading className="text-ink">
-            <span id="industries-heading">Built For Relationship-Led Financial Businesses.</span>
+            <span id="industries-heading">Built For Relationship-Led Markets.</span>
           </SectionHeading>
         </div>
 
@@ -49,26 +49,42 @@ export function Industries() {
             </div>
           </article>
 
-          <Link
-            href="/insurance-agencies"
-            className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-background transition-colors duration-300 hover:border-brand/45"
-          >
-            <IndustryImage src="/images/industry-insurance-agencies.png" alt="A modern independent insurance agency office with a glass storefront in morning light" />
-            <div className="flex flex-1 flex-col gap-8 p-7 md:p-9">
-              <div className="flex flex-col gap-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">/insurance-agencies</p>
-                <h3 className="text-3xl font-medium tracking-tight text-ink md:text-4xl">Independent Insurance Agencies</h3>
-                <p className="max-w-lg text-pretty text-[16.5px] leading-relaxed text-muted-foreground">
-                  Create more quoted and bound commercial business across new demand, referral channels,
-                  target accounts, and the existing book.
-                </p>
-              </div>
-              <span className="mt-auto flex min-h-14 items-center justify-between border-y border-line text-[16px] font-medium text-brand">
-                Explore Insurance Agencies
-                <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </span>
-            </div>
-          </Link>
+          <ul className="grid grid-cols-1 gap-5">
+            {[
+              {
+                title: 'B2B',
+                href: '/b2b',
+                body: 'Reach priority accounts and expand across relationship-driven markets.',
+              },
+              {
+                title: 'Commercial Real Estate',
+                href: '/commercial-real-estate',
+                body: 'Develop market authority, strategic relationships and access to future transactions.',
+              },
+              {
+                title: 'Commercial Insurance',
+                href: '/insurance-agencies',
+                body: 'Win new commercial accounts and uncover opportunities within your existing book.',
+              },
+            ].map((item) => (
+              <li key={item.href} className="flex">
+                <Link
+                  href={item.href}
+                  className="group flex flex-1 flex-col justify-between gap-6 rounded-2xl border border-line bg-background p-7 transition-colors duration-300 hover:border-brand/45 md:p-9"
+                >
+                  <div className="flex flex-col gap-3">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{item.href}</p>
+                    <h3 className="text-2xl font-medium tracking-tight text-ink md:text-3xl">{item.title}</h3>
+                    <p className="max-w-lg text-pretty text-[16px] leading-relaxed text-muted-foreground">{item.body}</p>
+                  </div>
+                  <span className="flex items-center justify-between text-[15.5px] font-medium text-brand">
+                    Explore {item.title}
+                    <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

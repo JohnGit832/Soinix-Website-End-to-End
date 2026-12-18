@@ -4,7 +4,7 @@
 
 Base URL: https://soinix.com/
 
-Soinix Growth Technologies LLC serves independent RIAs and wealth management firms, financial advisors, independent commercial insurance agencies, and selected relationship-driven B2B companies.
+Soinix Growth Technologies LLC serves independent RIAs and wealth management firms, financial advisors, relationship-driven B2B companies, commercial real estate firms, and independent commercial insurance agencies.
 
 Our approach is market-first rather than channel-first.
 
@@ -220,6 +220,7 @@ Our industry work is prioritized in the following order.
 - [Financial Advisors](https://soinix.com/financial-services/financial-advisors): Distribution for financial advisors seeking to build their own name, authority, client base, geographic presence, and access to right-fit client segments.
 - [Commercial Insurance](https://soinix.com/insurance-agencies): Distribution for independent commercial insurance agencies seeking new commercial accounts, stronger producer pipeline, market expansion, and additional opportunity across existing relationships.
 - [B2B](https://soinix.com/b2b): Modern distribution for relationship-driven, high-value, considered-purchase, and complex-sale B2B companies.
+- [Commercial Real Estate](https://soinix.com/commercial-real-estate): Distribution for commercial real estate firms and brokers building market authority, entering new markets, and developing owner, investor, and occupier relationships across AI search, direct outreach, and paid campaigns.
 
 ## Wealth Management & RIA Expertise
 

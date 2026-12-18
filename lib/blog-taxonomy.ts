@@ -109,7 +109,7 @@ export const INDUSTRY_TAXONOMY: Record<IndustrySlug, IndustryMeta> = {
     primary: true,
   },
   b2b: { label: 'B2B', short: 'B2B', group: 'b2b', href: '/b2b', primary: true },
-  'commercial-real-estate': { label: 'Commercial Real Estate', short: 'Commercial Real Estate', group: 'b2b', href: '/b2b', primary: false },
+  'commercial-real-estate': { label: 'Commercial Real Estate', short: 'Commercial Real Estate', group: 'b2b', href: '/commercial-real-estate', primary: false },
   manufacturing: { label: 'Manufacturing', short: 'Manufacturing', group: 'b2b', href: '/b2b', primary: false },
   'saas-technology': { label: 'SaaS & Technology', short: 'SaaS & Technology', group: 'b2b', href: '/b2b', primary: false },
   'professional-services': { label: 'Professional Services', short: 'Professional Services', group: 'b2b', href: '/b2b', primary: false },

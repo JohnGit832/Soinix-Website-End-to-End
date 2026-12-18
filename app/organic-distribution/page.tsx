@@ -173,6 +173,7 @@ export default function OrganicDistributionPage() {
           { industry: 'Financial Advisors', href: '/financial-services/financial-advisors', body: 'Build a discoverable personal brand around a defined niche and location.' },
           { industry: 'Commercial Insurance', href: '/insurance-agencies', body: 'Own the industry and coverage questions commercial buyers research before they request a quote.' },
           { industry: 'B2B', href: '/b2b', body: 'Category authority and AI visibility for the problems your buyers research during long sales cycles.' },
+          { industry: 'Commercial Real Estate', href: '/commercial-real-estate', body: 'Market and asset-class authority for the questions owners and investors ask before choosing a broker.' },
         ]}
       />
 

@@ -19,6 +19,7 @@ export const DEDICATED_ROUTES = new Set([
   '/financial-services/financial-advisors',
   '/insurance-agencies',
   '/b2b',
+  '/commercial-real-estate',
   '/about',
   '/contact',
 ])

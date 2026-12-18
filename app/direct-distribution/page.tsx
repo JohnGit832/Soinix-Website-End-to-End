@@ -199,6 +199,7 @@ export default function DirectDistributionPage() {
           { industry: 'Financial Advisors', href: '/financial-services/financial-advisors', body: 'Direct access to the niche markets and professional relationships an advisor wants to build a practice around.' },
           { industry: 'Commercial Insurance', href: '/insurance-agencies', body: 'Target accounts matched to carrier appetite, timed to renewals and business changes.' },
           { industry: 'B2B', href: '/b2b', body: 'Account-led outreach into defined target lists for complex, high-value sales.' },
+          { industry: 'Commercial Real Estate', href: '/commercial-real-estate', body: 'Owner, investor and occupier relationships developed before the next listing, lease or acquisition.' },
         ]}
       />
 

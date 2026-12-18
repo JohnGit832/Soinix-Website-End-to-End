@@ -89,24 +89,34 @@ export type Industry = { title: string; href: string; description: string }
 /** Fixed priority order. */
 export const INDUSTRIES: Industry[] = [
   {
+    title: 'Financial Services',
+    href: '/financial-services',
+    description: 'Build authority, expand market presence and develop high-value client relationships across financial services.',
+  },
+  {
     title: 'Wealth Management & RIAs',
     href: '/financial-services/wealth-management',
-    description: 'Distribution for independent RIAs and established wealth management firms.',
+    description: 'Strengthen firm authority and develop the relationships behind organic AUM growth.',
   },
   {
     title: 'Financial Advisors',
     href: '/financial-services/financial-advisors',
-    description: 'Build your own name and presence with the client segments you want to serve.',
-  },
-  {
-    title: 'Commercial Insurance',
-    href: '/insurance-agencies',
-    description: 'New commercial demand first, then more value from the book you already own.',
+    description: 'Build your brand and market presence among the clients you want to serve.',
   },
   {
     title: 'B2B',
     href: '/b2b',
-    description: 'Coordinated market access for relationship-driven, complex-sale B2B firms.',
+    description: 'Reach priority accounts and expand across relationship-driven markets.',
+  },
+  {
+    title: 'Commercial Real Estate',
+    href: '/commercial-real-estate',
+    description: 'Develop market authority, strategic relationships and access to future transactions.',
+  },
+  {
+    title: 'Commercial Insurance',
+    href: '/insurance-agencies',
+    description: 'Win new commercial accounts and uncover opportunities within your existing book.',
   },
 ]
 
