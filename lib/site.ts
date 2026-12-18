@@ -180,6 +180,8 @@ export const NAV: NavMenu[] = [
           {
             title: 'Frameworks Library',
             description: 'How we think about channel mix and market access.',
+            seoDescription:
+              'We’re building a library of frameworks to help financial services and B2B firms choose the right mix of paid, direct and organic distribution channels.',
             href: '/resources/library',
             comingSoon: true,
           },
