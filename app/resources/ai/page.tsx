@@ -6,12 +6,13 @@ import { DistCta, JsonLd, ORGANIZATION_REF, breadcrumbSchema } from '@/component
 import { ResourceLibrary } from '@/components/resources/resource-library'
 import Link from 'next/link'
 
-const TITLE = 'Free AI Resources: Guides and Toolkits for AI Agents'
+const SCHEMA_NAME = 'Free AI Resources: Guides & Toolkits for AI Agents'
+const TITLE = `${SCHEMA_NAME} | Soinix`
 const DESCRIPTION =
-  'Free guides, toolkits and checklists from Soinix for founders, developers and growth teams working with Claude, AI agents and automation.'
+  'Explore free guides, toolkits and checklists for founders, developers and growth teams using Claude and AI agents to automate everyday workflows.'
 
 export const metadata: Metadata = {
-  title: { absolute: `${TITLE} | Soinix` },
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: RESOURCES_PATH },
   openGraph: {
@@ -35,7 +36,7 @@ export default async function ResourcesHubPage() {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       '@id': `${url}#library`,
-      name: TITLE,
+      name: SCHEMA_NAME,
       description: DESCRIPTION,
       url,
       publisher: ORGANIZATION_REF,

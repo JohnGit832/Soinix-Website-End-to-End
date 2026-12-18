@@ -3,9 +3,9 @@ export const SITE = {
   legalName: 'Soinix Growth Technologies LLC',
   url: 'https://soinix.com',
   email: 'support@soinix.com',
-  title: 'Modern Distribution Infrastructure | Soinix Growth Technologies',
+  title: 'Modern Distribution for Financial Services & B2B | Soinix',
   description:
-    'We help financial services and B2B firms reach new clients through paid advertising, direct outreach, SEO and AI search optimization.',
+    'We help financial services, commercial insurance and B2B firms win new clients through paid advertising, direct outreach, SEO and AI search optimization.',
   bookHref: '/contact',
   bookLabel: 'Discuss Your Distribution Strategy',
   /** Used later, after the qualification flow on /book. Never link to it directly from navigation. */
@@ -15,6 +15,8 @@ export const SITE = {
 export type NavLink = {
   title: string
   description: string
+  /** Metadata-only description for placeholder pages; never rendered in navigation or page copy. */
+  seoDescription?: string
   href: string
   comingSoon?: boolean
 }
@@ -162,12 +164,16 @@ export const NAV: NavMenu[] = [
           {
             title: 'Insights',
             description: 'Analysis on distribution, AEO and client acquisition.',
+            seoDescription:
+              'We’re preparing analysis for financial services and B2B firms on how AI search and answer engine optimization (AEO) shape client acquisition.',
             href: '/resources/insights',
             comingSoon: true,
           },
           {
             title: 'Guides and Playbooks',
             description: 'Practical distribution strategies firms can implement.',
+            seoDescription:
+              'We’re developing practical guides for financial services and B2B firms on using paid advertising, direct outreach and organic search to reach new clients.',
             href: '/resources/guides',
             comingSoon: true,
           },

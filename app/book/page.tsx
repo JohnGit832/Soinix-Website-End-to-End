@@ -3,11 +3,11 @@ import { SITE } from '@/lib/site'
 import { Eyebrow } from '@/components/site/primitives'
 
 export const metadata: Metadata = {
-  title: 'Discuss Your Distribution Strategy',
+  title: { absolute: 'Book a Call About Your Distribution Strategy | Soinix' },
   description:
     'A focused conversation around your market, growth priorities, and current systems, and which distribution paths may be worth building first.',
   alternates: { canonical: '/book' },
-  openGraph: { images: ['/opengraph-image'], title: 'Discuss Your Distribution Strategy | Soinix', url: '/book' },
+  openGraph: { images: ['/opengraph-image'], title: 'Book a Call About Your Distribution Strategy | Soinix', url: '/book' },
 }
 
 const COVERED = [

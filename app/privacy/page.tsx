@@ -7,15 +7,16 @@ import { PRIVACY_SECTIONS } from '@/components/legal/privacy-sections'
 
 const EFFECTIVE_DATE = 'December 17, 2026'
 const LAST_UPDATED = 'December 17, 2026'
+const PRIVACY_DESCRIPTION = `How ${SITE.legalName} collects, uses, shares and protects personal information, how long we keep it, and your privacy rights and choices.`
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: `How ${SITE.legalName} collects, uses and protects personal information, and the privacy choices available to you.`,
+  description: PRIVACY_DESCRIPTION,
   alternates: { canonical: '/privacy' },
   openGraph: {
     images: ['/opengraph-image'],
     title: 'Privacy Policy | Soinix',
-    description: `How ${SITE.legalName} collects, uses and protects personal information.`,
+    description: PRIVACY_DESCRIPTION,
     url: '/privacy',
   },
 }

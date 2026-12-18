@@ -23,12 +23,12 @@ import {
 } from '@/components/pages/financial-services/operations'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Financial Services Distribution & Client Acquisition | Soinix' },
+  title: { absolute: 'Client Acquisition for Financial Services Firms | Soinix' },
   description:
     'We help financial firms reach ideal clients, COIs and referral partners through paid, direct and organic channels that create qualified conversations.',
   alternates: { canonical: '/financial-services' },
   openGraph: { images: ['/opengraph-image'],
-    title: 'Financial Services Distribution & Client Acquisition | Soinix',
+    title: 'Client Acquisition for Financial Services Firms | Soinix',
     description:
       'We help financial firms reach ideal clients, COIs and referral partners through paid, direct and organic channels that create qualified conversations.',
     url: '/financial-services',
