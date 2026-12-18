@@ -4,6 +4,8 @@ export type PlannedPage = {
   href: string
   title: string
   description: string
+  /** Metadata-only description (meta, Open Graph, Twitter). The visible page copy keeps using `description`. */
+  seoDescription?: string
   section: string
 }
 
@@ -17,6 +19,7 @@ export const DEDICATED_ROUTES = new Set([
   '/financial-services/financial-advisors',
   '/insurance-agencies',
   '/b2b',
+  '/commercial-real-estate',
   '/about',
   '/contact',
 ])
@@ -35,6 +38,8 @@ const EXTRA_PAGES: PlannedPage[] = [
     href: '/resources',
     title: 'Resources',
     description: 'Research, frameworks and tools on paid, direct and organic distribution.',
+    seoDescription:
+      'We’re building a collection of research, frameworks and practical tools on paid, direct and organic distribution for financial services and B2B firms.',
     section: 'Resources',
   },
   {
@@ -47,6 +52,8 @@ const EXTRA_PAGES: PlannedPage[] = [
     href: '/terms',
     title: 'Terms',
     description: 'The terms that govern use of this website.',
+    seoDescription:
+      'We’re preparing the terms of use for the Soinix Growth Technologies website. We’ll publish them here once they’re ready for visitors to review.',
     section: 'Legal',
   },
 ]
@@ -59,6 +66,7 @@ function collect(): PlannedPage[] {
       href: link.href,
       title: link.title,
       description: link.description,
+      seoDescription: link.seoDescription,
       section,
     })
   }

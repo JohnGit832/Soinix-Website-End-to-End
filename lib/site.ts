@@ -3,9 +3,9 @@ export const SITE = {
   legalName: 'Soinix Growth Technologies LLC',
   url: 'https://soinix.com',
   email: 'support@soinix.com',
-  title: 'Modern Distribution Infrastructure | Soinix Growth Technologies',
+  title: 'Modern Distribution for Financial Services & B2B | Soinix',
   description:
-    'We help financial services and B2B firms reach new clients through paid advertising, direct outreach, SEO and AI search optimization.',
+    'We help financial services, commercial insurance and B2B firms win new clients through paid advertising, direct outreach, SEO and AI search optimization.',
   bookHref: '/contact',
   bookLabel: 'Discuss Your Distribution Strategy',
   /** Used later, after the qualification flow on /book. Never link to it directly from navigation. */
@@ -15,6 +15,8 @@ export const SITE = {
 export type NavLink = {
   title: string
   description: string
+  /** Metadata-only description for placeholder pages; never rendered in navigation or page copy. */
+  seoDescription?: string
   href: string
   comingSoon?: boolean
 }
@@ -87,24 +89,34 @@ export type Industry = { title: string; href: string; description: string }
 /** Fixed priority order. */
 export const INDUSTRIES: Industry[] = [
   {
+    title: 'Financial Services',
+    href: '/financial-services',
+    description: 'Build authority, expand market presence and develop high-value client relationships across financial services.',
+  },
+  {
     title: 'Wealth Management & RIAs',
     href: '/financial-services/wealth-management',
-    description: 'Distribution for independent RIAs and established wealth management firms.',
+    description: 'Strengthen firm authority and develop the relationships behind organic AUM growth.',
   },
   {
     title: 'Financial Advisors',
     href: '/financial-services/financial-advisors',
-    description: 'Build your own name and presence with the client segments you want to serve.',
-  },
-  {
-    title: 'Commercial Insurance',
-    href: '/insurance-agencies',
-    description: 'New commercial demand first, then more value from the book you already own.',
+    description: 'Build your brand and market presence among the clients you want to serve.',
   },
   {
     title: 'B2B',
     href: '/b2b',
-    description: 'Coordinated market access for relationship-driven, complex-sale B2B firms.',
+    description: 'Reach priority accounts and expand across relationship-driven markets.',
+  },
+  {
+    title: 'Commercial Real Estate',
+    href: '/commercial-real-estate',
+    description: 'Develop market authority, strategic relationships and access to future transactions.',
+  },
+  {
+    title: 'Commercial Insurance',
+    href: '/insurance-agencies',
+    description: 'Win new commercial accounts and uncover opportunities within your existing book.',
   },
 ]
 
@@ -162,18 +174,24 @@ export const NAV: NavMenu[] = [
           {
             title: 'Insights',
             description: 'Analysis on distribution, AEO and client acquisition.',
+            seoDescription:
+              'We’re preparing analysis for financial services and B2B firms on how AI search and answer engine optimization (AEO) shape client acquisition.',
             href: '/resources/insights',
             comingSoon: true,
           },
           {
             title: 'Guides and Playbooks',
             description: 'Practical distribution strategies firms can implement.',
+            seoDescription:
+              'We’re developing practical guides for financial services and B2B firms on using paid advertising, direct outreach and organic search to reach new clients.',
             href: '/resources/guides',
             comingSoon: true,
           },
           {
             title: 'Frameworks Library',
             description: 'How we think about channel mix and market access.',
+            seoDescription:
+              'We’re building a library of frameworks to help financial services and B2B firms choose the right mix of paid, direct and organic distribution channels.',
             href: '/resources/library',
             comingSoon: true,
           },
@@ -196,18 +214,24 @@ export const NAV: NavMenu[] = [
             title: 'Assessments',
             description: 'Find where your distribution has gaps.',
             href: '/resources/assessments',
+            seoDescription:
+              'We\u2019re developing assessments to help you identify gaps in your organic, direct and paid distribution and decide where to focus your efforts first.',
             comingSoon: true,
           },
           {
             title: 'Calculators',
             description: 'Model market size and channel economics.',
             href: '/resources/calculators',
+            seoDescription:
+              'We\u2019re building calculators to help you estimate campaign costs, compare distribution channels and plan your budget for reaching prospective clients.',
             comingSoon: true,
           },
           {
             title: 'Templates',
             description: 'Working materials for growth teams.',
             href: '/resources/templates',
+            seoDescription:
+              'We\u2019re preparing templates to help you plan educational content, organize outreach and follow up with prospective clients across your priority markets.',
             comingSoon: true,
           },
         ],

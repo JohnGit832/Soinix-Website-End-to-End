@@ -10,8 +10,29 @@
  *   every sitemap URL returns 200, is indexable and is its own canonical.
  * --expect=preview: robots.txt blocks all crawling and every page is noindex.
  */
+import { existsSync } from 'node:fs'
+import { registerHooks } from 'node:module'
 import { checkDescription, checkTitle, findDuplicates } from '../lib/metadata-rules.ts'
 import { findUnsupportedRobotsLines } from '../lib/robots-policy.ts'
+
+// The app's TypeScript uses extensionless relative imports (bundler resolution); let Node resolve them to .ts.
+registerHooks({
+  resolve(specifier, context, next) {
+    try {
+      return next(specifier, context)
+    } catch (error) {
+      if (!/^\.\.?\//.test(specifier) || /\.\w+$/.test(specifier)) throw error
+      return next(`${specifier}.ts`, context)
+    }
+  },
+})
+const { DEDICATED_ROUTES, PLANNED_PAGES, PLACEHOLDER_PAGES, STANDALONE_ROUTES } = await import('../lib/pages.ts')
+// Placeholder pages rendered by app/[...slug] (no page.tsx of their own) are intentionally noindex and out of the sitemap.
+const hasOwnPage = (href) => existsSync(new URL(`../app${href}/page.tsx`, import.meta.url))
+const EXCLUDED_ROUTES = new Set(
+  PLACEHOLDER_PAGES.map((p) => p.href).filter((href) => !STANDALONE_ROUTES.has(href) && !hasOwnPage(href)),
+)
+const KNOWN_ROUTES = new Set(['/', '/book', '/blog', ...DEDICATED_ROUTES, ...STANDALONE_ROUTES, ...PLANNED_PAGES.map((p) => p.href)])
 
 const args = process.argv.slice(2)
 const EXPECT = args.find((a) => a.startsWith('--expect='))?.split('=')[1]
@@ -41,7 +62,7 @@ function readMeta(html) {
 
 const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text()
 const sitemapPaths = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname))
-const queue = ['/', ...sitemapPaths]
+const queue = [...KNOWN_ROUTES, ...sitemapPaths]
 const seen = new Set()
 const pages = []
 const problems = []
@@ -54,6 +75,7 @@ while (queue.length) {
   const res = await fetch(BASE + path, { redirect: 'manual' })
   if (res.status !== 200) {
     if (sitemapPaths.has(path)) report(path, 'error', `listed in sitemap but returned ${res.status}`)
+    else if (KNOWN_ROUTES.has(path)) report(path, 'error', `known route returned ${res.status}`)
     continue
   }
   const html = await res.text()
@@ -75,6 +97,10 @@ while (queue.length) {
     if (canonicalPath && canonicalPath !== path) report(path, 'error', `listed in sitemap but canonical is ${canonicalPath}`)
   }
   if (EXPECT === 'production' && path === '/' && noindex) report(path, 'error', 'home page is noindex on a production build')
+  if (EXCLUDED_ROUTES.has(path)) {
+    if (!noindex) report(path, 'error', 'placeholder page is indexable (expected noindex)')
+    if (sitemapPaths.has(path)) report(path, 'error', 'placeholder page is listed in sitemap')
+  }
   if (EXPECT === 'production' && noindex === false && !sitemapPaths.has(path)) report(path, 'warning', 'indexable but missing from sitemap')
 
   if (titles.length > 1) report(path, 'error', `${titles.length} <title> tags`)
@@ -105,13 +131,21 @@ for (const field of ['title', 'description']) {
 }
 
 for (const p of pages) {
-  const flags = [p.noindex ? 'noindex' : 'index', sitemapPaths.has(p.path) ? 'sitemap' : ''].filter(Boolean).join(',')
+  const flags = [
+    p.noindex ? 'noindex' : 'index',
+    sitemapPaths.has(p.path) ? 'sitemap' : '',
+    EXCLUDED_ROUTES.has(p.path) ? 'excluded' : '',
+  ]
+    .filter(Boolean)
+    .join(',')
   console.log(`${String(p.title?.length ?? 0).padStart(3)}t ${String(p.description?.length ?? 0).padStart(3)}d  ${flags.padEnd(15)} ${p.path}`)
 }
 for (const { path, level, message } of problems) console.log(`${level.toUpperCase().padEnd(7)} ${path}: ${message}`)
 const errorCount = problems.filter((p) => p.level === 'error').length
 console.log(
-  `\n${pages.length} pages checked (${pages.filter((p) => !p.noindex).length} indexable, ${sitemapPaths.size} in sitemap)` +
+  `\n${pages.length} pages checked (${pages.filter((p) => !p.noindex).length} indexable, ` +
+    `${pages.filter((p) => p.noindex).length} noindex, ${pages.filter((p) => EXCLUDED_ROUTES.has(p.path)).length} intentionally excluded, ` +
+    `${sitemapPaths.size} in sitemap)` +
     `${EXPECT ? `, expecting ${EXPECT}` : ''}: ${errorCount} errors, ${problems.length - errorCount} warnings`,
 )
 process.exit(errorCount ? 1 : 0)

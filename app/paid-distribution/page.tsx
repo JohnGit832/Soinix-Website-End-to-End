@@ -179,10 +179,12 @@ export default function PaidDistributionPage() {
       <IndustryApplications
         title="Paid distribution, applied to the markets we serve."
         items={[
+          { industry: 'Financial Services', href: '/financial-services', body: 'Approved educational campaigns that introduce financial expertise to priority audiences.' },
           { industry: 'Wealth Management & RIAs', href: '/financial-services/wealth-management', body: 'Educational content and compliant campaigns that build familiarity with business owners, executives and pre-retirees.' },
           { industry: 'Financial Advisors', href: '/financial-services/financial-advisors', body: 'Build the advisor\u2019s own name with defined client segments through Meta, YouTube and local search intent.' },
           { industry: 'Commercial Insurance', href: '/insurance-agencies', body: 'Intent capture for commercial lines and niche-specific campaigns that create new business conversations.' },
           { industry: 'B2B', href: '/b2b', body: 'Account-aware paid media that warms target markets before direct outreach and captures active demand.' },
+          { industry: 'Commercial Real Estate', href: '/commercial-real-estate', body: 'Market-specific owner campaigns and valuation inquiries that surface conversations before properties trade.' },
         ]}
       />
 

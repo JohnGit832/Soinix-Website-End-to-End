@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: SITE.title,
-    template: '%s | Soinix Growth Technologies',
+    template: '%s | Soinix',
   },
   description: SITE.description,
   applicationName: SITE.name,
