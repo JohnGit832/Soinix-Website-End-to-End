@@ -1,55 +1,58 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T19:55:22.620Z",
-  "lastSha": "835e65f5b8da8be4631f741902af64ce6a40531e",
+  "updatedAt": "2026-12-18T21:00:15.792Z",
+  "lastSha": "9c2a3013f619d69f99128709a4721b8625f096d9",
   "pages": {
     "https://soinix.com": {
-      "hash": "b7eeada1fdb8213d5bb9a2a3a3c3efeb9b45deda7c52ee45a9d0a7a49b579ada"
+      "hash": "f8add109122cf96a292aca8e3e3028ea9e3553332c443ca99033db3e9456782f"
     },
     "https://soinix.com/book": {
-      "hash": "e6298e50aa01cdd3a28fc0e976b41b2d58d5a1d28b817778408861752e0d1eed"
+      "hash": "b47ea8ad446ee972aa4673029c3398171ebe1287583fbb77800095cfacbee0e9"
     },
     "https://soinix.com/blog": {
       "hash": "33f236fbf7b1255f492bcbcf47f29d53e62515286970eeda1957c7e00f875926"
     },
     "https://soinix.com/privacy": {
-      "hash": "2af2d6cd31027e9471ac2363ceb069ed60dab5982fc109aee56ddc56d2da6509"
+      "hash": "b240273f46bd63dbd3b9f1338406c49ff5a331c38d9260e961a742a5399f23e3"
     },
     "https://soinix.com/paid-distribution": {
-      "hash": "af83ea8443d593eb9841351c3f7e155766862bbe8ea40686bb4c9fa02d68564f"
+      "hash": "cb896581f083001abd84c9f6f8f924f42e1a1840060e8f41efca52d2e7000f27"
     },
     "https://soinix.com/direct-distribution": {
-      "hash": "e57d5b45bca040b7d007da744f21bbeca5b145d41332e2fe536f685cc9d7a328"
+      "hash": "08fc92c059d6536431ab66b8f3f2c0ab3f38838a95f536b82584e1fa50fcbc10"
     },
     "https://soinix.com/organic-distribution": {
-      "hash": "1c7bc53e9f62fa65783efc250712f62455012f166e0c75287697354ff6401801"
+      "hash": "1d2b0ff80f82d56d9b8db7d4c4a900c2ac52c0f0eb31ae5bc073a461f019a176"
     },
     "https://soinix.com/financial-services": {
-      "hash": "0a9faf971a754c79a9430c35422ca5d987b4cc94a9e8c7f4120c9599a5b2e87e"
+      "hash": "b77d100ad8953b1436b8deda0996c927216000e9d9cedcecdadaa201759d11a0"
     },
     "https://soinix.com/financial-services/wealth-management": {
-      "hash": "4ce3eb25f612a56263f027a0d8ea76b5217138b97f7aa688bf3fba5e4f8a0bd6"
+      "hash": "3e003c42f896a571fe4d32d1d0450fea7ac83093a4b025ea8d869efa5ec2ce2c"
     },
     "https://soinix.com/financial-services/financial-advisors": {
-      "hash": "bfa58efea243800f6a2f2fdd12aa11e3084fce2e9423aa5c743a613cc23f18ce"
+      "hash": "da3d596d9deb5ca1a5411210ef994ffacf5fdd155ae92feeb6dfccb136410083"
     },
     "https://soinix.com/insurance-agencies": {
-      "hash": "13bc1015fcf0106b426015059064c5b8c8a3b91a21f1f17d0745cce1a18d4819"
+      "hash": "6d19b4224e00538a31fa82e82816c1c91557707b74fda705a187db4e40b2507e"
     },
     "https://soinix.com/b2b": {
       "hash": "a50abc163f011cd18e48c51ed1ad3e0e2ac09137f07375962027d1ea32371f0c"
     },
+    "https://soinix.com/commercial-real-estate": {
+      "hash": "e4d672da0872bfa7130873a71d7aa4831e9d54d800fc3b01e67c6865ef18a8de"
+    },
     "https://soinix.com/about": {
-      "hash": "23acbd98b0d733fde8b07db51a311bd5ae45851f983c504df88ef105705eae34"
+      "hash": "76c80650cfed331ba030bf3016bf1509971eb6e2fa24b9c6921ee10c4f166399"
     },
     "https://soinix.com/contact": {
       "hash": "e0ee5c167acd18837b654eb6fac1260e9eca38bc4fb2793f7ead25335d944f76"
     },
     "https://soinix.com/resources/ai": {
-      "hash": "2e33c73c9abd21ce081efd626914d8b948a77ce207eb278f4ed9fffa61c77452"
+      "hash": "fea3842daa4ac5874ba46057ddfdf6062353092c6405350f34d174cdb617e333"
     },
     "https://soinix.com/resources/ai/claude-marketing-team": {
-      "hash": "19b24249a29deaa84abd1427bb1657399eef5c8d5a2142378b3beb39b2c1ff00"
+      "hash": "2151235f16bc1cf3f528322bf44247359fffce7826a99eae3a0013675194e437"
     },
     "https://soinix.com/resources/ai/claude-power-stack": {
       "hash": "e5dade267afb69a21fb0733ddb39facad4ff20f69795443fbd0c70c7d991a088"
