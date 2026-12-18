@@ -169,6 +169,7 @@ export default function OrganicDistributionPage() {
       <IndustryApplications
         title="Organic distribution, applied to the markets we serve."
         items={[
+          { industry: 'Financial Services', href: '/financial-services', body: 'Authority where financial decisions begin, across AI search, Google and educational video.' },
           { industry: 'Wealth Management & RIAs', href: '/financial-services/wealth-management', body: 'Become the cited answer for the planning questions business owners, executives and families ask.' },
           { industry: 'Financial Advisors', href: '/financial-services/financial-advisors', body: 'Build a discoverable personal brand around a defined niche and location.' },
           { industry: 'Commercial Insurance', href: '/insurance-agencies', body: 'Own the industry and coverage questions commercial buyers research before they request a quote.' },

@@ -1,76 +1,71 @@
 import type { Metadata } from 'next'
 import { LatestIntelligence } from '@/components/blog/latest-intelligence'
-import { Faq, IndustryFinalCta, RelatedLinks, StartReview } from '@/components/industry/kit'
-import { JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
-import {
-  WmBusinessOwners,
-  WmClientMoments,
-  WmCoi,
-  WmExecutives,
-  WmExistingRelationships,
-  WmHeldAway,
-  WmHero,
-  WmNewDemand,
-  WmOperatingGap,
-  WmOrganicGrowth,
-} from '@/components/pages/wealth-management/growth'
-import {
-  WmAdvisorCapacity,
-  WmFirmOwns,
-  WmGovernance,
-  WmInfrastructure,
-  WmLeadership,
-  WmOperatingSystem,
-  WmRevenuePlays,
-  WmWhatWeOwn,
-} from '@/components/pages/wealth-management/operations'
+import { CrossCapabilities, DistCta, DistFaq, DistHero, DistSection, JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
+import { CapacityOutcomes, DistributionApplication, InlineLink, RelatedIndustries } from '@/components/industry/modern'
+import { AumDrivers } from '@/components/industry/aum-drivers'
+import { QuestionExplorer } from '@/components/industry/question-explorer'
+
+const TITLE = 'Wealth Management Distribution & Client Acquisition | Soinix'
+const DESCRIPTION =
+  'We help wealth management firms and RIAs reach business owners, executives and COIs through coordinated paid, direct and organic distribution channels.'
+const HREF = '/financial-services/wealth-management'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Wealth Management Distribution & Client Acquisition | Soinix' },
-  description:
-    'We help wealth management firms and RIAs reach business owners, executives and COIs through coordinated paid, direct and organic distribution channels.',
-  alternates: { canonical: '/financial-services/wealth-management' },
-  openGraph: { images: ['/opengraph-image'],
-    title: 'Wealth Management Distribution & Client Acquisition | Soinix',
-    description:
-      'We help wealth management firms and RIAs reach business owners, executives and COIs through coordinated paid, direct and organic distribution channels.',
-    url: '/financial-services/wealth-management',
-  },
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: HREF },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, url: HREF },
 }
+
+const CRUMBS = [
+  { label: 'Home', href: '/' },
+  { label: 'Financial Services', href: '/financial-services' },
+  { label: 'Wealth Management & RIAs' },
+]
 
 const FAQ = [
   {
-    q: 'What is organic growth for a wealth management firm?',
-    a: 'Organic growth is the change in assets driven by the firm itself: new households, new client assets, and expanded relationships, separate from market appreciation. A firm can grow AUM in a rising market while winning very few new clients, which is why leadership tracks net new assets and new households separately.',
+    q: 'How can a wealth management firm improve organic AUM growth?',
+    a: 'Separate market movement and acquisitions from growth driven by relationships. Organic growth comes from new households and additional assets from existing clients, less outflows. Distribution supports that growth by making the firm discoverable, developing priority relationships and keeping clients engaged.',
   },
   {
-    q: 'How can an RIA generate more new clients?',
-    a: 'Define the households the firm serves best, build acquisition motions around them, such as business owners, executives, or pre-retirees, and develop COI relationships with professionals who already serve those households. Give business development dedicated ownership so follow-up and qualification happen consistently.',
+    q: 'How do RIAs become visible in AI search?',
+    a: 'Publish clear, accurate answers to the questions your priority households ask, keep firm and advisor information consistent across the web and earn credible third-party references. That improves the likelihood of being referenced. No one can guarantee inclusion in AI answers.',
   },
   {
-    q: 'How can wealth management firms grow AUM organically?',
-    a: 'Through new households, new client assets, client referrals, and broader relationships with existing clients. Each requires a deliberate motion: a clear ideal client, a relevant reason to talk, consistent follow-up, and routing to the advisor with fit and capacity.',
+    q: 'Can you help us reach HNW and UHNW households?',
+    a: 'Yes, where that is your focus. We do not assume every firm targets the same segment. We define the households you serve best, then build the content, relationships and campaigns around their decisions, such as liquidity events, executive compensation or retirement transitions.',
   },
   {
-    q: 'How can RIAs build stronger COI relationships?',
-    a: 'Map CPAs, estate attorneys, private bankers, and other professionals by client overlap and strategic fit. Build mutual understanding of each other’s client experience, stay present before a need appears, and measure which relationships create conversations and long-term value.',
+    q: 'Do you work with centers of influence?',
+    a: 'Yes. Direct distribution can develop relationships with CPAs, estate attorneys, M&A advisors, family offices and other professionals who already advise your priority households.',
   },
   {
-    q: 'How can wealth managers attract business owners?',
-    a: 'Start earlier in the wealth journey. Build campaigns and professional relationships around owners approaching succession, a sale, or an ownership transition, so the relationship exists before the business becomes a liquidity event.',
+    q: 'Can distribution support expansion into new regional markets?',
+    a: 'Yes. We build local and regional discoverability, map relevant households and professional relationships in the new market and run approved campaigns there, whether your ambitions are regional or national.',
   },
   {
-    q: 'What is a held-away asset opportunity?',
-    a: 'It refers to client assets held at other institutions. A held-away asset conversation is a broader planning discussion about the client’s full financial picture. Whether consolidation makes sense is a suitability decision made by the advisor with the client.',
+    q: 'We already have a marketing team. How would this work?',
+    a: 'We work alongside existing teams. Many firms use us to operate the distribution channels their team does not have capacity to run, while brand, compliance and approvals stay with the firm.',
   },
   {
-    q: 'How can a wealth management firm make client referrals more systematic?',
-    a: 'Be clear about the households the firm wants introductions to, choose appropriate moments, make introductions easy for the client, follow up with care, and track the source. Systematic does not mean transactional. The experience should stay relationship-first.',
+    q: 'How do you measure new client opportunities?',
+    a: 'We track AI search visibility, qualified inquiries, strategic relationships developed, new household opportunities and prospective assets. Where your data supports attribution, we report net new assets alongside them.',
   },
-  {
-    q: 'How can advisors spend less time on prospecting while still supporting growth?',
-    a: 'Move research, list building, outreach, follow-up, and qualification into a dedicated system. Advisors keep the high-value work: important prospect conversations, professional relationships, discovery, advice, and closing the relationship.',
-  },
+]
+
+const QUESTIONS = [
+  { id: 'owners', tab: 'Business owners', question: 'Which wealth management firms help business owners prepare for a liquidity event?' },
+  { id: 'executives', tab: 'Corporate executives', question: 'How should I evaluate an advisor who understands concentrated stock positions?' },
+  { id: 'hnw', tab: 'HNW and UHNW households', question: 'What should a family with significant assets look for in a wealth management firm?' },
+  { id: 'retirement', tab: 'Approaching retirement', question: 'What should I look for in a wealth management firm before retirement?' },
+]
+
+const SIGNALS = [
+  { name: 'A resource that answers the question', body: 'An article, guide or video that addresses this exact decision clearly and accurately.' },
+  { name: 'Clear market positioning', body: 'An unambiguous statement of who the firm serves and the situations it specializes in.' },
+  { name: 'Credible, visible expertise', body: 'Advisor profiles, credentials and depth of coverage on the topic.' },
+  { name: 'Consistent third-party references', body: 'Mentions in publications, directories and professional networks that confirm the firm is who it says it is.' },
 ]
 
 export default function WealthManagementPage() {
@@ -78,67 +73,136 @@ export default function WealthManagementPage() {
     <main>
       <JsonLd
         data={[
-          industryServiceSchema({
-            name: 'Wealth Management & RIA Distribution',
-            description: String(metadata.description),
-            href: '/financial-services/wealth-management',
-            audience: 'Independent RIAs & Wealth Management Firms',
-          }),
-          breadcrumbSchema([
-            { label: 'Home', href: '/' },
-            { label: 'Financial Services', href: '/financial-services' },
-            { label: 'Wealth Management', href: '/financial-services/wealth-management' },
-          ]),
+          industryServiceSchema({ name: 'Wealth Management Distribution', description: DESCRIPTION, href: HREF, audience: 'Wealth Management Firms and RIAs' }),
+          breadcrumbSchema(CRUMBS.map((c) => (c.href ? c : { ...c, href: HREF }))),
         ]}
       />
-      <WmHero />
-      <WmOrganicGrowth />
-      <WmOperatingGap />
-      <WmNewDemand />
-      <WmBusinessOwners />
-      <WmExecutives />
-      <WmCoi />
-      <WmClientMoments />
-      <WmExistingRelationships />
-      <WmHeldAway />
-      <WmRevenuePlays />
-      <WmOperatingSystem />
-      <WmWhatWeOwn />
-      <WmFirmOwns />
-      <WmAdvisorCapacity />
-      <WmInfrastructure />
-      <WmGovernance />
-      <WmLeadership />
-      <StartReview
-        id="wm-start-heading"
-        title="Start With The Growth Opportunity, Not The Tactic."
-        lead="Our first conversation focuses on the firm's growth goals and where the strongest Distribution Play may exist."
-        items={[
-          'Growth Goals',
-          'Ideal Client',
-          'Client Acquisition Channels',
-          'Advisor Capacity',
-          'COI And Referral Strategy',
-          'New-Market Opportunities',
-          'Existing Prospect Opportunity',
-          'Relationship Opportunity',
-        ]}
-        outcomes={['Where growth is most constrained', 'Where opportunity is strongest', 'What should be built first']}
+      <DistHero
+        crumbs={CRUMBS}
+        eyebrow="Wealth Management & RIAs"
+        title="Modern Distribution for Wealth Management Firms & RIAs"
+        line="Build market authority and develop the relationships behind organic AUM growth."
+        secondary={{ label: 'Explore organic AUM growth', href: '#aum-growth' }}
+      >
+        <p>
+          Your firm may already manage significant assets. The next stage of growth depends on which households know
+          your firm, where they discover your expertise and who they trust when a financial decision becomes relevant.
+        </p>
+        <p>We build and operate distribution around the clients, strategic relationships and markets your firm wants to develop.</p>
+      </DistHero>
+
+      <DistSection
+        id="opportunity"
+        number="02"
+        eyebrow="The commercial opportunity"
+        title="Where will your next wave of net new assets come from?"
+        message="Understanding the source of growth is essential when deciding where to invest in business development."
+        tone="white"
+        scope={['Organic AUM growth', 'Net new assets', 'New client relationships', 'Additional assets from existing households', 'Expansion into priority markets']}
+        scopeLabel="Where relationship-driven growth comes from"
+      >
+        <p>
+          A growing balance can reflect market performance, acquisitions, new client relationships and additional
+          assets from existing households. Only some of those are the result of how the firm develops relationships.
+        </p>
+      </DistSection>
+
+      <DistSection
+        id="aum-growth"
+        number="03"
+        eyebrow="Organic AUM growth"
+        title="Separate what the market does from what your relationships do."
+        message="Organic growth is the part of AUM movement your firm can influence through distribution."
+        tone="teal"
+        visual={<AumDrivers />}
+      >
+        <p>Switch between total AUM movement and organic growth to see which drivers come from new and existing relationships.</p>
+      </DistSection>
+
+      <DistSection
+        id="discovery"
+        number="04"
+        eyebrow="Organic discovery"
+        title="Be present when the right households start asking questions."
+        message="Households research major financial decisions long before they schedule a meeting."
+        tone="white"
+        visual={<QuestionExplorer label="Household research" scenarios={QUESTIONS} signals={SIGNALS} />}
+      >
+        <p>
+          We help firms become a credible answer to those questions through educational resources, clear market
+          positioning and visible expertise across AI search and traditional search.
+        </p>
+        <InlineLink href="/organic-distribution">Explore Organic Distribution</InlineLink>
+      </DistSection>
+
+      <DistributionApplication
+        id="relationships"
+        number="05"
+        tone="cream"
+        title="Develop priority relationships across every channel."
+        intro={
+          <p>
+            Firms target different households, from business owners to retiring families. We build distribution around
+            your segments and around your regional or national growth ambitions.
+          </p>
+        }
+        organic={{
+          body: 'Establish authority around the questions your priority households ask, through AEO, GEO and SEO, expert-led articles, video and market-specific resources.',
+          items: ['AEO', 'GEO', 'SEO', 'Expert content', 'Video', 'Local authority'],
+          link: 'Explore AI search visibility and Organic Distribution',
+        }}
+        direct={{
+          body: 'Develop relationships with business owners, executives, family offices, CPAs, attorneys, M&A advisors and other relevant centers of influence through research-led, personalized outreach.',
+          items: ['Market intelligence', 'COI relationships', 'Personalized email', 'LinkedIn', 'Follow-up'],
+          link: 'See how we develop access to priority relationships',
+        }}
+        paid={{
+          body: 'Expand visibility in priority markets through approved educational campaigns on Meta, Google and YouTube, with landing pages that qualify interest and book introductory conversations.',
+          items: ['Meta Ads', 'Google Ads', 'YouTube Ads', 'Educational campaigns', 'Booking'],
+          link: 'Explore educational advertising and Paid Distribution',
+        }}
+        engagement="We follow up every inquiry, qualify interest against your criteria and coordinate introductions with your advisors, within your compliance approval process."
       />
-      <Faq id="wm-faq-heading" title="Wealth management growth, answered." items={FAQ} />
+
+      <CapacityOutcomes
+        id="capacity"
+        number="06"
+        tone="white"
+        eyebrow="Advisor capacity & outcomes"
+        title="More time for the relationships your advisors are equipped to manage."
+        support={['Research', 'Content preparation', 'Distribution', 'Initial engagement', 'Qualification', 'Follow-up']}
+        measures={[
+          { name: 'AI search visibility', body: 'How often and how accurately the firm appears for priority questions.' },
+          { name: 'Qualified inquiries', body: 'Inquiries that meet your household and fit criteria.' },
+          { name: 'Strategic relationships', body: 'Centers of influence and professional relationships developed.' },
+          { name: 'New household opportunities', body: 'Prospective clients in active conversation with an advisor.' },
+          { name: 'Prospective assets', body: 'Assets associated with qualified opportunities.' },
+          { name: 'Net new assets', body: 'Reported where your data supports attribution.' },
+        ]}
+        note="Advisor capacity is an outcome too: hours returned to client work when research, preparation and follow-up are run as a system."
+      >
+        <p>We operate the business development work that does not require an advisor, so advisor time goes to discovery meetings, advice and client relationships.</p>
+      </CapacityOutcomes>
+
+      <CrossCapabilities
+        title="Explore each distribution capability."
+        body="Each capability is a complete system on its own. For wealth management firms, the strongest results usually come from Organic first, supported by Direct relationships with centers of influence."
+      />
+
       <LatestIntelligence industry="wealth-management" title="Wealth management intelligence" />
-      <IndustryFinalCta
-        title="Find The Organic Growth Opportunity Worth Building Around Next."
-        body="We'll look across your ideal-client markets, new client acquisition channels, COI relationships, advisor capacity, and existing opportunities to identify where a more deliberate distribution system could create the strongest next move."
-      />
-      <RelatedLinks
+
+      <DistFaq title="Wealth management distribution, answered." items={FAQ} />
+
+      <RelatedIndustries
         links={[
-          { label: 'Financial Services', href: '/financial-services', body: 'Organic growth for relationship-led firms.' },
-          { label: 'Financial Advisors', href: '/financial-services/financial-advisors', body: 'Client acquisition for advisor-led practices.' },
-          { label: 'Paid Distribution', href: '/paid-distribution', body: 'Meta, YouTube and Google Ads, built to create demand.' },
-          { label: 'Organic Distribution', href: '/organic-distribution', body: 'AEO, AI search and SEO that build discovery.' },
-          { label: 'Direct Distribution', href: '/direct-distribution', body: 'Account-led outreach that creates access.' },
+          { label: 'Financial Services', href: '/financial-services', body: 'How distribution applies across financial services.' },
+          { label: 'Financial Advisors', href: '/financial-services/financial-advisors', body: 'Professional authority for individual advisors.' },
         ]}
+      />
+
+      <DistCta
+        title="Where should your next generation of client relationships come from?"
+        body="Tell us about your priority households, markets and growth goals. We'll identify where distribution could contribute most to organic growth."
       />
     </main>
   )

@@ -1,85 +1,95 @@
 import type { Metadata } from 'next'
 import { LatestIntelligence } from '@/components/blog/latest-intelligence'
-import { Faq, IndustryFinalCta, RelatedLinks, StartReview } from '@/components/industry/kit'
-import { JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
-import {
-  InsAccountSelection,
-  InsBookGrowth,
-  InsCarrierAppetite,
-  InsExistingBook,
-  InsHero,
-  InsNewDemand,
-  InsNiches,
-  InsOldQuotes,
-  InsOrganicGrowth,
-  InsProducerCapacity,
-  InsReferralPartners,
-  InsSignalsAndTiming,
-} from '@/components/pages/insurance-agencies/growth'
-import {
-  InsHandoff,
-  InsInfrastructure,
-  InsLeadership,
-  InsOperatingSystem,
-  InsRevenuePlays,
-  InsSalesCapacity,
-  InsWhatWeOwn,
-} from '@/components/pages/insurance-agencies/operations'
+import { DistCta, DistFaq, DistHero, DistSection, JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
+import { CapacityOutcomes, DistributionApplication, EditorialIndex, InlineLink, RelatedIndustries } from '@/components/industry/modern'
+import { JourneyExplorer } from '@/components/industry/journey-explorer'
+import { QuestionExplorer } from '@/components/industry/question-explorer'
+
+const TITLE = 'Commercial Insurance Agency Growth & Distribution | Soinix'
+const DESCRIPTION =
+  'We help independent insurance agencies win new commercial accounts and referral partners through paid, direct and organic channels that build pipeline.'
+const HREF = '/insurance-agencies'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Commercial Insurance Agency Growth & Distribution | Soinix' },
-  description:
-    'We help independent insurance agencies win new commercial accounts and referral partners through paid, direct and organic channels that build pipeline.',
-  alternates: { canonical: '/insurance-agencies' },
-  openGraph: { images: ['/opengraph-image'],
-    title: 'Commercial Insurance Agency Growth & Distribution | Soinix',
-    description:
-      'We help independent insurance agencies win new commercial accounts and referral partners through paid, direct and organic channels that build pipeline.',
-    url: '/insurance-agencies',
-  },
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: HREF },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, url: HREF },
 }
+
+const CRUMBS = [{ label: 'Home', href: '/' }, { label: 'Industries' }, { label: 'Commercial Insurance' }]
 
 const FAQ = [
   {
-    q: 'How can an independent insurance agency grow commercial lines?',
-    a: 'Separate rate and exposure growth from net new commercial business, then build deliberate motions around it: a defined target account profile, carrier-appetite-led campaigns, niche specialization, referral partners, and structured work on old quotes, monoline accounts, and renewals.',
+    q: 'Can distribution focus on our industry specializations?',
+    a: 'Yes. We build content, account research and campaigns around the industries your agency already writes well, such as construction, manufacturing or transportation, so every channel reinforces the same specialization.',
   },
   {
-    q: 'How can commercial insurance producers build a stronger pipeline?',
-    a: 'Move market research, account research, decision-maker identification, follow-up, and early qualification into a dedicated system. Producers spend their time on discovery, risk conversations, carrier strategy, submissions, and closing.',
+    q: 'How do you account for carrier appetite?',
+    a: 'We define target accounts with you using your carrier appetite, class codes, revenue ranges and geography, so the opportunities we create are ones your producers can place.',
   },
   {
-    q: 'What is carrier appetite prospecting?',
-    a: 'It means translating a carrier appetite the agency has access to into an ideal account profile, target market, and account list, then running campaigns to put appropriate business in front of that market. The agency and carrier determine actual eligibility and underwriting fit.',
+    q: 'How can an insurance agency become visible in AI search?',
+    a: 'Publish clear, industry-specific risk education, keep agency and producer information consistent across the web and earn references from industry associations and publications. This improves the likelihood of being referenced. No one can guarantee inclusion in AI answers.',
   },
   {
-    q: 'How can an agency identify better commercial target accounts?',
-    a: 'Score accounts on account fit, appetite fit, commercial value, timing, an identifiable decision maker, and whether the agency can start a relevant conversation. The goal is quality of pursuit, not list volume.',
+    q: 'Can you help with renewal opportunities?',
+    a: 'Yes. Direct distribution can time outreach to renewal windows, and existing relationship programs follow up previous quotes and identify cross-sell opportunities within the current book.',
   },
   {
-    q: 'What is old quote recovery?',
-    a: 'It is a structured re-entry into accounts the agency previously quoted but did not bind. Old quotes are prioritized by time since quote, reason lost, renewal timing, current appetite, and producer capacity before anyone is recontacted.',
+    q: 'How does this protect producer capacity?',
+    a: 'We handle research, content, distribution, initial engagement, follow-up and qualification. Producers take the conversation when an account is ready for coverage advice and a quote.',
   },
   {
-    q: 'How can insurance agencies grow through account rounding?',
-    a: 'Identify monoline and under-rounded commercial accounts where a broader risk conversation may be worth having, often around renewal or a business change. The licensed agency team determines coverage needs and gives all advice.',
+    q: 'Do you work with our agency management system?',
+    a: 'Yes. We work alongside systems such as Applied Epic, AMS360 or HawkSoft and your CRM, so opportunities, activity and handoffs are recorded where your team already works.',
+  },
+]
+
+const MODEL = [
+  {
+    id: 'new',
+    index: '01',
+    tab: 'New Demand',
+    steps: [
+      { label: 'Target industry' },
+      { label: 'Commercial account' },
+      { label: 'Decision-maker' },
+      { label: 'Relevant need' },
+      { label: 'Qualified producer conversation' },
+      { label: 'Potential new business' },
+    ],
+    explanation:
+      'New demand starts with the industries that fit your appetite. We identify the accounts and decision-makers inside them, connect a relevant need to your expertise and create a qualified conversation for a producer.',
   },
   {
-    q: 'How can commercial insurance agencies build referral partnerships?',
-    a: 'Find CPAs, commercial lenders, business attorneys, and other professionals who serve the same businesses. Build mutual relevance and trust, make the agency’s commercial expertise clear, and create introductions when appropriate client situations appear.',
+    id: 'existing',
+    index: '02',
+    tab: 'Existing Relationships',
+    steps: [
+      { label: 'Previous quote or existing account' },
+      { label: 'Opportunity identified' },
+      { label: 'Relevant educational touchpoint' },
+      { label: 'Follow-up' },
+      { label: 'Producer conversation' },
+      { label: 'Potential book expansion' },
+    ],
+    explanation:
+      'Your book and quote history already contain opportunity: accounts that were not bound, coverage gaps and lines you do not yet write. Education and consistent follow-up turn them into producer conversations.',
   },
-  {
-    q: 'How can insurance agencies improve producer productivity?',
-    a: 'Stop asking producers to own every step from research through bind. Route qualified opportunities based on producer calendars, specialization, territory, and submission capacity so producer time goes where producer skill matters.',
-  },
-  {
-    q: 'How can agencies use renewal timing in commercial prospecting?',
-    a: 'Pace outreach ahead of known or reported renewal windows, and clearly label each date as verified, reported, estimated, or unknown. Estimated timing is a prioritization input and gets confirmed in conversation.',
-  },
-  {
-    q: 'What is a Distribution Play for an insurance agency?',
-    a: 'A Distribution Play is a defined growth motion, such as target account acquisition, carrier appetite acquisition, or old quote recovery. Each one specifies the opportunity, how it is identified, what gets activated, what makes it qualified, and where the producer enters.',
-  },
+]
+
+const QUESTIONS = [
+  { id: 'manufacturing', tab: 'Manufacturing', question: 'Which insurance agencies specialize in manufacturing companies?' },
+  { id: 'construction', tab: 'Construction', question: 'Who provides commercial insurance for construction contractors in Texas?' },
+  { id: 'transport', tab: 'Transportation', question: 'Which brokers understand transportation and logistics risks?' },
+]
+
+const SIGNALS = [
+  { name: 'Industry-specific resources', body: 'Pages and guides that explain the risks and coverage considerations of that industry.' },
+  { name: 'Risk education', body: 'Articles and videos that answer the questions owners and CFOs ask before a renewal.' },
+  { name: 'Local and regional authority', body: 'Clear service areas and producer profiles for the geography in the question.' },
+  { name: 'Credible references', body: 'Memberships, association involvement and industry coverage that confirm the specialization.' },
 ]
 
 export default function InsuranceAgenciesPage() {
@@ -87,72 +97,150 @@ export default function InsuranceAgenciesPage() {
     <main>
       <JsonLd
         data={[
-          industryServiceSchema({
-            name: 'Commercial Insurance Agency Distribution',
-            description: String(metadata.description),
-            href: '/insurance-agencies',
-            audience: 'Independent Commercial Insurance Agencies',
-          }),
-          breadcrumbSchema([
-            { label: 'Home', href: '/' },
-            { label: 'Independent Insurance Agencies', href: '/insurance-agencies' },
-          ]),
+          industryServiceSchema({ name: 'Commercial Insurance Agency Distribution', description: DESCRIPTION, href: HREF, audience: 'Independent Commercial Insurance Agencies' }),
+          breadcrumbSchema(CRUMBS.map((c) => (c.label === 'Commercial Insurance' ? { ...c, href: HREF } : c))),
         ]}
       />
-      <InsHero />
-      <InsOrganicGrowth />
-      <InsProducerCapacity />
-      <InsNewDemand />
-      <InsCarrierAppetite />
-      <InsNiches />
-      <InsAccountSelection />
-      <InsSignalsAndTiming />
-      <InsReferralPartners />
-      <InsExistingBook />
-      <InsOldQuotes />
-      <InsBookGrowth />
-      <InsRevenuePlays />
-      <InsOperatingSystem />
-      <InsHandoff />
-      <InsWhatWeOwn />
-      <InsSalesCapacity />
-      <InsLeadership />
-      <InsInfrastructure />
-      <StartReview
-        id="ins-start-heading"
-        title="Start With The Commercial Opportunity, Not The Tactic."
-        lead="Our first conversation focuses on the agency's commercial growth goals and the first Distribution Play worth building."
-        items={[
-          'Growth Goals',
-          'Commercial Mix',
-          'Target Industries',
-          'Carrier Appetite',
-          'Producer Team And Capacity',
-          'Average Account Profile',
-          'Market Geography',
-          'Current Prospecting',
-          'Referral Channels',
-          'Existing Book',
-          'Old Quote Volume',
-          'Renewal Data',
-          'Current AMS And CRM',
+      <DistHero
+        crumbs={CRUMBS}
+        eyebrow="Commercial Insurance"
+        title="Modern Distribution for Commercial Insurance Agencies"
+        line="Win new commercial accounts and develop more opportunities across your existing book."
+        secondary={{ label: 'How commercial accounts are developed', href: '#commercial-accounts' }}
+      >
+        <p>
+          The right commercial account may already be researching coverage, evaluating alternatives or preparing for its
+          next renewal.
+        </p>
+        <p>
+          We help independent agencies build authority within their target industries, reach businesses aligned with
+          their appetite and create qualified opportunities for producers.
+        </p>
+      </DistHero>
+
+      <DistSection
+        id="opportunity"
+        number="02"
+        eyebrow="The commercial opportunity"
+        title="Where will your next generation of commercial accounts come from?"
+        message="New business production depends on specialization, timing and producer time."
+        tone="white"
+        scope={['New business production', 'Industry specialization', 'Carrier appetite', 'Renewal timing', 'Producer capacity', 'Existing account opportunities']}
+        scopeLabel="What shapes commercial growth"
+      >
+        <p>
+          The strongest agencies are known for specific industries. Accounts in those industries, aligned with carrier
+          appetite and approached before renewal, are the most likely to become new business. Opportunities in the
+          existing book matter just as much.
+        </p>
+      </DistSection>
+
+      <DistSection
+        id="commercial-accounts"
+        number="03"
+        eyebrow="Commercial opportunity model"
+        title="Two sources of commercial opportunity."
+        message="New demand comes from accounts you do not yet write. Book expansion comes from relationships you already have."
+        tone="teal"
+        visual={<JourneyExplorer label="Commercial opportunity model" scenarios={MODEL} />}
+      >
+        <p>Select a source to follow an illustrative path from opportunity to producer conversation.</p>
+      </DistSection>
+
+      <DistSection
+        id="organic"
+        number="04"
+        eyebrow="Organic distribution"
+        title="Become easier to find within the industries you insure."
+        message="Business owners and decision-makers research risks and agencies before they request a quote."
+        tone="white"
+        visual={<QuestionExplorer label="Commercial buyer research" scenarios={QUESTIONS} signals={SIGNALS} />}
+        scope={['AI search visibility', 'AEO and GEO', 'Commercial insurance SEO', 'Industry resources', 'Risk education', 'Educational videos', 'Local and regional authority']}
+        scopeLabel="What builds discoverability"
+      >
+        <p>We help agencies publish the industry knowledge their producers already have, so the agency is easier to find and evaluate during that research.</p>
+        <InlineLink href="/organic-distribution">Explore AI search visibility and Organic Distribution</InlineLink>
+      </DistSection>
+
+      <EditorialIndex
+        id="industries-served"
+        number="05"
+        tone="cream"
+        eyebrow="Industry specialization"
+        title="Built around the industries you write."
+        intro={<p>We apply distribution to one or two specializations at a time, so content, account research and campaigns reinforce each other.</p>}
+        rows={[
+          { name: 'Construction', body: 'Contractors, subcontractors and builders with complex liability and surety needs.' },
+          { name: 'Manufacturing', body: 'Product liability, property and supply chain risks across manufacturing operations.' },
+          { name: 'Transportation', body: 'Fleet, cargo and logistics risks for carriers and logistics operators.' },
+          { name: 'Commercial real estate', body: 'Property owners, managers and developers with portfolio and liability exposures.', href: '/commercial-real-estate', linkLabel: 'Distribution for commercial real estate' },
+          { name: 'Hospitality', body: 'Hotels, restaurants and venues with property, liability and liquor exposures.' },
+          { name: 'Healthcare', body: 'Practices and facilities with professional liability and regulatory considerations.' },
+          { name: 'Professional services', body: 'Firms with professional liability, cyber and management liability needs.' },
+          { name: 'Wholesale and distribution', body: 'Inventory, transit and product risks across distribution businesses.' },
         ]}
-        outcomes={['Where new business is most constrained', 'Where commercial opportunity is strongest', 'Which Distribution Play to build first']}
       />
-      <Faq id="ins-faq-heading" title="Commercial agency growth, answered." items={FAQ} />
+
+      <DistributionApplication
+        number="06"
+        tone="white"
+        title="Organic, Direct and Paid, applied to commercial insurance."
+        intro={<p>An agency may begin with one capability or combine all three, depending on its specializations, markets and producer capacity.</p>}
+        organic={{
+          body: 'Build discoverability within the industries the agency wants to serve through industry resources, risk education, educational video, SEO, AEO and GEO.',
+          items: ['AEO', 'GEO', 'Insurance SEO', 'Risk education', 'Video'],
+          link: 'Explore AI search visibility and Organic Distribution',
+        }}
+        direct={{
+          body: 'Reach priority commercial accounts aligned with carrier appetite, timed to renewals, through account research, personalized email, LinkedIn and structured follow-up.',
+          items: ['Account research', 'Renewal timing', 'Personalized email', 'LinkedIn', 'Follow-up'],
+          link: 'See how we develop access to priority accounts',
+        }}
+        paid={{
+          body: 'Create educational campaigns around target industries, risk considerations and commercial needs on Meta, Google and YouTube, with landing pages that qualify interest.',
+          items: ['Meta Ads', 'Google Ads', 'YouTube Ads', 'Industry campaigns', 'Booking'],
+          link: 'Explore educational advertising and Paid Distribution',
+        }}
+        engagement="We follow up inquiries and replies, qualify accounts against your appetite and book producer conversations with full context on the account and its need."
+      />
+
+      <CapacityOutcomes
+        id="producer-capacity"
+        number="07"
+        tone="teal"
+        eyebrow="Producer capacity & measurement"
+        title="Give producers more time to advise and write business."
+        support={['Account research', 'Content preparation', 'Distribution', 'Initial engagement', 'Follow-up', 'Qualification', 'Appointment coordination']}
+        measures={[
+          { name: 'Qualified conversations', body: 'Producer conversations with accounts that fit your appetite.' },
+          { name: 'Submission opportunities', body: 'Accounts ready for submission to carriers.' },
+          { name: 'Quoted accounts', body: 'Submissions that received a quote.' },
+          { name: 'Bound accounts', body: 'Quoted accounts that became policies.' },
+          { name: 'Bound premium', body: 'Premium written on bound accounts.' },
+          { name: 'Commission revenue', body: 'Revenue earned on new and expanded business.' },
+          { name: 'Recovered opportunities', body: 'Previous quotes and lapsed accounts reopened.' },
+          { name: 'Book expansion', body: 'Additional lines written within existing accounts.' },
+        ]}
+        note="Licensed professionals retain responsibility for coverage advice, quotations and regulated activities."
+      >
+        <p>We run the work around the producer conversation, so producers spend their time advising accounts and placing coverage.</p>
+      </CapacityOutcomes>
+
       <LatestIntelligence industry="commercial-insurance" title="Commercial insurance intelligence" />
-      <IndustryFinalCta
-        title="Find The Commercial Distribution Play Worth Building Around Next."
-        body="We'll look across your target markets, carrier appetite, referral channels, producer capacity, renewal opportunities, and existing book to identify where a more deliberate distribution system could create the strongest commercial opportunity."
-      />
-      <RelatedLinks
+
+      <DistFaq title="Commercial insurance distribution, answered." items={FAQ} />
+
+      <RelatedIndustries
         links={[
-          { label: 'Paid Distribution', href: '/paid-distribution', body: 'Meta, YouTube and Google Ads, built to create demand.' },
-          { label: 'Organic Distribution', href: '/organic-distribution', body: 'AEO, AI search and SEO that build discovery.' },
-          { label: 'Direct Distribution', href: '/direct-distribution', body: 'Account-led outreach that creates access.' },
-          { label: 'Our Approach', href: '/about#approach', body: 'From market to qualified opportunity.' },
-          { label: 'Financial Services', href: '/financial-services', body: 'Organic growth for relationship-led firms.' },
+          { label: 'Financial Services', href: '/financial-services', body: 'How distribution applies across financial services.' },
+          { label: 'B2B', href: '/b2b', body: 'Distribution for relationship-driven B2B markets.' },
+          { label: 'Commercial Real Estate', href: '/commercial-real-estate', body: 'Owner, investor and occupier relationships.' },
         ]}
+      />
+
+      <DistCta
+        title="Which commercial accounts should your agency be writing next?"
+        body="Tell us about your specializations, carrier appetite and producer capacity. We'll recommend the distribution worth building first."
       />
     </main>
   )

@@ -195,6 +195,7 @@ export default function DirectDistributionPage() {
       <IndustryApplications
         title="Direct distribution, applied to the markets we serve."
         items={[
+          { industry: 'Financial Services', href: '/financial-services', body: 'Research-led access to the households, executives and professional relationships behind new client growth.' },
           { industry: 'Wealth Management & RIAs', href: '/financial-services/wealth-management', body: 'Reach business owners, executives and Centers of Influence around capital events, before assets move.' },
           { industry: 'Financial Advisors', href: '/financial-services/financial-advisors', body: 'Direct access to the niche markets and professional relationships an advisor wants to build a practice around.' },
           { industry: 'Commercial Insurance', href: '/insurance-agencies', body: 'Target accounts matched to carrier appetite, timed to renewals and business changes.' },
