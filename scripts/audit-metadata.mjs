@@ -11,6 +11,7 @@
  * --expect=preview: robots.txt blocks all crawling and every page is noindex.
  */
 import { checkDescription, checkTitle, findDuplicates } from '../lib/metadata-rules.ts'
+import { findUnsupportedRobotsLines } from '../lib/robots-policy.ts'
 
 const args = process.argv.slice(2)
 const EXPECT = args.find((a) => a.startsWith('--expect='))?.split('=')[1]
@@ -89,6 +90,7 @@ while (queue.length) {
 
 const robotsTxt = await (await fetch(`${BASE}/robots.txt`)).text()
 const blocksEverything = /^disallow:\s*\/\s*$/im.test(robotsTxt)
+for (const line of findUnsupportedRobotsLines(robotsTxt)) report('/robots.txt', 'error', `unsupported directive "${line}"`)
 if (EXPECT === 'production') {
   if (blocksEverything) report('/robots.txt', 'error', 'blocks all crawling on a production build')
   if (!/^sitemap:\s*https:\/\/\S+\/sitemap\.xml/im.test(robotsTxt)) report('/robots.txt', 'error', 'missing Sitemap line')
