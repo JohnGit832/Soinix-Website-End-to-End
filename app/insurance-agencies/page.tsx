@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import { DistCta, DistFaq, DistHero, DistSection, JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
 import { CapacityOutcomes, DistributionApplication, EditorialIndex, InlineLink, RelatedIndustries } from '@/components/industry/modern'
-import { JourneyExplorer } from '@/components/industry/journey-explorer'
+import { OpportunitySources } from '@/components/industry/opportunity-sources'
 import { QuestionExplorer } from '@/components/industry/question-explorer'
 
 const TITLE = 'Commercial Insurance Agency Growth & Distribution | Soinix'
@@ -46,36 +46,20 @@ const FAQ = [
   },
 ]
 
-const MODEL = [
+const SOURCES = [
   {
     id: 'new',
-    index: '01',
-    tab: 'New Demand',
-    steps: [
-      { label: 'Target industry' },
-      { label: 'Commercial account' },
-      { label: 'Decision-maker' },
-      { label: 'Relevant need' },
-      { label: 'Qualified producer conversation' },
-      { label: 'Potential new business' },
-    ],
-    explanation:
-      'New demand starts with the industries that fit your appetite. We identify the accounts and decision-makers inside them, connect a relevant need to your expertise and create a qualified conversation for a producer.',
+    name: 'New Demand',
+    summary:
+      'Starts with the industries that fit your appetite. We identify the accounts and decision-makers inside them and connect a relevant need to your expertise.',
+    steps: ['Target industry', 'Commercial account', 'Decision-maker', 'Relevant need'],
   },
   {
     id: 'existing',
-    index: '02',
-    tab: 'Existing Relationships',
-    steps: [
-      { label: 'Previous quote or existing account' },
-      { label: 'Opportunity identified' },
-      { label: 'Relevant educational touchpoint' },
-      { label: 'Follow-up' },
-      { label: 'Producer conversation' },
-      { label: 'Potential book expansion' },
-    ],
-    explanation:
-      'Your book and quote history already contain opportunity: accounts that were not bound, coverage gaps and lines you do not yet write. Education and consistent follow-up turn them into producer conversations.',
+    name: 'Existing Relationships',
+    summary:
+      'Your book and quote history already contain opportunity: accounts that were not bound, coverage gaps and lines you do not yet write.',
+    steps: ['Previous quote or existing account', 'Opportunity identified', 'Educational touchpoint', 'Follow-up'],
   },
 ]
 
@@ -142,9 +126,16 @@ export default function InsuranceAgenciesPage() {
         title="Two sources of commercial opportunity."
         message="New demand comes from accounts you do not yet write. Book expansion comes from relationships you already have."
         tone="teal"
-        visual={<JourneyExplorer label="Commercial opportunity model" scenarios={MODEL} />}
+        visual={
+          <OpportunitySources
+            label="New Demand and Existing Relationships"
+            sources={SOURCES}
+            meeting="Qualified producer conversation"
+            outcomes={['Potential new business', 'Potential book expansion', 'Stronger retention at renewal']}
+          />
+        }
       >
-        <p>Select a source to follow an illustrative path from opportunity to producer conversation.</p>
+        <p>Select a source to highlight how it develops into a producer conversation, or view both together.</p>
       </DistSection>
 
       <DistSection

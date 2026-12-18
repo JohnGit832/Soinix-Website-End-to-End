@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { LatestIntelligence } from '@/components/blog/latest-intelligence'
 import { DistCta, DistFaq, DistHero, DistSection, JsonLd, breadcrumbSchema, industryServiceSchema } from '@/components/distribution/kit'
 import { CapacityOutcomes, DistributionApplication, EditorialIndex, InlineLink, RelatedIndustries } from '@/components/industry/modern'
-import { JourneyExplorer } from '@/components/industry/journey-explorer'
+import { RelationshipMap } from '@/components/industry/relationship-map'
 import { QuestionExplorer } from '@/components/industry/question-explorer'
 
 const TITLE = 'Commercial Real Estate Marketing & Distribution | Soinix'
@@ -46,34 +46,45 @@ const FAQ = [
   },
 ]
 
-const JOURNEYS = [
+const OPPORTUNITIES = [
+  'Investment sales',
+  'Leasing assignments',
+  'Acquisition opportunities',
+  'Disposition opportunities',
+  'Tenant representation',
+  'Landlord representation',
+]
+
+const RELATIONSHIPS = [
   {
-    id: 'owner',
-    tab: 'Property owner',
-    steps: [{ label: 'Market research' }, { label: 'Valuation considerations' }, { label: 'Brokerage expertise' }, { label: 'Owner conversation' }, { label: 'Potential assignment' }],
-    explanation:
-      'Owners often think about a disposition long before they list. The broker whose market knowledge they already know is the first call when valuation becomes a real question.',
+    name: 'Property owners',
+    body: 'Owners often think about a disposition, refinancing or re-leasing long before they act. The broker whose market knowledge they already know is the first call when valuation becomes a real question.',
+    opportunities: ['Investment sales', 'Leasing assignments', 'Disposition opportunities', 'Landlord representation'],
   },
   {
-    id: 'investor',
-    tab: 'Investor',
-    steps: [{ label: 'Market selection' }, { label: 'Asset-class research' }, { label: 'Local expertise' }, { label: 'Investment relationships' }, { label: 'Acquisition opportunity' }],
-    explanation:
-      'Investors entering a market look for local expertise in their asset class. Consistent market reports and visible specialization build investment relationships before an acquisition is underway.',
+    name: 'Investors',
+    body: 'Private and institutional investors entering or growing in a market look for local expertise in their asset class and early market intelligence.',
+    opportunities: ['Acquisition opportunities', 'Investment sales', 'Disposition opportunities'],
   },
   {
-    id: 'occupier',
-    tab: 'Occupier',
-    steps: [{ label: 'Expansion requirements' }, { label: 'Location research' }, { label: 'Market expertise' }, { label: 'Advisor conversation' }, { label: 'Representation opportunity' }],
-    explanation:
-      'Occupiers planning an expansion or a lease expiration research locations and costs first. Firms that help them understand the market are well placed when representation is needed.',
+    name: 'Occupiers',
+    body: 'Companies planning an expansion, relocation or lease expiration research locations and costs first. Firms that help them understand the market are well placed when representation is needed.',
+    opportunities: ['Tenant representation', 'Leasing assignments'],
   },
   {
-    id: 'developer',
-    tab: 'Developer',
-    steps: [{ label: 'Market assessment' }, { label: 'Site considerations' }, { label: 'Local relationships' }, { label: 'Strategic discussion' }, { label: 'Potential project opportunity' }],
-    explanation:
-      'Developers rely on local relationships to assess markets and sites. Being part of those early discussions positions a firm for leasing, sales and capital opportunities on the project.',
+    name: 'Developers',
+    body: 'Developers rely on local relationships to assess markets and sites. Being part of those early discussions positions a firm for leasing, sales and capital opportunities on the project.',
+    opportunities: ['Leasing assignments', 'Landlord representation', 'Investment sales'],
+  },
+  {
+    name: 'Professional advisors',
+    body: 'Attorneys, accountants, lenders and wealth advisors often know about an ownership change, an estate event or a financing need before it reaches the market.',
+    opportunities: ['Disposition opportunities', 'Acquisition opportunities', 'Tenant representation'],
+  },
+  {
+    name: 'Broker relationships',
+    body: 'Cooperating brokers in other markets and specialties refer business when they know which asset classes and territories your team covers.',
+    opportunities: ['Investment sales', 'Tenant representation', 'Acquisition opportunities'],
   },
 ]
 
@@ -137,12 +148,12 @@ export default function CommercialRealEstatePage() {
         id="relationship-journey"
         number="03"
         eyebrow="Relationship map"
-        title="Every relationship follows a different path to a transaction."
-        message="Owners, investors, occupiers and developers each start somewhere different. Distribution meets them where they start."
+        title="Every relationship type leads to a different kind of assignment."
+        message="Owners, investors, occupiers, developers and advisors each open different doors. Distribution develops all of them deliberately."
         tone="teal"
-        visual={<JourneyExplorer label="Commercial real estate relationship journey" scenarios={JOURNEYS} />}
+        visual={<RelationshipMap label="Market relationship and opportunity map" relationships={RELATIONSHIPS} opportunities={OPPORTUNITIES} />}
       >
-        <p>Select a relationship type to follow an illustrative path from early research to a potential assignment.</p>
+        <p>Select a relationship to see the kinds of assignments it most often leads to and why it is worth developing early.</p>
       </DistSection>
 
       <DistSection

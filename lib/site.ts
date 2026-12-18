@@ -214,18 +214,24 @@ export const NAV: NavMenu[] = [
             title: 'Assessments',
             description: 'Find where your distribution has gaps.',
             href: '/resources/assessments',
+            seoDescription:
+              'We\u2019re developing assessments to help you identify gaps in your organic, direct and paid distribution and decide where to focus your efforts first.',
             comingSoon: true,
           },
           {
             title: 'Calculators',
             description: 'Model market size and channel economics.',
             href: '/resources/calculators',
+            seoDescription:
+              'We\u2019re building calculators to help you estimate campaign costs, compare distribution channels and plan your budget for reaching prospective clients.',
             comingSoon: true,
           },
           {
             title: 'Templates',
             description: 'Working materials for growth teams.',
             href: '/resources/templates',
+            seoDescription:
+              'We\u2019re preparing templates to help you plan educational content, organize outreach and follow up with prospective clients across your priority markets.',
             comingSoon: true,
           },
         ],

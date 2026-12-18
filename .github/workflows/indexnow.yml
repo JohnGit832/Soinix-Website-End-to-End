@@ -47,14 +47,29 @@ jobs:
               echo "Deployment $EVENT_SHA is not the head of main ($head); skipping."
               echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0
             fi
+            # A network error must not look like "production serves another commit": that would
+            # silently skip a real production deployment. Track whether soinix.com ever answered.
             served=""
-            for _ in $(seq 1 20); do
-              served=$(curl -fsS -o /dev/null -D - "${KEY_URL}?t=$(date +%s)" | tr -d '\r' | awk -F': ' 'tolower($1)=="x-soinix-deployment"{print $2}' || true)
-              [ "$served" = "$EVENT_SHA" ] && break
+            answered=0
+            attempts=0
+            deadline=$((SECONDS + 600))
+            while [ "$SECONDS" -lt "$deadline" ]; do
+              attempts=$((attempts + 1))
+              if headers=$(curl -fsS --retry 2 --retry-all-errors --retry-delay 5 --max-time 15 -o /dev/null -D - "${KEY_URL}?t=$(date +%s)" 2>/tmp/curl-err); then
+                answered=1
+                served=$(printf '%s' "$headers" | tr -d '\r' | awk -F': ' 'tolower($1)=="x-soinix-deployment"{print $2}')
+                [ "$served" = "$EVENT_SHA" ] && break
+              else
+                echo "Attempt $attempts: soinix.com unreachable ($(head -c 200 /tmp/curl-err)); retrying."
+              fi
               sleep 30
             done
             if [ "$served" != "$EVENT_SHA" ]; then
-              echo "soinix.com serves '${served:-unknown}', not $EVENT_SHA; not a live production deployment. Skipping."
+              if [ "$answered" -eq 0 ]; then
+                echo "::error::Could not reach soinix.com in $attempts attempts, so deployment $EVENT_SHA could not be verified. Failing instead of skipping; rerun this workflow once the site is reachable."
+                exit 1
+              fi
+              echo "soinix.com serves '${served:-no deployment header}', not $EVENT_SHA; not a live production deployment. Skipping."
               echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0
             fi
             echo "soinix.com production is serving $EVENT_SHA."
